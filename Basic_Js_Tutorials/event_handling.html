@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    :root{
+      --main :#00005e;
+    }
+    #myBtn{
+      --myColor :red;
+      width:40%;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: large;
+      background: white;
+     /* color: var(--myColor);local working*/
+    }
+    #myBtn:hover{
+      background-color: var(--main);
+      color: white;
+    }
+    h1{
+     /* color: var(--myColor);global*/
+    }
+    input{
+      padding: 12px;
+      border: none;
+    }
+    #btn{
+      padding: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Plese Click The Button</h1>
+  <button type="submit" id="myBtn" onclick="hello()">Click Me</button>
+  <!-- waht is this hello() can iset argument or smth bere in parenthssis-->
+  <br><br><br>
+  <form action="" method="post">
+    <input type="text"  id="myInput" placeholder="Enter Your Ehmail Adress" required>
+    <br>
+    <button type="submit" >Submit</button>
+  </form>
+  <br><br>
+  <button type="submit" id="btn">Click This Button</button>
+  <script>
+    //events
+    //advanced even handling
+    let btn = document.querySelector('button');
+    console.log(btn);
+    btn.addEventListener('click',(event) =>{
+      let a = event.type;
+      let id = event.id;//undefined
+      let b = event.target;
+      let c = event.currentTarget;
+     
+      console.log(`Event Type Is :- ${a}`)
+      console.log(`Event Target Is :- ${b}`);
+      console.log(`Event Current Trget Is :- ${c}`);
+      console.log(id)
+      //alert('Clicked!');
+      //console.log('Button Clicked!')
+    })
+    //inline (beginener event handling)
+    function hello(){
+      //code to be executed here
+     console.log('Clicked!')
+    }
+    //basic or old event handling
+    function sayHello(){
+      console.log('Your Button Is Hover');
+    }
+    btn.onmouseover = sayHello;//its not function it mans this function hold onthis element and event
+    //in another short way
+    /*btn.ondblclick = dblClick(){
+      console.log('It Works Double Clicked!')}*/
+    //in another with out arrow function
+    /*
+    syntax
+    element.addEventListener('event name', function(event){
+      code not will work when even appere here...
+    })
+    */
+    //basic input events
+   let myFrm = document.querySelector('form');
+   let input = document.getElementById('myInput');
+   //console.log(input);
+   myFrm.addEventListener('submit',function(event){
+     console.log(1)
+   });
+   input.addEventListener('input',(e)=>{
+     let text = input.value;
+     console.log(text)
+    // document.body.style.backgroundColor = text;//or we can use for border
+     input.style.borderStyle = 'solid';
+     input.style.borderWidth = '5px';
+       input.style.borderColor = text;
+     }
+   );
+   
+   //another short way to set events fokow here
+   let myButton = document.getElementById('btn');
+   console.log(myButton);
+   function functionA(){
+     alert('New Button Clicked')
+     console.log('New Button Was Clicked!')
+   }
+   myButton.onclick = functionA;
+   myButton.addEventListener('click',functionA);
+   //or
+   let x = myButton.onclick = () => hey();
+   console.log(x)
+   let bttn = myButton;
+   let pass = input; 
+     bttn.addEventListener('click', () => {
+  console.log('Single click');
+});
+
+bttn.addEventListener('dblclick', () => {
+  console.log('Double click');
+});
+
+pass.addEventListener('input', () => {
+  console.log(pass.value);
+});
+
+pass.addEventListener('change', () => {
+  console.log('Value changed and committed');
+});
+   
+   console.log("Console Is Working")
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    const info = {
+      name : 'Mohammedamin Ahmed!',
+      age : 21,
+      email : 'aminu@example.com',
+      department : 'IT'
+    }
+    console.log(info['name'])//name
+    console.log(info.name)//name
+    info.role = 'Programmer';//add in the last
+    info.department = 'WDDBA';//modify 
+    console.log(info)
+    
+    //oop
+    const person = {
+      name : 'Mohammedamin Ahmed!',
+      age : 22,
+      country : 'Ethiopia',
+      job : 'Teacher',
+      role : 'Programmer',
+      skills : ['HTML','CSS','JS','PHP'],
+      getPersonInfo : function(){
+        let info = 'My Name Is '+this.name+' '+'Iam '+this.age+' Years Old'+' '+' I Live In '+this.country+' Currently Iam a '+this.job+' I Teach '+this.skills;
+        return info;
+      }
+    }
+    console.log(person.getPersonInfo())
+    console.log(person)
+    let person2 = person;
+    person2.name = 'Abebe';
+    console.log(person2)
+  </script>
+</body>
+
+</html>

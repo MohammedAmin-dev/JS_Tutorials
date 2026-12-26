@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //class is blue print or white paper used to set object
+    //new key word to creat new object
+    //conustructor is special method that work when creating object start with new classname.... 
+    //function in class is class method
+    class stud {
+      constructor(id,name,department,year){
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.year = year;
+      } 
+       showStudInfo = () =>{
+        console.log(`
+       Id :- ${this.id}  My Name Is ${this.name} and I am ${this.year} Year ${this.department} Student
+        `
+          
+        )
+      }
+    }
+    let stud1 = new stud(10,'Mohammedamin','IT',2);
+    console.log(stud1);//instance
+    stud1.showStudInfo();
+  </script>
+</body>
+
+</html>

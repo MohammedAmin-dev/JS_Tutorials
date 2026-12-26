@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+<h1 class="he1">This Is Heading One</h1>
+<h2 id="he2">This Is Heading Two</h2>
+<p>Paragraph</p>
+<p>Paragraph One</p>
+<body>
+  <script>
+  //camelCase
+    //dom and events
+    //dom document object models selectors
+    //id selector - return single html element
+    let hed2 = document.getElementById('he2').style.backgroundColor = 'gray';
+    console.log(hed2);
+    //by class Name it - returnn html element collection so we have to acsess like array index
+    let hed1 = document.getElementsByClassName('he1');
+    console.log(hed1[0]);
+    //By Tag Name - html collection
+    let p = document.getElementsByTagName('p');
+    console.log(p[0]);
+    //query selector - one maching elemnt
+    let a = document.querySelector('.he1');//class
+    console.log(a);
+    let b = document.querySelector('#he2');
+    console.log(b);//id
+    let c = document.querySelector('p');
+    console.log(c)//elmnt but not collection how know its p
+    //querySelectorAll
+    let xy = document.querySelectorAll('h1');
+    console.log(xy)//node list what is node list
+    console.log(xy[0])//h1
+    //value , type and length
+    //element.value is real value we use this for input and for text area it relly string if its number we can check it and change it
+    //type its an htmk atribute for input type its str
+    //length its str and array method to check how many length in there
+    
+    //document.body
+    //we can acsess body for dim shortly
+    let b1 = document.body;
+    console.log(b1)//short hand
+    let b2 = document.getElementsByTagName('body')[0];
+    console.log(b2)//2nd way
+    let b3 = document.querySelector('body');
+    console.log(b3)//professional way...
+
+   
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //Arrays
+    //array is datastructure logic used to assign multiple or compund types in one variable or container
+    //syntax - 1st var = []  2nd, var = new Array(but its ild way)
+    let products = [];
+    //we can add it array.push()
+    products.push('TV');
+    products.push('Phone');
+    products.push('Laptop')
+    console.log(products)
+    //array length its property not method
+    console.log(products.length)//3
+    console.warn(products[products.length - 1])//laptop
+    //console.log(products.0) error
+    //Changine Array element(value) or assignment no re-assignment
+    products[0] = 'Charger';
+    console.log(products)//charger...
+    //includes is array amd string method
+    let a = products.includes('Earphone');
+    console.log(a)//false
+    //Associative array
+    //associativee means array value attached in own key(key values pairs)
+    let student = {
+      id : 101,
+      name : 'Mohammedamin Ahmed',
+      email : 'aminu@example.com',
+      department : 'IT'
+    };
+   // console.log(student.length)//undefined
+   student.year = 2;//add new key and value
+   student.department = 'Computer Science';//modify
+   delete student.id;//delete
+  // Acsess 
+  console.log(student.name)//Mohammedamin Ahmed
+  console.log(student['email'])//aminu@example.com
+    console.log(student)
+    //Multi dimessional array is array in ome array
+    const Groups = [
+      ['sara','abebe'],
+      ['kebede','alemu'],
+      ['almaz','chala']
+    ];
+    console.log(Groups)//array
+    console.log(Groups[0])//new array
+    console.log(Groups[0][1])//abebe
+    //object in array
+    let Classes = [
+      {section : 'A'},
+      {section : 'B'},
+      {section : 'C'}
+    ];
+    console.log(Classes[0].section)//A value
+    console.log(Classes[1])//object
+    console.log(Classes)//array
+    //Array and Object
+    let Studs = [
+      {
+        id : 01,
+        name : 'Mohammedamin Ahmed',
+        score : [90,80,70]
+      },
+      {
+        id : 02,
+        name : ' Sara Alemu',
+        score : [10,20,30]
+      }
+    ];
+    console.log(Studs)//array
+    console.log(Studs[0])//object
+    console.log(Studs[1].name)//Sara alemu
+    console.log(Studs[0].score)//array
+    console.log(Studs[0].score[1])//80
+    Studs[0].department = 'it';//add
+    console.log(Studs[0])
+    
+    //Array Methods
+    /*
+    we can mUtation By those methods
+    array.push() add inthe last of array
+    array.pop() delete in the last
+    array.unshift() add in the first
+    array.shift() delete inthe first
+    */
+    //scipe chain
+    let country = "Ethiopia";
+
+function first() {
+    let city = "Addis Ababa";
+
+    function second() {
+        let name = "Amin";
+
+        console.log(name);
+        console.log(city);
+        console.log(country);
+    }
+
+    second();
+}
+
+first();
+  </script>
+</body>
+
+</html>

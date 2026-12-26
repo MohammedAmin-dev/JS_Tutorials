@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+  //the best practice to set vars with out error
+  //use 3 styles
+  /*1, camelCase
+  let myName = ''
+  2, snake_case
+  let my_name = ''
+  3, caps case
+  let NAME = ''*/
+    //we can classify variables in js in to 3
+    //scope means the place we can casess the varuables
+    //1, global variable its global scope we can acsess any where
+    let name = 'Aminu';//global variable
+    function hello(){
+      return `Hello ${name}\n Global Scope Works!`
+    }
+    console.log(hello())//works
+    
+    //2,function scope we can acsess it only in that function var is function scope
+
+    function showAge(){
+          var myAge = 10;
+          let my_age = 20;
+          const My_Age = 30;
+      return `Iam ${myAge} Years Old!!\n`;
+    }
+    //console.log(showAge())//works
+   // console.log(myAge)//myAge is not defined! 
+   //console.log(my_age)//is not defined
+   //console.log(My_Age)//is not defined
+   
+   //3, block scope block means one if stmt or smth blocked in quali braces like {} example let and const we can acsess var
+   let a = true;
+   if(a){
+     let myName = 'aminu';
+     var my_name = 'Aminu';
+     const MYNAME = 'Mohammed';
+     
+   }
+   console.log(my_name)//Aminu
+   //console.log(MYNAME)not defined
+   
+  </script>
+</body>
+
+</html>

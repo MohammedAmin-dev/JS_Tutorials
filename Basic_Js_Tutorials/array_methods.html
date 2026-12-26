@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //array methods 
+    //some and every
+    //some if one item fill condition return true
+    let score = [50,10,70,90,60,45];
+    console.log(score);
+    let hasFailled = score.some(sc => sc < 50);
+    console.log(hasFailled)
+    if(hasFailled === true)
+    {
+      console.log('Some Returned True!')
+    }else if(hasFailled === false){
+      console.log('Some Returned False')
+    }else{
+      console.log('Somthing Went Wrong')
+    }
+    
+    //every all condition and values must complete
+    let allPassed = score.every(sc => sc >=50);
+    console.log(allPassed)
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <script>
+    let number = -10;
+    if(number < 0){
+      console.log('The Number Is Negetive')
+    }else{
+      console.log(`The Number Is Positive`)
+    }
+    
+   //or
+   if(number < 0){
+     document.write(`${number} Is Negetive Number`)
+   }else if(number > 0){
+     document.write(`${number} Is Positive Number!`)
+   }else{
+     document.write(`${number} Is Unknown Number!`)
+   }
+   //or
+   switch(number){
+     case(number > 0):
+       console.log(`Positive`)
+     break;
+     case(number < 0):
+       console.log(`Negetive`)
+       break;
+       default:
+       console.log(`Unknown`)
+       //is it logic error?
+   }
+   var x ,y;
+   x = 10;
+   y = 1;
+   if(x !== y)
+   {
+     console.log(`One (1) True`)
+   }else if(x == 10 )
+   {
+     console.log(`Two (2)`)
+   }
+   
+   else{
+     console.log(`One (1) False`)
+   }
+
+   function getWether(){
+     let input = prompt("Plese Enter Your Wether!");
+     if(input == null){
+       console.warn("You Cancelled The Prompt")
+     }
+     else if(input == ""){
+       console.log("Plese Enter Your Wether!!")
+     }
+     else{
+     //console.log(input)
+       
+       console.log(w);}
+       var w = input.toLowerCase();
+       if(w =="rainy" ||w == "rain" || w == "rainny"){
+         console.log(` 😁Ow Isee Your Wether Is ${w} Plese Take Your Umbrella 🌂☂️🌨️ and Dont Forget Umberella and Sweeter When You Out From Your Village!🌧️ \n
+           Have Anice⛈️ ${w} Day, If You Askme Anything Iam Here For You
+         `)
+       }else if(w == "sunny" || w == "sunn" || w == "suny" || w == "sun"){
+         console.log(`
+         😃 Ok Your Wether Is Sunny☀️, 
+         So Take Easy and Non Cotton Clothes , and Take Watter Spot and Little Air Refresh and Eat Some Easy Vegitabels Like Salad.\n
+         If Your Body Tempreture Is Hot 🌡️ Plese Tell Me Iwill Give You Advices 😇
+         `)
+       }else if( w == "windy" || w == "wind" || w == "winnd" || w == "windd"){
+         console.log(
+           ` Isee 😉 Your Wether Is Winndy . I understand You From Your Word ${w}, So Its Terrified But Sometimes Its Amazing🌪️\n So Have Anice Day!`
+         )
+       }
+     else{
+       console.log(`Sorry I Cant Understand Your ${w} 🧐 Wether .Plese Tell Me again and Check Your Spell!😀`)
+     }
+     
+
+     
+   }
+   getWether();
+   
+   let wether = ['rain','sunny','wind'];
+   let input = 'w'
+   if(wether.includes(input)){
+     alert('yes');
+     
+   }else{
+   alert('Unknown')}
+  </script>
+</body>
+
+</html>

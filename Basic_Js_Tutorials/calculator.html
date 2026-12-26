@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <img src="bg.jpg" alt="MyImage"  width="100" height="100"/>
+  <div class="calc">
+  <h1>Calculator</h1>
+  <h2 id="r"></h2>
+  Number 1 :- <input type="number" id="n1" placeholder="Number One">
+  <br>
+  Operator :-
+  <select name="" id="op">
+    <option value="+">Add</option>
+    <option value="-">Minus</option>
+    <option value="*">Multiply</option>
+    <option value="/">Divided</option>
+    
+  </select>
+  <br>
+  Number 2 :- <input type="number" id="n2" placeholder="Number Two">
+  <br>
+  
+  <br>
+  <button type="submit" onclick="calc()">Calculate</button>
+  </div>
+  <br>
+  <br>
+  <br>
+  <button type="button" id="gethide1" ondblclick="gethide()">Get Calculator App</button>
+  <script type="text/javascript" charset="utf-8">
+  function calc()
+  {
+    const no1 = parseInt(document.querySelector('#n1').value);
+    const no2 = parseInt(document.querySelector('#n2').value);
+  const op = document.getElementById('op').value;
+  const result = document.querySelector('#r');
+  var n1 = document.getElementById('n1');
+  var n2 = document.getElementById('n2');
+  
+  var calculate;
+  console.log(op)
+  if(no1 === '')
+  {
+    calculate = 'Number one is Required!';
+    result.textContent = calculate;
+    console.log(calculate)
+    if(no2 === '')
+    {
+      calculate = 'Number Two is Required!';
+    result.textContent = calculate;
+    console.log(calculate)
+    }
+    
+  }
+  
+  //calculate logic
+  switch(op)
+  {  
+
+    case('+'):
+      calculate = no1 + no2;
+      n1.value = '';
+      n2.value = '';
+      result.innerHTML = calculate;
+      break;//why inuse break is it like continue and break innloop
+      case('-'):
+        calculate = no1 - no2;
+        n1.value = '';
+      n2.value = '';
+      result.innerHTML = calculate;
+        break;
+        case('*'):
+          calculate = no1 * no2;
+          n1.value = '';
+          n2.value = '';
+          result.textContent = calculate;
+          break;
+          case('/'):
+            if(no2 === 0)// infinity what is infinity can inuse if in swich cas and canni use swich case in else if deeply
+            {
+              result.textContent = "You Can't Divided By 0";
+              //iam confuse by using ' injs tell me deepky genera all languges innpho js css and html is there diffrence bn '' and "" or `` deeply so how i ise ' in middele of string
+              n1.value = '';
+            n2.value = '';
+            }else {
+            calculate = no1 / no2;
+            
+            n1.value = '';
+            n2.value = '';
+            result.textContent = calculate;}
+            break;
+            default:
+            calculate = 'Invalid Operator';
+            n1.value = '';
+            n2.value = '';
+            result.textContent = calculate;
+  }
+  console.log(calculate)
+  }
+  
+ //get and hide calculator logic
+ //plese revise agaun deepky and advanced all selectors here example i use callssname but .cals  when id #id its wrong
+ //ondbclick domt forget camelCase
+ const d = document.getElementsByClassName('calc');
+ const div = d[0].style;
+ console.warn(div)
+ function gethide()
+ {
+   if(div.display == 'block'){
+   div.display = 'none';}
+   else {div.display = 'block';}
+   
+ }
+ //event onclcik
+ const divi = document.getElementById('gethide1');
+ divi.addEventListener('click',(event) =>{
+   if(div.display == 'block')
+   {
+     div.display = 'none';
+     divi.textContent = 'Get Calculater App';
+   }else { div.display = 'block';
+     divi.textContent = 'Hide Calculater App';
+   }
+ });
+  //object and class
+  function person(name,age,nation)
+  {
+    this.name = name;
+    this.age = age;
+    this.nation = nation;
+  }
+  
+  let person1 = new person('Abebe',24,'Eth');
+  console.log(person1)
+  //json....why not work plese teach me deeply
+  /*let info = info{
+    name:'Mohammedamin Ahmed',
+    age:22,
+    department:'WDDBA',
+    year:2
+  }*/
+  
+  
+  //date and time programming
+  let date = new Date();
+  console.log(date)
+  let hour = date.getHours();
+  console.log(hour)
+  var msg;
+  //iaam kust teing to try ome program but how i know time is by eth and if morning say welcome aminu if anight good night aminu
+  
+  
+  //even and odd number teach me deepky odd and even no logics
+  let n = 1;
+  let a = n%2;
+  switch(a)
+  {
+    case(0):
+      console.log(`${n} : is Even Number`);
+      break;
+      default:
+      console.log(`${n} : is Odd Number`)
+  }
+  //object
+  let info = {
+    name : 'Mohammedamin Ahmed',
+    age: 22,
+    department: 'WDDBA',
+    year: 2,
+    hobbies:['Programming','Reading','Exercise']
+  }
+  console.log(info)
+  
+  
+  var y,x;//whatvtype of variable declaratiion this
+  for(y in info)
+  {
+    x = info[n];
+  }
+  console.log(x)
+  
+  //loop
+  //for
+  for(i=1; i<=10; i++)
+  {
+   // console.log(`${i}. Iam Scenier Developer!`)
+  }
+  
+  //while
+  let ab = 1;
+  while(ab <= 10)
+  {
+   // console.log(`${ab}. While Loop Working`)
+    ab++;
+  }
+  
+  //do while
+ let abc = 1;
+  do {
+    console.log(`${abc}. Do While Loop is Working!`)
+    abc++;
+  }while(abc <= 10);
+  
+  //increment and ewcrement
+  function increment(num)
+  {
+    return num+1;
+  }
+  console.log(increment(1))
+  
+  function incwithvalue(num,value)
+  {
+    return num+value;
+  }
+  console.log(incwithvalue(10,2));
+  //Remaber camelCase
+  let body = document.body;
+  console.log(body)
+  body.style.backgroundColor = 'lightgray';
+  body = body.style;
+  body.textAlign = 'center';
+  body.fontFamily = 'Georgia';
+  //Numbers
+  console.error(document.body);
+  let xyz = Number('Hello');
+  console.log(xyz)//NaN
+  
+  let zyx = parseFloat('hello');
+  console.log(zyx)//NaN
+  
+  let yyy = parseInt('hello');
+  console.log(yyy)//NaN
+  let myno = 'hhhh';
+  if(myno === NaN)//why i cant check is it num or str
+  {
+    console.warn('Its String');
+  }else { console.warn('its Number')}
+  
+  
+  
+  //continue and break in loop
+  for(let abc = 1; abc <= 10; abc++)
+  {
+    if(abc === 5)
+    break;
+    console.log(abc)//1,2,3,4
+  }
+  
+  for(let ab = 1; ab <= 10; ab++)
+  {
+    if(ab === 3)
+    
+      continue;
+      console.log(ab)//1-10 with out 3
+    
+  }
+  document.body.style.backgroundImage = 'url("css/bg.jpg")'//icant set bg image
+ let el =  document.getElementsByTagName('img');
+ console.log(el[0]);
+ el[0].style.borderRadius = '100px'
+  
+  //what about brak return continue in function ithink iknow in loop
+  
+  
+  //nextSlide and prevSlide tellme deepky
+  </script>
+</body>
+
+</html>

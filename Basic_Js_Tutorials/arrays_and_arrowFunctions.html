@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+  var a = !Number(1);
+  console.log(a)
+    function check(value){
+      let number = Number(value);
+      if(value.trim === '')
+      {
+        return 'Value Is Required!';
+      }else if(!Number(value) !== false){
+        return 'Invalid Number';
+      }else{
+        return number%2 == 0?`${number} Is Even Number`:`${number} Is Odd Number`;
+      }
+    }
+    //multidimensional array 
+    const student = [
+      {name : 'Aminu', score : 100},
+      {name : 'Abebe', score : 90}
+    ];
+    student[0].age = 20;//add
+    student[0].name = 'Mohammed';//modify or update
+    let x = student[0].score;//acsess
+    let y = student[1]['name'];//acsess
+    console.warn(y)
+    console.log(student)//array
+    console.log(student[0])//object
+    console.log(student[1].name)//method
+    
+    //array and array methods
+    let nums = [1,2,3,4,5];
+    console.log(nums)
+    const r = nums.filter(num => num < 2 );
+    console.log(r)
+    
+   //arrow function
+   const hello = (name) =>{
+     return `Hello, Welcome Back ${name}`;
+   }
+   
+   let myScore = [
+     {cname : 'HTML', cscore : 100},
+     {cname : 'CSS',cscore : 80}
+   ];
+   let re = myScore.find(sc => sc.cscore >= 90);
+   console.log(re);//object
+   console.log(re.cname);//method //HTML
+   console.log(myScore)//ARRAY
+   let items = [
+     {id : 101, name : 'Book', price : 100},
+     {id : 102, name : 'Laptop', price : 70000},
+     {id : 103, name : 'TV' , price : 20000}
+   ];
+   console.warn(items)//array
+   console.warn(items[0])//object
+   console.warn(items[0].name)//method
+   //now we can Describe
+   var iarray = items;
+   var izero = items[0];
+   var ione = items[1]
+   var itwo = items[2];
+   function showItems(){
+     return `First Item Is :- Id ${izero.id}     Name ${izero.name}   Price ${izero.price}`;
+   }
+   console.log(showItems());
+   let res = items.find(it => it.price <= 1000 );
+  console.log(res);
+    console.log(res.id);
+   
+   
+  </script>
+</body>
+
+</html>

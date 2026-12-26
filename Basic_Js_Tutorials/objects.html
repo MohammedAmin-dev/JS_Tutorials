@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //objects
+    //object is multiple or compound type that store datas by using key value pair
+    const student = {
+      id : 1001,
+      name : 'Mohammedmain Ahmed',
+      age : 21,
+      country : 'Ethiopia',
+      department : 'IT',
+      year : 2,
+      skills : ['HTML','CSS','JS'],
+      info :  function(){
+        return `Hello Iam ${this.name} and Iam ${this.age} Years Old . I am From ${this.country} .Iam ${this.year} Year ${this.department} Student. I Developed ${this.skills} Skills.`;
+      }
+    };
+    console.warn(student.info())
+    //lets add new value
+    /*student.country = 'Ethiopia';//add
+    student.department = 'WDDBA';//modify
+   delete student.name;//to dlete
+   
+    console.log(student)//object
+    console.log(student.name)//method
+    */
+   // we can acsess objext by 2 notaitions //1 dot naotation
+   console.log(student)
+   let Name = student.name;
+   console.log(Name)
+   //2, braket notation
+   let Nam = student['name'];
+   console.log(Nam)
+   
+   //object buit in methods
+   //Object.keys(), Object.values(), Object.entries()
+   let objectKeys = Object.keys(student);
+   console.log(objectKeys)//to get keys only
+   let objectValues = Object.values(student);
+   console.log(objectValues[0])//values but we can both of them acsess like indexed array
+   let objectEntries = Object.entries(student);
+   console.log(objectEntries)//key value pair by nested array
+   console.log(objectEntries[1])
+  </script>
+</body>
+
+</html>

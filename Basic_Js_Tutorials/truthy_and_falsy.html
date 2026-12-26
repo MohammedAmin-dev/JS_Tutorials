@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    
+    let value = true ? 'Iam True':'Iam False';
+        console.log(value);
+    //loop functions
+    function sayHello(n){
+     let = events = []
+      for(let x = 1; x <= n; x++){
+        console.log(`${x} Iam Sorry\n`);
+        events.push(x)
+      }
+      return events;
+      
+    }
+    sayHello(10);
+    console.log(sayHello(3))
+    let T = new Date();
+    console.log(T)//Object
+    let time = T.getTime();
+    let hour = T.getHours();
+    let fullyear = T.getFullYear();
+    let minute = T.getMinutes();
+    let seconds = T.getSeconds();
+    let date = T.getDay();
+    let month = T.getMonth();
+    console.log(`
+    Time Is ${time},\n
+      Hour Is ${hour},\n 
+      Full Year Is ${fullyear},\n 
+      Minute Is ${minute}, \n 
+      Seconds Is ${seconds},\n 
+      Date Is ${date},\n 
+      Month Is ${month}
+    `)//what are they tell me deply
+    class myObject{
+      //Iam Just Tring to creat calss and clanew my Class and get Itesm aand acsess it like get time and other
+      conustruct(name,age,skill){
+        this.name = name;
+        this.age = age;
+        this.skill = skill;
+      }
+    }
+   let my = new myObject('abebe',21,'it');
+    console.log(my)//object
+console.log  (  my.name)//undefined
+//while loop
+var x = 10;
+document.write(`___Loop Start___`+"</br>");//deep html diffrence bn void tag container tag and standalone tage example </br> and <br> and <input type="" /> and <input type="">
+while(x >= 1){
+  document.write(`
+  ${x}.Hello World`+"<br>");
+  x--;
+}
+document.write(`___Loop End___`+"</br></br>");
+//do..while loop
+var y = 1;
+document.write(`_ _ _ Start _ _ _`+"</br>");
+do{
+  document.write(y+"</br>");
+  y++;
+}while(y <= 10);
+document.write(`_ _ _ End _ _ _`+"</br>");
+//for in objects
+var student = {
+  Fname : 'Abebe',
+  Lname : 'Kebede',
+  age : 22,
+  Dep : 'Computer Science'
+}
+var a,b;//what is this declaration?
+for( a in student){
+  b = student[a];
+  console.log(a+" => "+b);
+}
+console.log(student)//object
+//Logical Operators 
+//And &&
+//true && true is true
+console.log(true && true)//true
+//false && false is false
+console.log(false && false)//false
+//true && false is false
+console.log(true && false)//false
+//flse &- true is false
+console.log(false && true)//false
+//OR ||
+//true || true is true
+console.log(true || true)//true
+//true || false is true
+console.log(true || false);//true
+//false || true is true
+console.log(false || true)//true
+//false || false is false
+console.log(false || false)//false
+
+//Null
+let xy = null;
+console.log(xy)//null
+//empty
+let yx = "";
+console.log(yx)//nothing happend
+//undefined not known or not declered
+//console.log(bbb)//is not defined
+
+const condition = false;
+if(!condition){
+  console.log(1)//true
+}else{
+  console.log(0)//false
+}
+
+  </script>
+</body>
+</html>

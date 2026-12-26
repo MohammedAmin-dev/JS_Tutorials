@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //Loops
+    //looos is controls tatment used to work an repated actionn or program in the computer
+    //example we have to see numbers count from 1 -10 so we can easly
+    for(let x = 1; x <= 10; x++){
+      //code to ne exaceuted repatedly here..
+      console.log(`${x}\n`);
+    }
+    //Iteration -  means one term of loop exanple x , x= 1 , x++ so x is 1 this is one iteration
+    //x++ means is x = x+1;
+    //loop have 3 main parts
+    //A, Initialization
+    //let x = 1; is off bu one and let x = 0; is off by 0
+    //B,Condition  -is decission how many times repate x <= 10; so tje maximum repte lumit is 10
+    //if condition not set the loop will be infinite or uninfinity loop so take care
+    //C, Update have tow parts incremnt ++ and decrement --
+    //inc x++ and dec x--
+    //Classificatuon Of Loops Loop Can Classify in To 3 
+    //1, For Loop- we use for loop to count numerical datas see example above syntax is for(initial,condition, increment and decrement){code to be executed}
+    let names = ['abebe','kebede'];
+    for(let i = 0; i < names.length; i++){
+      console.log(names[i])
+    }
+    //2, While Loop - when condituon is not defined or when we dont have sure codition syntax while(condituon){code here}
+    let a = 10;
+    while(a >= 1){
+      console.log(`${a} While Loop Working!`);
+      a--;
+    }
+    //we can know total
+    let ab = 1;
+    let total = 0;
+    while(ab <= 10){
+      total = total+ab;//is equal to total += ab;
+      console.log(ab)
+      ab++;
+    }
+    console.log(total)/* this logic is here
+    total = 0
+total = 0 + 1
+total = 1 + 2
+total = 3 + 3
+total = 6 + 4
+total = 10 + 5
+    */
+    //for array length
+    let fruits = ['Apple','Banana','Mango'];
+    let ba = 0;//becuse indexed array always start from 0
+    while(ba < fruits.length){
+      console.log(`${ba} . I Like ${fruits[ba]}`);
+      ba++;
+    }
+    
+    //do while loop - when loop work once befor checking condition do{code}while(condition)
+    let xy = 1;//initial
+    do{
+      console.log(`${xy} . Iam a Programmer!!\n`);//at least one time works before condition check
+      xy++;
+    }while(xy <= 5)
+    
+  //for of loop in js is used to get sungle value of an array and string
+//  is used to acsess array value syntax for(let value of array){}
+let vegitables = ['Carrot','Onion','Salad'];
+console.clear()
+for(let v of vegitables){
+  console.log(`${v}`);//carrot, Onion, Salad, we can set by order lists
+  for(let z = 1; z <= vegitables.length; z++){
+    console.log(`${z} . ${v}`)//it works but not profesional
+  }
+}
+//anothet
+let scores = [85, 45, 90, 35, 70];
+
+let passed = 0;
+
+for (let score of scores) {
+    if (score >= 50) {
+        passed++;
+    }
+}
+
+console.log(passed); // 3
+//for in loop - to read property and keys in the object
+let student = {
+  name : 'Mohammed!',
+  age : 21,
+  email : 'aminu@example.com'
+};
+//we can acsess object remeber .notation and braket notation but i cant un .
+console.log(student.name)//mohammed
+console.log(student[name])//undefined
+console.log(student['name'])//mohammed
+for(let key in student){
+  console.log(`${key} => ${student[key]}`);
+}
+//for array index
+let colors = ['white','red','blue'];
+console.log(colors[0])//white
+for(let index in colors){
+  
+  console.warn(index, colors[index]);
+}
+//forEach()
+//its diftrent from.others becuse its not statment its array method acsess by . dot
+//syntax : array.forEach(function(value , index){  code here  });
+//example 1 value
+let Names = new Array('aminu','abebe','sara');
+console.log(Names);
+Names.forEach(function(n){
+  console.log(n);//what is n , how can i do if i want to arrow function
+});
+//example 2 imdex and value
+Names.forEach(
+  function(n,i){
+    console.log(`Key => ${i}, Value => ${n}`)//how js know n isvalue and i is key
+  }
+);
+//example 3 , show students result associative or multidimensional array
+let Scores = [
+  {id : 1001, 'name' : 'Mohammedamin',age : 22, grade : 90},
+  {id : 1002, name : 'Abebe', age : 21, grade : 80},
+  {id : 1003, name : 'Sara', age : 20, grade : 50}
+];
+console.log(typeof Scores)//checking is it object
+let me = JSON.stringify(Scores);//and converse to strung
+console.log(me)//working
+console.log(typeof me)//string
+console.log(Scores)
+Scores.forEach(
+  function(value, index)
+  {
+    console.log(`Index => ${index}, Id => ${value.id}, Name => ${value.name} Age => ${value.age}, Grade => ${value.grade}`);
+    //value.name is object name
+    //value.age is object Age
+  }
+);
+  
+//Nested Loops
+//loop in onther loop
+for(let abcd = 1; abcd <= 3; abcd++){
+  for(let dcba = 1; dcba <= 5; dcba++){
+    console.log(`${abcd} = ${dcba}`)//5 can repeate 3 times
+  }
+}
+   console.clear() 
+   //Return, Continue and Break
+   //continue - Jump Current Iteration
+   for(let j = 1; j <= 10 ; j++){
+     if(j == 7){
+       continue;
+     }
+     console.log(j);
+   }
+    //even checking
+    for(let h = 0; h <= 10; h++){
+      if(h % 2 === 0)//its even
+      {
+        console.log(h)
+      }else{
+        continue;//jump all odd numbers
+      }
+      
+    }
+    //Break - stop all loop
+    for(let k = 1; k <= 10; k++){
+      if(k === 3){
+        break;
+      }
+      console.log(k)//1 and 2
+    }
+    //find Numbers
+    let l = 1;
+    while( l <= 100){
+      //console.log(l);
+      l++
+      if( l === 10){
+        console.log(` 10 Is Found!`);
+        break;
+      }
+      console.log(l)
+    }
+  </script>
+</body>
+
+</html>

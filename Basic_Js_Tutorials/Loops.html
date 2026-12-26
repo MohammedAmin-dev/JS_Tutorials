@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <script>
+    //loops
+    //for loop - for counter
+    for(let i = 0; i <= 5; i++)
+    {
+      console.warn(`${i} Iam Developer Aminu`);
+    }
+    //while - when our session is condituon based
+   let x = 0;
+   while(x <= 10)
+   {
+     console.log(`${x} . Iam Programmer Mohammed Amin`);
+     x++;
+   }
+   //do while loop - the loop minimum work at once
+   let y = 1;
+   do{
+     console.error(`${y} Iam Learning JS`);
+     y++;
+   }while(y == 10)//once
+  //for in loop - to get object keys
+  let myObject = {
+    id : 'ABC1234',
+    name : 'Abebe',
+    department : 'Auto'
+  };
+  console.log(myObject)
+  for(const myKey in myObject)
+  {
+     console.log(myKey,myObject[myKey]);/*
+     id ABC1234
+name Abebe
+department Auto*/
+  }
+  //for of loops - iterabke value
+  let fruits = [
+    'Apple',
+    'Banana',
+    'Mango'
+  ];
+  for(const fruit of fruits){
+    console.log(`I Like ${fruit}`)
+  }
+  //forEach Loop - call back array items
+  fruits.forEach((fruit,index) => {
+    console.log(index,fruit)//all valies with index
+  });
+  
+  //break, continue , return
+  //return -  to stoo loops and condition (call abck  returned value to functuon)
+  function findNumbers()
+  {
+    for(let ab = 1; ab <= 10; ab++)
+    {
+      if(ab === 5){
+       return `Found 5`;//1,2,3,4,and Found 5
+      }
+      console.log(ab)
+    }
+  }
+  console.log(findNumbers())
+  //break - to stop loops
+  for(let abc = 1; abc <= 10; abc++){
+    if(abc == 4){
+      break;
+    }
+    console.log(abc)
+  }
+  //continue - to jump current i teration
+  for(let abcd = 1; abcd <= 10; abcd++){
+    if(abcd == 5){
+      continue;
+    }
+    console.log(abcd)
+  }
+  </script>
+</body>
+
+</html>

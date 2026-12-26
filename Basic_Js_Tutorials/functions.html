@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <button type="submit" id="btn">Click Me</button>
+  <script type="text/javascript" charset="utf-8">
+    //event
+    const btn = document.getElementById('btn');
+    btn.addEventListener('click',(event)=>
+    {
+      console.log('Button Clicked!');
+    });
+    
+    //arrow
+    const great = (age) =>{ 
+      console.log('Hello! '+age);
+    }
+    great(10);
+    
+    const hello = function(name){
+      console.error('Hello! '+name);
+    }
+    hello('aminu');
+    
+    const add = (a,b) =>
+    {
+      let r = a+b;
+      return r
+    }
+    let f = add(1,2);
+    console.log(f);
+    
+    
+    
+    let a = prompt('Full Name');
+    console.log(a);
+    //let b = confirm('Do You Want to Submit');
+    if(a === null)
+    {
+      console.log('Cancelled!!');
+    }
+    else {
+      console.log('Yes!');
+    }
+    let b = '';
+    if(b)
+    {
+      console.log('Ok');
+    }
+    else {
+      console.log('Cancel');
+    }
+    
+    const value = Number(10);
+
+if (Number.isNaN(value)) {
+  console.log('Invalid number');
+} else {
+  console.log('Valid number');
+}
+  </script>
+</body>
+
+</html>

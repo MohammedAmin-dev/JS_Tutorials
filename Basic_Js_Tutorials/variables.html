@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  <input type="password" name="" id="pas" placeholder="Password">
+  <br>
+  <button type="button" id="btn">Save</button>
+ <script>
+ //best practice to set variables use
+
+   let name = 'abebe';
+   //declaration
+   //initialization
+   //assignment
+   
+   console.log(name)
+   let a;       // declaration
+a = 10;      // assignment + initialization
+a = 20;      // reassignment
+
+const b = 5; // declaration + initialization
+// b = 10;   // Error: const cannot be reassigned
+let student = {
+  name : 'aminu',
+  age : 21
+}
+let ob = student.name = 'abebe';
+console.log(ob)
+  const fruits = [
+    'Apple',
+    'Banana',
+    'Mango'
+  ];
+  fruits[0] = 'Carrot';//muttation
+  console.log(fruits[0])
+  
+  //1,var
+  /*
+  - Can Be Re Declerd
+  - Can Be Reassigned aValue
+  -Only Have Global and Function Scope
+  -Variable are Hoisted On Top and Can be Used anywhere
+  -Can Be Redeclered anywhere in the program!
+  
+  */
+  //let
+  /*
+  -Cannot Be Redeclered
+  -Can be Reassigned avalue
+  -Can Have Block Scope
+  -Variable Must Be initialize Before Use
+  -Can Be redeclered Inside ablock
+  -
+  */
+  //const
+  /*
+  -Cannot Be Redeclered
+  -Cannot Reassign The Value
+  -Can Have Block Scope
+  -variable must be initiakized
+  -can never be redeclered!
+  */
+  var z = 10;
+  var z = "" ;
+  console.error(z)
+  //.length and .value
+  let myName = 'abebe';
+  
+  //document.write(myName.toUpperCase());
+  let input = document.getElementById('pas');
+  let btn = document.getElementById('btn');
+  
+  function hello(){
+    let inputleng = input.value.length;
+    alert(`Hello Your Password Length Is ${inputleng}`);
+    input.value = '';
+  }
+  btn.onclick = hello;
+  console.log(btn)
+  //additional str methods
+  let username = 'Mohammed Amin';
+  let user = username.replace('Amin','Developer')
+  console.warn(user)
+  console.log(username.includes('@'));
+  let email = 'aminuexample.com';
+  let ab = email.includes('@') ? 'Valid Email✅' : 'Invalid Email❌';
+  console.log(ab)
+  //arrays
+  //indexed numerical
+  let lang = [
+    'HTML',
+    'CSS',
+    'JS'
+  ];
+  let l = lang.length - 2;
+  console.log(lang[l])
+  //assoc in js object
+  let languges = {
+    structure : 'HTML',
+    enhancment : 'CSS',
+    interactive : 'JS',
+    daynamic : 'PHP'
+  }
+  console.log(languges)
+  
+  //multidimesional array
+  let matrix = [
+    [1,2,3],
+    [4,5,6]
+  ];
+  console.log(matrix[0][0])
+  let one = matrix[0][0];
+  forEach(matrix => mat)
+  {
+    console.log(mat)
+  }
+</script> 
+</body>
+
+</html>
