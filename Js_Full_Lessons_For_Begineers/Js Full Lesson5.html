@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced Calculator</title>
+</head>
+<body>
+
+  <h1>JavaScript Calculator</h1>
+
+  <input type="number" id="n1" placeholder="First number">
+
+  <select id="op">
+    <option value="+">Addition (+)</option>
+    <option value="-">Subtraction (-)</option>
+    <option value="*">Multiplication (*)</option>
+    <option value="/">Division (/)</option>
+    <option value="%">Remainder (%)</option>
+    <option value="**">Power (**)</option>
+  </select>
+
+  <input type="number" id="n2" placeholder="Second number">
+
+  <br><br>
+
+  <button type="button" onclick="calc()">Calculate</button>
+  <button type="button" onclick="clearCalc()">Clear</button>
+
+  <h2 id="r">Result will appear here</h2>
+
+  <script>
+
+    // ከHTML ውስጥ elements እናገኛለን
+    const no1Input = document.getElementById('n1');
+    const no2Input = document.getElementById('n2');
+    const opInput = document.getElementById('op');
+    const result = document.getElementById('r');
+
+    function calc() {
+
+      // በመጀመሪያ የinput እሴቶችን String እንደሆኑ እናነባለን
+      const value1 = no1Input.value;
+      const value2 = no2Input.value;
+
+      // ባዶ ከሆኑ ስሌቱን እናቆማለን
+      if (value1 === '' || value2 === '') {
+        result.textContent = 'እባክዎ ሁለቱንም ቁጥሮች ያስገቡ';
+        return;
+      }
+
+      // String ወደ Number እንቀይራለን
+      const no1 = Number(value1);
+      const no2 = Number(value2);
+
+      // የተመረጠውን operator እናነባለን
+      const op = opInput.value;
+
+      // ውጤቱን የሚይዝ variable
+      let r;
+
+      // በoperator መሠረት ስሌቱን እንሠራለን
+      switch (op) {
+
+        case '+':
+          r = no1 + no2;
+          break;
+
+        case '-':
+          r = no1 - no2;
+          break;
+
+        case '*':
+          r = no1 * no2;
+          break;
+
+        case '/':
+
+          // በዜሮ መካፈልን እንከለክላለን
+          if (no2 === 0) {
+            result.textContent = 'በዜሮ መካፈል አይቻልም';
+            return;
+          }
+
+          r = no1 / no2;
+          break;
+
+        case '%':
+
+          // % የቀሪ ውጤትን ይመልሳል
+          if (no2 === 0) {
+            result.textContent = 'በዜሮ መካፈል አይቻልም';
+            return;
+          }
+
+          r = no1 % no2;
+          break;
+
+        case '**':
+
+          // የመጀመሪያውን ቁጥር ወደ ሁለተኛው ኃይል እናደርጋለን
+          r = no1 ** no2;
+          break;
+
+        default:
+          r = 'Invalid Operator';
+      }
+
+      // የተሰላውን ውጤት እናሳያለን
+      result.textContent = 'Result: ' + r;
+    }
+
+    function clearCalc() {
+
+      // ሁለቱንም input ባዶ እናደርጋለን
+      no1Input.value = '';
+      no2Input.value = '';
+
+      // የመጀመሪያውን operator እንመልሳለን
+      opInput.value = '+';
+
+      // የውጤት ጽሑፉን እንቀይራለን
+      result.textContent = 'Result will appear here';
+    }
+
+  </script>
+
+</body>
+</html>

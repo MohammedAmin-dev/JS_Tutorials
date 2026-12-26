@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Practice Revision</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;min-height:100vh;font-family:Georgia,serif;text-align:center;background:lightgray;color:#222}
+.calc,.panel{width:min(100%,520px);margin:20px auto;padding:20px;border:2px solid darkblue;border-radius:16px;background:white}
+input,select,button{margin:7px;padding:10px;font:inherit}
+button{cursor:pointer;border:0;border-radius:8px;background:darkblue;color:white}
+button:disabled{cursor:not-allowed;opacity:.6}
+#result{min-height:1.5em}
+.message{font-weight:bold}
+.good{color:green}.warning{color:darkorange}.bad{color:darkred}
+.active{outline:3px solid orange}
+#slide{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid darkblue}
+</style>
+</head>
+<body>
+<h1>JavaScript Practice Page</h1>
+<p>Calculator, DOM, events, objects, loops, date, numbers and image slider.</p>
+
+<!-- CALCULATOR: type=button because this button runs JS, not form submission. -->
+<section class="calc" id="calculator">
+<h2>Calculator</h2>
+<label for="n1">Number 1</label>
+<input type="number" id="n1" step="any" placeholder="First number"><br>
+<label for="op">Operator</label>
+<select id="op">
+<option value="+">Add (+)</option><option value="-">Subtract (-)</option>
+<option value="*">Multiply (*)</option><option value="/">Divide (/)</option>
+</select><br>
+<label for="n2">Number 2</label>
+<input type="number" id="n2" step="any" placeholder="Second number"><br>
+<button type="button" id="calculateButton">Calculate</button>
+<button type="button" id="clearButton">Clear</button>
+<h3 id="result" aria-live="polite">Result will appear here.</h3>
+</section>
+<button type="button" id="toggleCalculator">Hide Calculator</button>
+
+<!-- PASSWORD INPUT: demonstrates value, type, length and input event. -->
+<section class="panel">
+<h2>Password Length Demo</h2>
+<input type="password" id="password" placeholder="Type sample text">
+<button type="button" id="showPassword">Show</button>
+<p id="passwordMessage" class="message" aria-live="polite"></p>
+</section>
+
+<!-- SELECTORS AND CSS -->
+<section class="panel" id="selectorPanel">
+<h2 id="heading">DOM Selector Practice</h2>
+<p class="description">First matching paragraph.</p>
+<p class="description">Second matching paragraph.</p>
+<button type="button" id="styleButton">Change heading style</button>
+<button type="button" id="classButton">Toggle active class</button>
+</section>
+
+<!-- document.body and color input -->
+<section class="panel">
+<h2>Change Page Background</h2>
+<input type="color" id="colorPicker" value="#d3d3d3">
+<button type="button" id="resetColor">Reset background</button>
+</section>
+
+<section class="panel">
+<h2>Object Practice</h2>
+<button type="button" id="showObject">Show object</button>
+<p id="objectOutput"></p>
+</section>
+
+<section class="panel">
+<h2>Odd and Even</h2>
+<input type="number" id="evenInput" step="1" placeholder="Whole number">
+<button type="button" id="checkEven">Check</button>
+<p id="evenResult"></p>
+</section>
+
+<section class="panel">
+<h2>Date and Greeting</h2>
+<button type="button" id="greetingButton">Show greeting</button>
+<p id="greetingResult"></p>
+</section>
+
+<section class="panel">
+<h2>Loop Practice</h2>
+<button type="button" id="loopButton">Run loop examples</button>
+<p>Open the browser console to see the output.</p>
+</section>
+
+<!-- Put slide1.jpg, slide2.jpg and slide3.jpg beside this HTML file. -->
+<section class="panel">
+<h2>Image Slider</h2>
+<img id="slide" src="slide1.jpg" alt="Slider image">
+<br><button type="button" id="previousSlide">Previous</button>
+<button type="button" id="nextSlide">Next</button>
+<p id="slideStatus"></p>
+</section>
+
+<script>
+"use strict";
+
+// SELECTORS:
+// getElementById returns one element or null.
+// querySelector returns the first matching element.
+// querySelectorAll returns a NodeList of all matching elements.
+const number1Input = document.getElementById("n1");
+const number2Input = document.getElementById("n2");
+const operatorInput = document.getElementById("op");
+const resultElement = document.querySelector("#result");
+const calculator = document.querySelector(".calc");
+const descriptions = document.querySelectorAll(".description");
+
+// CALCULATOR:
+function calculate() {
+  // .value is a String. Check empty strings BEFORE converting.
+  const raw1 = number1Input.value;
+  const raw2 = number2Input.value;
+
+  if (raw1 === "" || raw2 === "") {
+    resultElement.textContent = "Please enter both numbers.";
+    resultElement.className = "message bad";
+    return; // Exit this function; do not continue to switch.
+  }
+
+  // valueAsNumber converts number input to a Number (or NaN).
+  const a = number1Input.valueAsNumber;
+  const b = number2Input.valueAsNumber;
+  const operator = operatorInput.value;
+
+  if (!Number.isFinite(a) || !Number.isFinite(b)) {
+    resultElement.textContent = "Please enter valid finite numbers.";
+    resultElement.className = "message bad";
+    return;
+  }
+
+  let answer;
+  switch (operator) {
+    case "+":
+      answer = a + b;
+      break; // Exit switch; otherwise later cases may run.
+    case "-":
+      answer = a - b;
+      break;
+    case "*":
+      answer = a * b;
+      break;
+    case "/":
+      // if/else is allowed inside a switch case.
+      if (b === 0) {
+        resultElement.textContent = "You cannot divide by zero.";
+        resultElement.className = "message bad";
+        return;
+      }
+      answer = a / b;
+      break;
+    default:
+      resultElement.textContent = "Invalid operator.";
+      resultElement.className = "message bad";
+      return;
+  }
+
+  // textContent displays text safely; it does not parse HTML.
+  resultElement.textContent = "Answer: " + answer;
+  resultElement.className = "message good";
+  console.log("Calculation:", a, operator, b, "=", answer);
+}
+
+document.getElementById("calculateButton").addEventListener("click", calculate);
+
+document.getElementById("clearButton").addEventListener("click", function () {
+  number1Input.value = "";
+  number2Input.value = "";
+  resultElement.textContent = "Result will appear here.";
+  resultElement.className = "";
+  number1Input.focus();
+});
+
+// SHOW/HIDE: hidden is a Boolean property. ! reverses true/false.
+const toggleButton = document.getElementById("toggleCalculator");
+toggleButton.addEventListener("click", function () {
+  calculator.hidden = !calculator.hidden;
+  toggleButton.textContent = calculator.hidden ? "Show Calculator" : "Hide Calculator";
+});
+
+// PASSWORD: the input event fires as the value changes.
+const passwordInput = document.getElementById("password");
+const passwordMessage = document.getElementById("passwordMessage");
+passwordInput.addEventListener("input", function (event) {
+  const text = event.target.value; // target is the element that fired the event.
+  const characterCount = text.length; // length belongs to the String.
+  if (characterCount === 0) {
+    passwordMessage.textContent = "Nothing entered yet.";
+    passwordMessage.className = "message";
+  } else if (characterCount <= 4) {
+    passwordMessage.textContent = "You entered " + characterCount + " characters.";
+    passwordMessage.className = "message bad";
+  } else if (characterCount <= 8) {
+    passwordMessage.textContent = "You entered " + characterCount + " characters.";
+    passwordMessage.className = "message warning";
+  } else {
+    passwordMessage.textContent = "You entered " + characterCount + " characters.";
+    passwordMessage.className = "message good";
+  }
+});
+
+// .type is a String property of an input element.
+document.getElementById("showPassword").addEventListener("click", function () {
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    this.textContent = "Hide";
+  } else {
+    passwordInput.type = "password";
+    this.textContent = "Show";
+  }
+});
+
+// CSS style: JS uses camelCase, e.g. backgroundColor (CSS uses background-color).
+const heading = document.querySelector("#heading");
+document.getElementById("styleButton").addEventListener("click", function () {
+  heading.style.color = "darkblue";
+  heading.style.backgroundColor = "lightyellow";
+  heading.style.border = "2px solid orange";
+  heading.style.padding = "12px";
+  heading.style.borderRadius = "10px";
+});
+document.getElementById("classButton").addEventListener("click", function () {
+  heading.classList.toggle("active");
+});
+
+// querySelectorAll returns multiple elements; forEach visits each one.
+descriptions.forEach(function (paragraph, index) {
+  paragraph.style.color = index === 0 ? "darkgreen" : "darkslateblue";
+});
+
+// document.body directly refers to the body element.
+const colorPicker = document.getElementById("colorPicker");
+colorPicker.addEventListener("input", function () {
+  document.body.style.backgroundColor = colorPicker.value;
+});
+document.getElementById("resetColor").addEventListener("click", function () {
+  document.body.style.backgroundColor = "lightgray";
+  colorPicker.value = "#d3d3d3";
+});
+
+// OBJECT LITERAL, CONSTRUCTOR FUNCTION, for...in, JSON:
+const student = {
+  name: "Aminu",
+  department: "WDDBA",
+  year: 2,
+  hobbies: ["Programming", "Reading", "Exercise"]
+};
+
+function Person(name, age, country) {
+  this.name = name;
+  this.age = age;
+  this.country = country;
+}
+const person1 = new Person("Abebe", 24, "Ethiopia");
+console.log("Object literal:", student);
+console.log("Constructor object:", person1);
+
+// for...in gives property keys; use object[key] to read values.
+for (const key in student) {
+  console.log(key, student[key]);
+}
+
+const studentJSON = JSON.stringify(student); // Object -> JSON string
+console.log(studentJSON);
+const studentAgain = JSON.parse(studentJSON); // JSON string -> Object
+console.log(studentAgain.name);
+
+document.getElementById("showObject").addEventListener("click", function () {
+  document.getElementById("objectOutput").textContent =
+    student.name + " studies " + student.department + ".";
+});
+
+// EVEN/ODD: % returns the remainder.
+document.getElementById("checkEven").addEventListener("click", function () {
+  const raw = document.getElementById("evenInput").value;
+  const output = document.getElementById("evenResult");
+  if (raw === "") {
+    output.textContent = "Enter a whole number first.";
+    return;
+  }
+  const number = Number(raw);
+  if (!Number.isInteger(number)) {
+    output.textContent = "Please enter a whole number.";
+    return;
+  }
+  output.textContent = number % 2 === 0
+    ? number + " is Even."
+    : number + " is Odd.";
+});
+
+// DATE: getHours() returns 0 through 23 in the device's local time zone.
+document.getElementById("greetingButton").addEventListener("click", function () {
+  const now = new Date();
+  const hour = now.getHours();
+  let greeting;
+  if (hour < 12) greeting = "Good Morning!";
+  else if (hour < 17) greeting = "Good Afternoon!";
+  else if (hour < 21) greeting = "Good Evening!";
+  else greeting = "Good Night!";
+  document.getElementById("greetingResult").textContent =
+    greeting + " Local time: " + now.toLocaleTimeString();
+});
+
+// LOOPS, break, continue, while and do...while:
+document.getElementById("loopButton").addEventListener("click", function () {
+  console.log("--- for loop ---");
+  for (let i = 1; i <= 5; i++) console.log(i);
+
+  console.log("--- break: stop at 4 ---");
+  for (let i = 1; i <= 7; i++) {
+    if (i === 4) break; // Leave the whole loop.
+    console.log(i);
+  }
+
+  console.log("--- continue: skip 3 ---");
+  for (let i = 1; i <= 5; i++) {
+    if (i === 3) continue; // Skip this iteration only.
+    console.log(i);
+  }
+
+  console.log("--- while ---");
+  let count = 1;
+  while (count <= 3) {
+    console.log(count);
+    count++;
+  }
+
+  console.log("--- do...while: executes at least once ---");
+  let doCount = 1;
+  do {
+    console.log(doCount);
+    doCount++;
+  } while (doCount <= 3);
+});
+
+// NaN: do not compare with === NaN; use Number.isNaN().
+const converted = Number("hello");
+console.log(converted, typeof converted, Number.isNaN(converted));
+
+// IMAGE SLIDER: replace these names with real image files beside this HTML.
+const slides = ["slide1.jpg", "slide2.jpg", "slide3.jpg"];
+let currentIndex = 0;
+const slideImage = document.getElementById("slide");
+const slideStatus = document.getElementById("slideStatus");
+
+function showSlide() {
+  slideImage.src = slides[currentIndex];
+  slideStatus.textContent = "Image " + (currentIndex + 1) + " of " + slides.length;
+}
+function nextSlide() {
+  currentIndex++;
+  if (currentIndex >= slides.length) currentIndex = 0;
+  showSlide();
+}
+function prevSlide() {
+  currentIndex--;
+  if (currentIndex < 0) currentIndex = slides.length - 1;
+  showSlide();
+}
+document.getElementById("nextSlide").addEventListener("click", nextSlide);
+document.getElementById("previousSlide").addEventListener("click", prevSlide);
+showSlide();
+
+// return exits the function and sends a value back to the caller.
+function addOne(number) {
+  return number + 1;
+}
+console.log("addOne(5):", addOne(5));
+</script>
+</body>
+</html>

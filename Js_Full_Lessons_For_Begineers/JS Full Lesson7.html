@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course 1 - Arrays and Loops</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;padding:20px}main{max-width:900px;margin:auto}section{background:white;padding:18px;margin:15px 0;border-radius:12px}button{padding:10px;margin:4px;cursor:pointer}#out{white-space:pre-wrap;background:#eaf1ff;padding:14px;min-height:100px}pre{background:#172033;color:#eaf1ff;padding:12px;overflow:auto}
+</style></head>
+<body><main>
+<h1>Course 1 — Arrays, Loops, Searching and Array Methods</h1>
+<p>Independent practice file. ይህ ፋይል ብቻውን ይሰራል፤ ከሌሎቹ ጋር አይገናኝም።</p>
+<section><h2>Run examples / ምሳሌዎችን አስኪድ</h2>
+<button id="b1">Array basics</button><button id="b2">Loop types</button><button id="b3">Add / remove / copy</button><button id="b4">Search methods</button><button id="b5">Transform / calculate</button><button id="b6">Odd / even fix</button><div id="out">Results appear here...</div></section>
+<section><h2>ዋና ልዩነቶች</h2><ul>
+<li>Array index ከ 0 ይጀምራል። <code>length</code> የelement ብዛት ነው።</li>
+<li><code>for</code> በindex ለመሄድ፤ <code>for...of</code> values ለማግኘት፤ <code>for...in</code> keys/indexes ለማግኘት።</li>
+<li><code>forEach()</code> የArray method ነው፤ የloop keyword አይደለም።</li>
+<li><code>find()</code> አንድ የመጀመሪያ ውጤት፤ <code>filter()</code> ሁሉንም ተዛማጅ ውጤቶች ይመልሳል።</li>
+<li><code>map()</code> አዲስ array፤ <code>reduce()</code> አንድ የተጠቃለለ ውጤት።</li>
+<li><code>push/pop/shift/unshift/splice/sort</code> original array ይቀይራሉ። <code>slice/map/filter</code> አዲስ array ይመልሳሉ።</li>
+</ul></section>
+</main>
+<script>
+'use strict';
+// SECTION 1: ARRAY CREATION / Array መፍጠር
+// Prefer [] for ordinary arrays. ለመደበኛ array [] መጠቀም ይመረጣል።
+const fruits = ['Apple','Banana','Mango'];
+// new Array() also works, but [] is usually clearer. ይህም ይሰራል።
+const moreFruits = new Array('Orange','Grape');
+const first = fruits[0]; // index 0 = first element / የመጀመሪያ element
+const last = fruits[fruits.length - 1]; // last index is length - 1
+
+// Objects inside arrays: your random1.html student score practice.
+const students = [
+ {name:'Amin',score:85},{name:'Sara',score:45},{name:'Abel',score:90},
+ {name:'Hana',score:35},{name:'Dawit',score:70}
+];
+const out = document.getElementById('out');
+function show(value){out.textContent += String(value) + '\n';console.log(value)}
+function clear(){out.textContent=''}
+
+// SECTION 2: LOOP TYPES / የLoop አይነቶች
+document.getElementById('b1').addEventListener('click',()=>{
+ clear();show('Array: '+JSON.stringify(fruits));show('First: '+first);show('Last: '+last);show('Length: '+fruits.length);
+});
+document.getElementById('b2').addEventListener('click',()=>{
+ clear();
+ // Classic for: index is available. for loop: index ሲያስፈልግ።
+ for(let i=0;i<fruits.length;i++){show(`for -> index ${i}: ${fruits[i]}`)}
+ // for...of returns values. for...of value ይሰጣል።
+ for(const fruit of fruits){show('for...of -> '+fruit)}
+ // for...in returns keys (array indexes are strings). for...in index/key ይሰጣል።
+ for(const index in fruits){show(`for...in -> key ${index}, value ${fruits[index]}`)}
+ // forEach is a method and gives value, index, and the array. forEach method ነው።
+ fruits.forEach((fruit,index)=>show(`forEach -> ${index}: ${fruit}`));
+});
+
+// SECTION 3: MUTATING METHODS / original array የሚቀይሩ Methods
+document.getElementById('b3').addEventListener('click',()=>{
+ clear();const a=['B','C'];a.push('D');show('push D: '+a); // add at end / መጨረሻ ላይ ጨምር
+ show('pop removed: '+a.pop()); // remove end / መጨረሻ አስወግድ
+ a.unshift('A');show('unshift A: '+a); // add beginning / መጀመሪያ ጨምር
+ show('shift removed: '+a.shift()); // remove beginning
+ const nums=[10,20,30,40,50];const copied=nums.slice(1,4); // end index excluded; original unchanged
+ show('slice copy [1,4): '+copied);show('original after slice: '+nums);
+ nums.splice(1,2,99); // start, delete count, inserted values; changes original
+ show('after splice: '+nums);
+});
+
+// SECTION 4: SEARCH AND TEST METHODS / መፈለጊያ
+document.getElementById('b4').addEventListener('click',()=>{
+ clear();const scores=[35,60,72,60,95];
+ show('includes(72): '+scores.includes(72)); // boolean / true or false
+ show('indexOf(60): '+scores.indexOf(60)); // first index or -1
+ show('find >=70: '+scores.find(n=>n>=70)); // first matching value or undefined
+ show('findIndex >=70: '+scores.findIndex(n=>n>=70)); // first matching index or -1
+ show('filter >=70: '+JSON.stringify(scores.filter(n=>n>=70))); // all matching values in new array
+ show('some <40: '+scores.some(n=>n<40)); // at least one matches?
+ show('every >=0: '+scores.every(n=>n>=0)); // do all match?
+ // Search objects: find() returns first matching object.
+ show('Find Abel: '+JSON.stringify(students.find(s=>s.name==='Abel')));
+});
+
+// SECTION 5: TRANSFORM AND CALCULATE / መቀየርና ማስላት
+document.getElementById('b5').addEventListener('click',()=>{
+ clear();
+ const passed=students.filter(s=>s.score>=50); // select records / ያለፉትን ለይ
+ const names=students.map(s=>s.name); // transform to names / ስም ብቻ አውጣ
+ const total=students.reduce((sum,s)=>sum+s.score,0); // initial value 0 is important
+ const allPassed=students.every(s=>s.score>=50);
+ show('Passed: '+JSON.stringify(passed));show('Names: '+JSON.stringify(names));
+ show('Total score: '+total);show('All passed? '+allPassed);
+ const original=[4,1,10,2];const sorted=[...original].sort((a,b)=>a-b); // numeric comparator; sort mutates the copy
+ show('Sorted copy: '+sorted);show('Original remains: '+original);
+});
+
+// SECTION 6: FIX YOUR EXTERNAL_JS.JS ODD/EVEN LOGIC / የተገለበጠ logic ማስተካከያ
+function checkEvenOdd(input){
+ const number=Number(input);
+ // Validate first: NaN, empty input and decimal values need deliberate handling.
+ if(input==='' || !Number.isInteger(number)) return 'Enter a whole number';
+ // Even remainder is 0; odd remainder is 1. ለEven remainder 0 ነው።
+ if(number % 2 === 0){return number+' is Even';}
+ return number+' is Odd';
+}
+document.getElementById('b6').addEventListener('click',()=>{
+ clear();show(checkEvenOdd(8));show(checkEvenOdd(7));show(checkEvenOdd('hello'));
+});
+
+// COMMON BUG NOTES / የተለመዱ ስህተቶች
+// 1. find() is not the same as filter(): find gives one item; filter gives an array.
+// 2. for...in gives keys, not values. Use for...of for array values in most cases.
+// 3. sort() changes its array; [...arr].sort(...) keeps the original safe.
+// 4. Array index starts at 0, but length counts elements.
+// 5. Do not use == by habit; === avoids unwanted type conversion.
+</script></body></html>

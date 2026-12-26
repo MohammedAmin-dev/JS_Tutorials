@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>JavaScript Weekly Practice</title>
+
+  <style>
+    /* =========================================
+       01. BASIC CSS
+       ========================================= */
+
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #eeeeee;
+      color: #222222;
+    }
+
+    section {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    input {
+      padding: 10px;
+      margin: 5px;
+    }
+
+    .message {
+      font-weight: bold;
+    }
+
+    .box {
+      padding: 15px;
+      margin: 10px;
+      border: 2px solid black;
+    }
+
+    #outer {
+      background: lightblue;
+    }
+
+    #middle {
+      background: lightgreen;
+    }
+
+    #inner {
+      background: lightyellow;
+    }
+
+    .student {
+      margin: 8px;
+      padding: 8px;
+      background: #eeeeee;
+    }
+
+    .weak {
+      color: red;
+    }
+
+    .medium {
+      color: orange;
+    }
+
+    .strong {
+      color: green;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1 id="mainTitle">JavaScript Weekly Practice</h1>
+
+  <!-- =========================================
+       02. DOM SELECTORS
+       ========================================= -->
+
+  <section>
+
+    <h2>02. DOM Selectors</h2>
+
+    <h3 class="heading">First Heading</h3>
+    <h3 class="heading">Second Heading</h3>
+
+    <p id="selectorResult">Selector Result</p>
+
+    <button id="selectorButton" type="button">
+      Test Selectors
+    </button>
+
+  </section>
+
+
+  <!-- =========================================
+       03. EVENT HANDLING
+       onclick, ondblclick, addEventListener
+       ========================================= -->
+
+  <section>
+
+    <h2>03. Events</h2>
+
+    <button id="clickButton" type="button">
+      Click Me
+    </button>
+
+    <button id="doubleButton" type="button">
+      Double Click Me
+    </button>
+
+    <p id="eventResult" class="message"></p>
+
+  </section>
+
+
+  <!-- =========================================
+       04. EVENT PROPAGATION
+       Capturing, Target, Bubbling
+       ========================================= -->
+
+  <section>
+
+    <h2>04. Event Propagation</h2>
+
+    <p>Click the innermost box and observe the console.</p>
+
+    <div id="outer" class="box">
+
+      OUTER
+
+      <div id="middle" class="box">
+
+        MIDDLE
+
+        <button id="inner" type="button">
+          INNER BUTTON
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       05. EVENT DELEGATION
+       ========================================= -->
+
+  <section>
+
+    <h2>05. Event Delegation</h2>
+
+    <input id="studentName" type="text"
+      placeholder="Student Name">
+
+    <button id="addStudent" type="button">
+      Add Student
+    </button>
+
+    <ul id="studentList">
+
+      <li class="student">
+        Student One
+        <button class="delete" type="button">
+          Delete
+        </button>
+      </li>
+
+    </ul>
+
+  </section>
+
+
+  <!-- =========================================
+       06. PASSWORD CHECKER
+       input event, value, length, conditions
+       ========================================= -->
+
+  <section>
+
+    <h2>06. Password Checker</h2>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter Password"
+    >
+
+    <p id="passwordResult" class="message">
+      Create Your Password!
+    </p>
+
+    <button id="showPassword" type="button">
+      Show / Hide Password
+    </button>
+
+  </section>
+
+
+  <!-- =========================================
+       07. DOCUMENT.BODY AND COLOR INPUT
+       ========================================= -->
+
+  <section>
+
+    <h2>07. Change Background Color</h2>
+
+    <input type="color" id="colorPicker">
+
+    <button id="resetColor" type="button">
+      Reset Background
+    </button>
+
+  </section>
+
+
+  <!-- =========================================
+       08. FUNCTIONS
+       Normal, Arrow, Return
+       ========================================= -->
+
+  <section>
+
+    <h2>08. Functions</h2>
+
+    <button id="functionButton" type="button">
+      Run Function
+    </button>
+
+    <p id="functionResult"></p>
+
+  </section>
+
+
+  <!-- =========================================
+       09. PROMPT AND BOOLEAN LOGIC
+       ========================================= -->
+
+  <section>
+
+    <h2>09. Prompt Example</h2>
+
+    <button id="promptButton" type="button">
+      Enter Your Name
+    </button>
+
+    <p id="promptResult"></p>
+
+  </section>
+
+
+  <!-- =========================================
+       10. JAVASCRIPT
+       ========================================= -->
+
+  <script>
+
+    // =========================================
+    // 01. DOM SELECTORS
+    // =========================================
+
+    // A. Select one element by ID
+    const title = document.getElementById('mainTitle');
+
+    console.log(title);
+
+
+    // B. Select elements by class
+    // Returns HTMLCollection
+    const headings = document.getElementsByClassName('heading');
+
+    console.log(headings);
+    console.log(headings[0]);
+    console.log(headings[1]);
+
+
+    // C. Select elements by tag
+    // Returns HTMLCollection
+    const paragraphs = document.getElementsByTagName('p');
+
+    console.log(paragraphs[0]);
+
+
+    // D. querySelector
+    // Returns the FIRST matching element
+    const firstHeading = document.querySelector('.heading');
+
+    console.log(firstHeading);
+
+
+    // E. querySelectorAll
+    // Returns NodeList of all matching elements
+    const allHeadings = document.querySelectorAll('.heading');
+
+    console.log(allHeadings);
+    console.log(allHeadings[0]);
+
+
+    // F. Multiple selectors
+    // First h1 OR element with class heading
+    const multipleSelectors = document.querySelector('h1, .heading');
+
+    console.log(multipleSelectors);
+
+
+    // G. CSS descendant selector
+    // Select h3 elements inside section
+    const sectionHeadings = document.querySelectorAll('section h3');
+
+    console.log(sectionHeadings);
+
+
+    // H. Change text and style
+    document.getElementById('selectorButton').addEventListener('click', () => {
+
+      const result = document.getElementById('selectorResult');
+
+      result.textContent = 'DOM Selection Works!';
+
+      result.style.color = 'blue';
+
+    });
+
+
+
+    // =========================================
+    // 02. CLICK AND DOUBLE CLICK EVENTS
+    // =========================================
+
+    const clickButton = document.getElementById('clickButton');
+
+    const doubleButton = document.getElementById('doubleButton');
+
+    const eventResult = document.getElementById('eventResult');
+
+
+    // Method 1: onclick property
+    clickButton.onclick = function() {
+
+      eventResult.textContent = 'Single Click Event!';
+
+    };
+
+
+    // Method 2: addEventListener
+    doubleButton.addEventListener('dblclick', function(event) {
+
+      eventResult.textContent = 'Double Click Event!';
+
+      console.log(event.type);
+
+    });
+
+
+    // Method 3: Arrow function
+    // Example:
+    // clickButton.addEventListener('click', () => {
+    //   console.log('Clicked');
+    // });
+
+
+
+    // =========================================
+    // 03. EVENT PROPAGATION
+    // Capturing, Target, Bubbling
+    // =========================================
+
+    const outer = document.getElementById('outer');
+
+    const middle = document.getElementById('middle');
+
+    const inner = document.getElementById('inner');
+
+
+    // CAPTURING PHASE
+    // true means capture listener
+
+    outer.addEventListener('click', function(event) {
+
+      console.log('Outer Capturing');
+
+    }, true);
+
+
+    middle.addEventListener('click', function(event) {
+
+      console.log('Middle Capturing');
+
+    }, true);
+
+
+    // TARGET / BUBBLING
+    inner.addEventListener('click', function(event) {
+
+      console.log('Inner Target');
+
+      console.log('Target:', event.target);
+
+      console.log('Current Target:', event.currentTarget);
+
+    });
+
+
+    // BUBBLING PHASE
+    middle.addEventListener('click', function(event) {
+
+      console.log('Middle Bubbling');
+
+    });
+
+
+    outer.addEventListener('click', function(event) {
+
+      console.log('Outer Bubbling');
+
+    });
+
+
+    // Expected order when inner button is clicked:
+    //
+    // Outer Capturing
+    // Middle Capturing
+    // Inner Target
+    // Middle Bubbling
+    // Outer Bubbling
+
+
+
+    // =========================================
+    // 04. EVENT DELEGATION
+    // One parent handles child events
+    // =========================================
+
+    const studentList = document.getElementById('studentList');
+
+    const studentName = document.getElementById('studentName');
+
+    const addStudent = document.getElementById('addStudent');
+
+
+    // Add a new student
+    addStudent.addEventListener('click', function() {
+
+      const name = studentName.value.trim();
+
+      if (name === '') {
+
+        alert('Please enter student name!');
+
+        return;
+
+      }
+
+      // Create a new li element
+      const li = document.createElement('li');
+
+      li.className = 'student';
+
+
+      // Create text node
+      const text = document.createTextNode(name);
+
+      li.appendChild(text);
+
+
+      // Create delete button
+      const deleteButton = document.createElement('button');
+
+      deleteButton.textContent = 'Delete';
+
+      deleteButton.className = 'delete';
+
+      deleteButton.type = 'button';
+
+
+      // Add button inside li
+      li.appendChild(deleteButton);
+
+
+      // Add li inside ul
+      studentList.appendChild(li);
+
+
+      // Clear input
+      studentName.value = '';
+
+    });
+
+
+    // Event Delegation:
+    // Listener is attached to parent, not every delete button.
+
+    studentList.addEventListener('click', function(event) {
+
+      // Check whether clicked element has delete class
+      if (event.target.classList.contains('delete')) {
+
+        // Find nearest li
+        const student = event.target.closest('li');
+
+        // Remove it from the page
+        student.remove();
+
+      }
+
+    });
+
+
+
+    // =========================================
+    // 05. PASSWORD CHECKER
+    // =========================================
+
+    const passwordInput = document.getElementById('password');
+
+    const passwordResult = document.getElementById('passwordResult');
+
+    const showPassword = document.getElementById('showPassword');
+
+
+    passwordInput.addEventListener('input', function(event) {
+
+      // .value returns a STRING
+      const password = passwordInput.value;
+
+      // .length counts characters
+      const length = password.length;
+
+
+      // Empty password
+      if (password === '') {
+
+        passwordResult.textContent = 'Create Your Password!';
+
+        passwordResult.className = 'message';
+
+      }
+
+      // Weak password
+      else if (length <= 4) {
+
+        passwordResult.textContent = 'Weak Password';
+
+        passwordResult.className = 'message weak';
+
+      }
+
+      // Medium password
+      else if (length <= 8) {
+
+        passwordResult.textContent = 'Medium Password';
+
+        passwordResult.className = 'message medium';
+
+      }
+
+      // Longer password
+      else {
+
+        passwordResult.textContent = 'Longer Password';
+
+        passwordResult.className = 'message strong';
+
+      }
+
+    });
+
+
+    // Show / Hide password
+
+    showPassword.addEventListener('click', function() {
+
+      if (passwordInput.type === 'password') {
+
+        passwordInput.type = 'text';
+
+      }
+
+      else {
+
+        passwordInput.type = 'password';
+
+      }
+
+    });
+
+
+
+    // =========================================
+    // 06. DOCUMENT.BODY AND COLOR INPUT
+    // =========================================
+
+    const colorPicker = document.getElementById('colorPicker');
+
+    const resetColor = document.getElementById('resetColor');
+
+
+    // document.body returns the body element directly
+
+    colorPicker.addEventListener('input', function() {
+
+      document.body.style.backgroundColor = colorPicker.value;
+
+    });
+
+
+    resetColor.addEventListener('click', function() {
+
+      document.body.style.backgroundColor = '#eeeeee';
+
+    });
+
+
+
+    // =========================================
+    // 07. FUNCTIONS
+    // Normal Function, Arrow Function, Return
+    // =========================================
+
+
+    // A. Normal function
+    function greet(name) {
+
+      return 'Hello ' + name;
+
+    }
+
+
+    // B. Arrow function
+    const multiply = (a, b) => {
+
+      return a * b;
+
+    };
+
+
+    // C. Short arrow function
+    const subtract = (a, b) => a - b;
+
+
+    // D. Function with no parameter
+    function showMessage() {
+
+      console.log('JavaScript Function Works!');
+
+    }
+
+
+    document.getElementById('functionButton').addEventListener('click', function() {
+
+      const message = greet('Student');
+
+      const answer = multiply(5, 4);
+
+      const difference = subtract(10, 3);
+
+      showMessage();
+
+      document.getElementById('functionResult').textContent =
+        message + ' | Multiply: ' + answer + ' | Subtract: ' + difference;
+
+    });
+
+
+
+    // =========================================
+    // 08. PROMPT, NULL, EMPTY STRING, BOOLEAN
+    // =========================================
+
+    const promptButton = document.getElementById('promptButton');
+
+    const promptResult = document.getElementById('promptResult');
+
+
+    promptButton.addEventListener('click', function() {
+
+      const name = prompt('Enter your name');
+
+
+      // Cancel returns null
+      if (name === null) {
+
+        promptResult.textContent = 'You cancelled!';
+
+      }
+
+      // Empty string
+      else if (name.trim() === '') {
+
+        promptResult.textContent = 'You entered nothing!';
+
+      }
+
+      // A valid name
+      else {
+
+        promptResult.textContent = 'Welcome ' + name;
+
+      }
+
+    });
+
+
+
+    // =========================================
+    // 09. BOOLEAN AND TRUTHY / FALSY
+    // =========================================
+
+    const emptyValue = '';
+
+    const fullValue = 'Aminu';
+
+    console.log(Boolean(emptyValue)); // false
+
+    console.log(Boolean(fullValue)); // true
+
+
+    // Other falsy values:
+    // false
+    // 0
+    // -0
+    // ''
+    // null
+    // undefined
+    // NaN
+
+
+    // Other ordinary values are truthy:
+    // 'Hello'
+    // 10
+    // []
+    // {}
+    // '0'
+
+
+  </script>
+
+</body>
+</html>

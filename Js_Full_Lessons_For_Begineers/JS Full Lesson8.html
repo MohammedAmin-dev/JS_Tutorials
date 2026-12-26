@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Course 2 - Objects and JSON</title>
+<style>body{font-family:Arial;background:#f3f6fb;color:#172033;padding:20px}main{max-width:900px;margin:auto}section{background:white;padding:18px;margin:15px 0;border-radius:12px}button{padding:10px;margin:4px;cursor:pointer}#out{white-space:pre-wrap;background:#eaf1ff;padding:14px;min-height:100px}</style></head>
+<body><main><h1>Course 2 — Objects, Properties, Nested Data and JSON</h1>
+<p>Independent practice file. JavaScript Object ከPHP associative array ጋር በkey/value ሀሳብ ይመሳሰላል፤ ግን ተመሳሳይ data type አይደሉም።</p>
+<section><h2>Run examples / ምሳሌዎች</h2><button id="b1">Object basics</button><button id="b2">Keys / Values / Entries</button><button id="b3">Nested data</button><button id="b4">JSON</button><button id="b5">Object search</button><div id="out">Results appear here...</div></section>
+<section><h2>Array vs Object</h2><p><code>['red','blue']</code> = ordered indexed values. <code>{name:'Abel',age:20}</code> = named properties. PHP <code>['name' =&gt; 'Abel']</code> is a PHP associative array, not a JavaScript object.</p></section></main>
+<script>
+'use strict';
+// SECTION 1: OBJECT LITERAL / Object መፍጠር
+// {} is the common way to create an object. {} የobject literal አጻጻፍ ነው።
+const student={name:'Abel',age:20,department:'WDDBA',score:85,isActive:true};
+// Dot notation: property name is written directly. ስሙ ሲታወቅ dot notation።
+const nameByDot=student.name;
+// Bracket notation: useful for a variable key or key containing spaces.
+const key='department';const departmentByBracket=student[key];
+const unusual={'full name':'Abel Kebede'}; // key with a space needs brackets to access
+const fullName=unusual['full name'];
+
+// SECTION 2: ADD / UPDATE / DELETE / property ማስተካከል
+student.email='abel@example.com'; // add property / property ጨምር
+student.age=21; // update property / property አዘምን
+delete student.isActive; // delete property / property አጥፋ
+
+// SECTION 3: METHODS / object ውስጥ function
+// A method is a function stored in an object's property. Method = function in object.
+const account={
+ username:'learner',points:10,
+ addPoints(amount){this.points+=amount;return this.points;},
+ describe(){return this.username+' has '+this.points+' points';}
+};
+// In account.addPoints(5), this refers to account. እዚህ this = account።
+
+// SECTION 4: OBJECT UTILITY METHODS / Object አጋዥ methods
+const marks={math:80,english:75,database:90};
+const keys=Object.keys(marks); // property names -> array
+const values=Object.values(marks); // property values -> array
+const entries=Object.entries(marks); // [key,value] pairs -> array
+
+// SECTION 5: NESTED OBJECT AND ARRAY / ውስጣዊ object/array
+const classroom={
+ room:'Lab 1',teacher:{name:'Teacher A',subject:'JavaScript'},
+ students:[{name:'Abel',score:85},{name:'Sara',score:45},{name:'Hana',score:91}]
+};
+const teacherName=classroom.teacher.name;
+const secondStudent=classroom.students[1].name;
+// Optional chaining ?. prevents an access error when an intermediate value is null/undefined.
+const manager=classroom.manager?.name ?? 'No manager assigned';
+
+// SECTION 6: OBJECT SEARCH / Object ውስጥ መፈለግ
+function findStudent(studentName){
+ const found=classroom.students.find(item=>item.name===studentName);
+ // find returns undefined when there is no match. ካላገኘ undefined ይመልሳል።
+ if(found===undefined){return 'Student not found';}
+ return found;
+}
+
+// SECTION 7: JSON / JavaScript object <-> JSON text
+// stringify converts a JS value to JSON text. object ወደ JSON string ይቀይራል።
+const jsonText=JSON.stringify(classroom,null,2);
+// parse converts valid JSON text back into a JS value. JSON string ወደ JS value።
+const restored=JSON.parse(jsonText);
+// JSON is text, not the object itself. JSON የtext format ነው።
+// JSON does not preserve functions or undefined properties; circular references cause an error.
+
+const out=document.getElementById('out');function show(x){out.textContent+=String(x)+'\n';console.log(x)}function clear(){out.textContent=''}
+document.getElementById('b1').addEventListener('click',()=>{clear();show('Dot: '+nameByDot);show('Bracket: '+departmentByBracket);show('Space key: '+fullName);show('Updated object: '+JSON.stringify(student));show('Added points: '+account.addPoints(5));show(account.describe());});
+document.getElementById('b2').addEventListener('click',()=>{clear();show('Object.keys: '+JSON.stringify(keys));show('Object.values: '+JSON.stringify(values));show('Object.entries: '+JSON.stringify(entries));for(const [subject,score] of Object.entries(marks)){show(subject+' = '+score);}});
+document.getElementById('b3').addEventListener('click',()=>{clear();show('Teacher: '+teacherName);show('Second student: '+secondStudent);show('Manager: '+manager);show('Sara record: '+JSON.stringify(findStudent('Sara')));});
+document.getElementById('b4').addEventListener('click',()=>{clear();show('JSON text:\n'+jsonText);show('Restored room: '+restored.room);show('Restored student count: '+restored.students.length);});
+document.getElementById('b5').addEventListener('click',()=>{clear();show('Hana: '+JSON.stringify(findStudent('Hana')));show('Unknown: '+findStudent('Miki'));});
+
+// COMMON BUG NOTES / የተለመዱ ስህተቶች
+// 1. object.property and object['property'] are both valid, but bracket syntax is needed for dynamic keys.
+// 2. Object.keys/values/entries return arrays; they do not return a single property.
+// 3. student.manager.name can crash if manager is missing; use ?. or check first.
+// 4. JSON.stringify() makes text; JSON.parse() reads valid JSON text.
+// 5. Do not confuse PHP associative arrays with JS objects: similar use, different language types.
+</script></body></html>

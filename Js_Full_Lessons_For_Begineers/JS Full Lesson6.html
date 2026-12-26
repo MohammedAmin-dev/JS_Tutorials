@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Events Practice</title>
+</head>
+<body>
+
+  <h2>1. Click Event</h2>
+  <button type="button" id="btn">Click Me</button>
+
+  <h2>2. Live Name</h2>
+  <input type="text" id="name" placeholder="Enter your name">
+  <h3 id="result"></h3>
+
+  <h2>3. Form Submit</h2>
+  <form id="frm">
+    <input type="text" id="user" required placeholder="Username">
+    <button type="submit">Register</button>
+  </form>
+
+  <h2>4. Character Counter</h2>
+  <textarea id="text" rows="5" cols="30"></textarea>
+  <p id="count">Characters: 0</p>
+
+  <h2>5. Password Check</h2>
+  <input type="password" id="password" placeholder="Enter password">
+  <p id="strength"></p>
+
+<script>
+  // 1. Click Event
+  const btn = document.getElementById("btn");
+
+  btn.addEventListener("click", (event) => {
+    console.log(event.type);
+    console.log(event.target);
+    console.log(event.currentTarget);
+    alert("Button clicked!");
+  });
+
+  // 2. Live Name
+  const name = document.getElementById("name");
+  const result = document.getElementById("result");
+
+  name.addEventListener("input", () => {
+    if (name.value.length === 0) {
+      result.textContent = "";
+    } else {
+      result.textContent = "Hello " + name.value;
+    }
+  });
+
+  // 3. Form Submit
+  const form = document.getElementById("frm");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    console.log("Default form submission stopped.");
+    console.log(event.defaultPrevented);
+  });
+
+  // 4. Character Counter
+  const text = document.getElementById("text");
+  const count = document.getElementById("count");
+
+  text.addEventListener("input", () => {
+    count.textContent = "Characters: " + text.value.length;
+  });
+
+  // 5. Password Check
+  const password = document.getElementById("password");
+  const strength = document.getElementById("strength");
+
+  password.addEventListener("input", () => {
+    const value = password.value;
+    let score = 0;
+
+    if (value.length >= 8) score++;
+    if (/[a-z]/.test(value)) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    if (value.length === 0) {
+      strength.textContent = "";
+    } else if (score <= 2) {
+      strength.textContent = "Needs improvement";
+    } else if (score <= 4) {
+      strength.textContent = "Moderate";
+    } else {
+      strength.textContent = "Meets these checks";
+    }
+  });
+</script>
+
+</body>
+</html>

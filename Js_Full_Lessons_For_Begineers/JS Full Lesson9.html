@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Course 3 - Functions and OOP</title>
+<style>body{font-family:Arial;background:#f3f6fb;color:#172033;padding:20px}main{max-width:900px;margin:auto}section{background:white;padding:18px;margin:15px 0;border-radius:12px}button{padding:10px;margin:4px;cursor:pointer}#out{white-space:pre-wrap;background:#eaf1ff;padding:14px;min-height:100px}</style></head>
+<body><main><h1>Course 3 — Functions, Methods, this, Constructors and Classes</h1>
+<p>Independent practice file. ይህ ከfunction መሠረት ወደ OOP የሚያስገባ ኮርስ ነው።</p>
+<section><h2>Run examples / ምሳሌዎች</h2><button id="b1">Function forms</button><button id="b2">Callbacks / Higher-order</button><button id="b3">this and methods</button><button id="b4">Classes / instances</button><button id="b5">DOM / Events / Propagation</button><div id="out">Results appear here...</div></section>
+<section><h2>Key words / ቁልፍ ቃላት</h2><ul><li>Parameter: function definition ውስጥ የinput ስም።</li><li>Argument: function ሲጠራ የሚላክ እውነተኛ value።</li><li>Return: ውጤትን ወደ caller ይመልሳል።</li><li>Method: object ውስጥ የተቀመጠ function።</li><li>Class: instance/object ለመፍጠር template።</li></ul></section>
+<section><h2>DOM and Event Propagation Practice / DOM እና Event Propagation</h2>
+<p>These are included because your ZIP contains 5.html, random4.html, random5.html and eventpropagation.html.</p>
+<div id="parentBox" style="padding:18px;background:#dce8ff;border:1px solid #567"><strong>Parent element</strong><br><button id="childButton" type="button">Click child button</button></div>
+<input id="demoInput" type="text" placeholder="Type something"><button id="readInput" type="button">Read input</button>
+<div id="domResult"></div>
+</section></main>
+<script>
+'use strict';
+// SECTION 1: BUILT-IN AND USER-DEFINED FUNCTIONS / Built-in እና User-defined
+// Built-in function: JavaScript provides Number(). Built-in በJS ቀድሞ የተሰጠ ነው።
+const converted=Number('25');
+// User-defined function: we write its name and logic. እኛ የምንጽፈው function።
+function add(a,b){return a+b;}
+// a,b are parameters; 4,6 are arguments. a,b parameter፤ 4,6 argument።
+const total=add(4,6);
+
+// Function expression: function assigned to a variable. function በvariable ውስጥ።
+const subtract=function(a,b){return a-b;};
+// Arrow function: concise function syntax. አጭር function syntax።
+const multiply=(a,b)=>a*b;
+const square=n=>n*n; // one parameter allows omitting parentheses
+
+// Default parameter: used when caller omits the argument or passes undefined.
+function greet(name='Student'){return 'Hello, '+name;}
+// A function without return returns undefined. return ከሌለ undefined ይመልሳል።
+function printNotice(){console.log('Notice printed');}
+
+// SECTION 2: CALLBACK / HIGHER-ORDER FUNCTION
+// Callback = a function passed as an argument to another function.
+// Callback ማለት ወደ ሌላ function የምናስገባው function ነው።
+function runTask(callback){return callback();}
+function sayReady(){return 'Callback executed';}
+// Higher-order function accepts a function or returns a function.
+function applyOperation(operation,value){return operation(value);}
+// From your MakeCube example: square(n) * n equals n cubed.
+// በMakeCube ምሳሌህ square(n) * n = n³ ነው።
+function makeCube(squareFunction,n){return squareFunction(n)*n;}
+
+// SECTION 3: OBJECT METHODS AND this / this ምንድነው?
+const person={
+ name:'Abel',age:20,
+ introduce(){
+  // When called as person.introduce(), this refers to person.
+  // person.introduce() ሲጠራ this = person ነው።
+  return 'My name is '+this.name+' and I am '+this.age;
+ }
+};
+// this depends on how a function is called. this በfunction አጠራር ይወሰናል።
+// Arrow functions do not create their own this; they inherit it from outer scope.
+// Arrow function የራሱ this አይፈጥርም፤ ከውጭ scope ይወርሳል።
+
+// SECTION 4: CONSTRUCTOR FUNCTION / ቀድሞ የሚጠቀም አጻጻፍ
+// Constructor function + new creates a new object instance.
+function User(name,role){this.name=name;this.role=role;}
+User.prototype.describe=function(){return this.name+' is '+this.role;};
+const user1=new User('Sara','Student');
+
+// SECTION 5: CLASS AND INSTANCE / Class እና Instance
+class Student{
+ constructor(name,score){
+  // constructor spelling must be exact. የconstructor አጻጻፍ ትክክል መሆን አለበት።
+  this.name=name;this.score=score; // instance properties / የinstance properties
+ }
+ getResult(){return this.score>=50?'Pass':'Fail';} // instance method
+ static schoolName(){return 'Practice School';} // static method belongs to class
+}
+const student1=new Student('Hana',91);
+const student2=new Student('Dawit',42);
+
+// SECTION 6: YOUR WEEKLY PRACTICE FIXES / ከሳምንታዊ ልምምድ የተገኙ ማስተካከያዎች
+// random4.html had "conustructor" typo. It must be "constructor" exactly.
+// random4.html ውስጥ conustructor ተጽፎ ነበር፤ constructor መሆን አለበት።
+// btn.onclick = message; assigns a function reference.
+// btn.onclick = message(); calls it immediately and assigns its return value.
+// document.write() after the page has loaded may replace the whole page; use textContent.
+// setTimeout('hello()',1000) is discouraged; pass a callback function instead.
+// Correct pattern: setTimeout(() => console.log('Hello'), 1000);
+
+// DOM SELECTORS / HTML element መፈለግ
+// getElementById returns one element; querySelector returns first matching element.
+// getElementsByClassName/getElementsByTagName return collections; use [0] to access the first.
+const domResult=document.getElementById('domResult');
+const parentBox=document.getElementById('parentBox');
+const childButton=document.getElementById('childButton');
+// Bubbling: child click runs, then parent click. / Bubbling ከchild ወደ parent ይመለሳል።
+childButton.addEventListener('click',(event)=>{
+ domResult.textContent='Child handler ran. target='+event.target.id+'; currentTarget='+event.currentTarget.id;
+});
+parentBox.addEventListener('click',()=>{
+ domResult.textContent+='\nParent handler ran (bubbling).';
+});
+// Capturing: use true as the third argument. / Capturing ከparent ወደ child ይወርዳል።
+parentBox.addEventListener('click',()=>console.log('Parent capture phase'),true);
+// DOM event for an input: read .value inside the event, not before the user types.
+document.getElementById('readInput').addEventListener('click',()=>{
+ const typedValue=document.getElementById('demoInput').value;
+ // textContent treats user input as text, unlike innerHTML which parses HTML.
+ domResult.textContent='You typed: '+typedValue;
+});
+// createElement + appendChild: build an element through the DOM.
+const createdParagraph=document.createElement('p');
+createdParagraph.textContent='This paragraph was created with createElement().';
+domResult.appendChild(createdParagraph);
+
+const out=document.getElementById('out');function show(x){out.textContent+=String(x)+'\n';console.log(x)}function clear(){out.textContent=''}
+document.getElementById('b1').addEventListener('click',()=>{clear();show('Number built-in: '+converted);show('add(4,6): '+total);show('subtract(9,3): '+subtract(9,3));show('multiply(4,5): '+multiply(4,5));show('square(6): '+square(6));show(greet());show(greet('Aster'));show('printNotice returns: '+printNotice());});
+document.getElementById('b2').addEventListener('click',()=>{clear();show(runTask(sayReady));show('Double 8: '+applyOperation(n=>n*2,8));show('Cube 3: '+makeCube(square,3));});
+document.getElementById('b3').addEventListener('click',()=>{clear();show(person.introduce());show(user1.describe());});
+document.getElementById('b4').addEventListener('click',()=>{clear();show(student1.name+': '+student1.getResult());show(student2.name+': '+student2.getResult());show('Static: '+Student.schoolName());show('Class name: '+Student.name);});
+document.getElementById('b5').addEventListener('click',()=>{clear();show('Click the blue child button in the DOM practice section.');show('Watch the console: capture handler runs before bubbling handlers.');show('Type into the input and press Read input to see .value read at click time.');});
+</script></body></html>

@@ -1,0 +1,1202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Lessons</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f3f8;
+      padding: 20px;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: darkblue;
+    }
+
+    .lesson {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 650px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+    }
+
+    h2 {
+      color: darkblue;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    input, select, button {
+      padding: 11px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+    }
+
+    button {
+      background: darkblue;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+
+    .result {
+      margin-top: 12px;
+      padding: 10px;
+      background: #eef2ff;
+      border-radius: 5px;
+      min-height: 20px;
+      white-space: pre-line;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid #aaa;
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>JavaScript Practical Lessons</h1>
+
+
+<!-- =========================================
+     LESSON 01: VARIABLES AND DATA TYPES
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 01: Variables and Data Types</h2>
+
+  <p>Open your browser console to see the results.</p>
+
+  <button id="showTypes">Show Data Types</button>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 02: SCOPE
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 02: Variable Scope</h2>
+
+  <button id="scopeBtn">Test Scope</button>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 03: ARRAYS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 03: Arrays</h2>
+
+  <p id="arrayResult"></p>
+
+  <button id="arrayBtn">Show Array Examples</button>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 04: OBJECTS AND JSON
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 04: Objects and JSON</h2>
+
+  <button id="objectBtn">Show Object and JSON</button>
+
+  <p id="objectResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 05: OPERATORS AND CONDITIONS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 05: Conditions and Grade Calculator</h2>
+
+  <input type="number" id="score" placeholder="Enter score (0-100)">
+
+  <button id="gradeBtn">Check Grade</button>
+
+  <p id="gradeResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 06: SWITCH STATEMENT
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 06: Switch Statement</h2>
+
+  <select id="day">
+    <option value="">Choose Day</option>
+    <option value="1">Monday</option>
+    <option value="2">Tuesday</option>
+    <option value="3">Wednesday</option>
+    <option value="4">Thursday</option>
+    <option value="5">Friday</option>
+    <option value="6">Saturday</option>
+    <option value="7">Sunday</option>
+  </select>
+
+  <button id="dayBtn">Check Day</button>
+
+  <p id="dayResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 07: LOOPS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 07: Loops</h2>
+
+  <button id="loopBtn">Run Loop Examples</button>
+
+  <p id="loopResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 08: BREAK, CONTINUE AND RETURN
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 08: Break, Continue and Return</h2>
+
+  <button id="controlBtn">Run Examples</button>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 09: FUNCTIONS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 09: Functions</h2>
+
+  <input type="text" id="userName" placeholder="Enter Your Name">
+
+  <button id="functionBtn">Call Function</button>
+
+  <p id="functionResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 10: STRING AND NUMBER METHODS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 10: String and Number Methods</h2>
+
+  <input type="text" id="stringInput" placeholder="Enter Your Text">
+
+  <button id="stringBtn">Test String Methods</button>
+
+  <p id="stringResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 11: DOM MANIPULATION
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 11: DOM Selectors and Manipulation</h2>
+
+  <h3 id="heading">Original Heading</h3>
+
+  <p class="message">Original Message</p>
+
+  <button id="domBtn">Change HTML Elements</button>
+
+  <button id="addBtn">Add New Element</button>
+
+  <div id="newElements"></div>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 12: EVENTS
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 12: Event Listeners</h2>
+
+  <button id="clickBtn">Click Me</button>
+
+  <button id="doubleBtn">Double Click Me</button>
+
+  <p id="eventResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 13: FORM VALIDATION
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 13: Registration Form</h2>
+
+  <form id="registerForm">
+
+    <input type="text" id="fullName" placeholder="Full Name">
+
+    <input type="email" id="email" placeholder="Email Address">
+
+    <input type="text" id="department" placeholder="Department">
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button type="button" id="eyeBtn">Show Password</button>
+
+    <button type="submit" id="registerBtn">Register</button>
+
+  </form>
+
+  <p id="registerResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 14: TRY CATCH FINALLY
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 14: Error Handling</h2>
+
+  <button id="errorBtn">Test JSON Error</button>
+
+  <p id="errorResult" class="result"></p>
+
+</section>
+
+
+<!-- =========================================
+     LESSON 15: TIMERS AND LOADING
+========================================= -->
+
+<section class="lesson">
+
+  <h2>Lesson 15: setTimeout and Loading</h2>
+
+  <button id="loadingBtn">
+    <span id="loadingText">Create Account</span>
+    <span id="spinner" class="spinner hidden"></span>
+  </button>
+
+</section>
+
+
+<script>
+
+/* =========================================
+   LESSON 01: VARIABLES AND DATA TYPES
+========================================= */
+
+// let: variable can be reassigned.
+// const: variable cannot be reassigned.
+// var: older variable declaration.
+
+let name = 'Aminu';
+let age = 22;
+let isStudent = true;
+let result;
+let empty = null;
+
+const user = {
+  name: 'Aminu',
+  department: 'WDDBA'
+};
+
+const numbers = [10, 20, 30];
+
+// typeof checks the type of a value.
+
+console.log(typeof name);       // string
+console.log(typeof age);        // number
+console.log(typeof isStudent);  // boolean
+console.log(typeof result);     // undefined
+console.log(typeof empty);      // object (special JS behavior)
+console.log(typeof user);       // object
+console.log(typeof numbers);    // object
+
+document.getElementById('showTypes').addEventListener('click', function() {
+  console.log(name, age, isStudent, result, empty, user, numbers);
+});
+
+
+/* =========================================
+   LESSON 02: SCOPE
+========================================= */
+
+// Global scope: accessible inside functions.
+
+const school = 'TVET';
+
+function showSchool() {
+
+  // Function scope / local variable.
+  const student = 'Aminu';
+
+  console.log(school);
+  console.log(student);
+}
+
+showSchool();
+
+// Block scope: let and const stay inside { }.
+
+if (true) {
+  const language = 'JavaScript';
+  console.log(language);
+}
+
+// console.log(language); // ReferenceError
+
+// Function parameters are local to their function.
+
+function showAge(myAge) {
+  console.log('My age is: ' + myAge);
+}
+
+showAge(22);
+
+
+// Scope test button.
+
+document.getElementById('scopeBtn').addEventListener('click', function() {
+  showSchool();
+  showAge(22);
+});
+
+
+/* =========================================
+   LESSON 03: ARRAYS
+========================================= */
+
+// Array stores multiple values in one variable.
+// Index starts from 0.
+
+const fruits = ['Banana', 'Apple', 'Orange'];
+
+console.log(fruits[0]); // Banana
+console.log(fruits[1]); // Apple
+console.log(fruits.length); // 3
+
+// Changing an array item: mutation.
+
+fruits[1] = 'Carrot';
+
+// Add items.
+
+fruits.push('Mango');       // Add at the end.
+fruits.unshift('Grapes');   // Add at the beginning.
+
+// Remove items.
+
+fruits.pop();     // Remove last item.
+fruits.shift();   // Remove first item.
+
+// Other useful methods.
+
+const moreFruits = fruits.concat(['Lemon', 'Avocado']);
+
+console.log(moreFruits);
+
+// Loop through array values.
+
+for (const fruit of fruits) {
+  console.log(fruit);
+}
+
+// Array methods that return new arrays.
+
+const upperFruits = fruits.map(function(fruit) {
+  return fruit.toUpperCase();
+});
+
+const longNames = fruits.filter(function(fruit) {
+  return fruit.length > 5;
+});
+
+const foundFruit = fruits.find(function(fruit) {
+  return fruit === 'Mango';
+});
+
+console.log(upperFruits);
+console.log(longNames);
+console.log(foundFruit);
+
+// Multidimensional array.
+
+const matrix = [
+  ['One', 'Two'],
+  ['Three', 'Four'],
+  ['Five', 'Six']
+];
+
+console.log(matrix[0][1]); // Two
+console.log(matrix[1][0]); // Three
+
+document.getElementById('arrayBtn').addEventListener('click', function() {
+  document.getElementById('arrayResult').textContent =
+    'Fruits: ' + fruits.join(', ') +
+    '\nLength: ' + fruits.length;
+});
+
+
+/* =========================================
+   LESSON 04: OBJECTS AND JSON
+========================================= */
+
+const developer = {
+  name: 'Aminu',
+  age: 22,
+  department: 'WDDBA',
+  active: true
+};
+
+// Access object properties.
+
+console.log(developer.name);
+console.log(developer['age']);
+
+// Add a new property.
+
+developer.status = 'Active';
+
+// Change a property.
+
+developer.age = 23;
+
+// Loop through object properties.
+
+for (const key in developer) {
+  console.log(key + ': ' + developer[key]);
+}
+
+// JSON: JavaScript Object Notation.
+
+// Convert object into JSON string.
+
+const jsonData = JSON.stringify(developer);
+
+console.log(jsonData);
+console.log(typeof jsonData); // string
+
+// Convert JSON string into JavaScript object.
+
+const normalObject = JSON.parse(jsonData);
+
+console.log(normalObject.name);
+
+document.getElementById('objectBtn').addEventListener('click', function() {
+  document.getElementById('objectResult').textContent =
+    'JSON: ' + jsonData;
+});
+
+
+/* =========================================
+   LESSON 05: OPERATORS AND CONDITIONS
+========================================= */
+
+// Arithmetic operators:
+// + addition
+// - subtraction
+// * multiplication
+// / division
+// % remainder
+// ** power
+
+console.log(10 + 5);
+console.log(10 - 5);
+console.log(10 * 5);
+console.log(10 / 5);
+console.log(10 % 3);
+console.log(2 ** 3);
+
+// Comparison operators:
+// ===, !==, >, <, >=, <=
+
+console.log(10 === 10); // true
+console.log(10 !== 5);  // true
+
+// Logical operators:
+// && AND
+// || OR
+// ! NOT
+
+console.log(10 > 5 && 20 > 10);
+console.log(10 > 5 || 20 < 10);
+console.log(!(10 > 5));
+
+// if / else if / else.
+
+function checkGrade(point) {
+
+  if (point === '') {
+    return 'Please enter your score!';
+  }
+
+  const score = Number(point);
+
+  if (!Number.isFinite(score) || score < 0 || score > 100) {
+    return 'Enter a valid score between 0 and 100!';
+  }
+
+  if (score >= 95) {
+    return 'Grade A+';
+  } else if (score >= 90) {
+    return 'Grade A';
+  } else if (score >= 85) {
+    return 'Grade B+';
+  } else if (score >= 80) {
+    return 'Grade B';
+  } else if (score >= 74) {
+    return 'Grade C';
+  } else {
+    return 'Grade F';
+  }
+}
+
+document.getElementById('gradeBtn').addEventListener('click', function() {
+
+  const point = document.getElementById('score').value;
+
+  document.getElementById('gradeResult').textContent =
+    checkGrade(point);
+
+});
+
+
+/* =========================================
+   LESSON 06: SWITCH STATEMENT
+========================================= */
+
+// switch compares one value against many cases.
+// break stops execution from continuing into the next case.
+// default runs when no case matches.
+
+document.getElementById('dayBtn').addEventListener('click', function() {
+
+  const day = Number(document.getElementById('day').value);
+
+  let message;
+
+  switch (day) {
+
+    case 1:
+      message = 'Monday';
+      break;
+
+    case 2:
+      message = 'Tuesday';
+      break;
+
+    case 3:
+      message = 'Wednesday';
+      break;
+
+    case 4:
+      message = 'Thursday';
+      break;
+
+    case 5:
+      message = 'Friday';
+      break;
+
+    case 6:
+      message = 'Saturday';
+      break;
+
+    case 7:
+      message = 'Sunday';
+      break;
+
+    default:
+      message = 'Please choose a valid day!';
+  }
+
+  document.getElementById('dayResult').textContent = message;
+
+});
+
+
+/* =========================================
+   LESSON 07: LOOPS
+========================================= */
+
+// 1. FOR LOOP
+// Initialization; condition; update.
+
+for (let i = 1; i <= 5; i++) {
+  console.log('For loop: ' + i);
+}
+
+// i++ means i = i + 1.
+// i += 2 means i = i + 2.
+// i-- means i = i - 1.
+
+// 2. WHILE LOOP
+
+let w = 1;
+
+while (w <= 5) {
+  console.log('While loop: ' + w);
+  w++;
+}
+
+// 3. DO WHILE
+// Executes at least once.
+
+let d = 1;
+
+do {
+  console.log('Do while: ' + d);
+  d++;
+} while (d <= 5);
+
+// 4. FOR OF
+// Gets values from iterable objects such as arrays.
+
+const languages = ['HTML', 'CSS', 'JS'];
+
+for (const language of languages) {
+  console.log(language);
+}
+
+// 5. FOR IN
+// Gets object keys / property names.
+
+const student = {
+  name: 'Aminu',
+  age: 22
+};
+
+for (const key in student) {
+  console.log(key + ': ' + student[key]);
+}
+
+// 6. FOREACH
+// Array method that runs a callback for each item.
+
+languages.forEach(function(language, index) {
+  console.log(index, language);
+});
+
+document.getElementById('loopBtn').addEventListener('click', function() {
+
+  let output = '';
+
+  for (let i = 1; i <= 5; i++) {
+    output += i + '. JavaScript\n';
+  }
+
+  document.getElementById('loopResult').textContent = output;
+
+});
+
+
+/* =========================================
+   LESSON 08: BREAK, CONTINUE AND RETURN
+========================================= */
+
+// break: exits the nearest loop.
+
+for (let i = 1; i <= 10; i++) {
+
+  if (i === 5) {
+    break;
+  }
+
+  console.log('Break: ' + i);
+}
+
+// continue: skips the current iteration.
+
+for (let i = 1; i <= 5; i++) {
+
+  if (i === 3) {
+    continue;
+  }
+
+  console.log('Continue: ' + i);
+}
+
+// return: exits a function and can send back a value.
+
+function add(a, b) {
+
+  return a + b;
+
+  // This line never runs because return already exited.
+  console.log('Finished');
+}
+
+console.log(add(10, 20));
+
+// return inside a function's loop exits the whole function.
+
+function findNumber() {
+
+  for (let i = 1; i <= 10; i++) {
+
+    if (i === 5) {
+      return 'Found number 5';
+    }
+
+    console.log(i);
+  }
+
+  return 'Not found';
+}
+
+console.log(findNumber());
+
+// return cannot be used directly at the top level
+// of a normal browser script.
+// It is valid inside a function.
+
+document.getElementById('controlBtn').addEventListener('click', function() {
+  console.log(add(5, 10));
+  console.log(findNumber());
+});
+
+
+/* =========================================
+   LESSON 09: FUNCTIONS
+========================================= */
+
+// Function declaration.
+
+function greet(name) {
+  return 'Welcome ' + name;
+}
+
+// Function call.
+
+console.log(greet('Aminu'));
+
+// Function expression.
+
+const multiply = function(a, b) {
+  return a * b;
+};
+
+console.log(multiply(5, 4));
+
+// Arrow function.
+
+const divide = (a, b) => {
+  return a / b;
+};
+
+console.log(divide(20, 5));
+
+// Short arrow function.
+
+const square = number => number * number;
+
+console.log(square(5));
+
+// Default parameter.
+
+function welcome(name = 'Student') {
+  return 'Hello ' + name;
+}
+
+console.log(welcome());
+
+document.getElementById('functionBtn').addEventListener('click', function() {
+
+  const name = document.getElementById('userName').value.trim();
+
+  if (name === '') {
+    document.getElementById('functionResult').textContent =
+      'Enter your name first!';
+    return;
+  }
+
+  document.getElementById('functionResult').textContent =
+    greet(name);
+
+});
+
+
+/* =========================================
+   LESSON 10: STRING AND NUMBER METHODS
+========================================= */
+
+// String methods.
+
+const message = '  JavaScript Student  ';
+
+console.log(message.length);
+console.log(message.trim());
+console.log(message.toUpperCase());
+console.log(message.toLowerCase());
+console.log(message.includes('Student'));
+console.log(message.startsWith('  Java'));
+console.log(message.endsWith('  '));
+console.log(message.replace('Student', 'Developer'));
+console.log(message.slice(2, 12));
+console.log(message.split(' '));
+
+// Number conversion.
+
+console.log(Number('22'));       // 22
+console.log(Number('hello'));    // NaN
+console.log(Number(''));         // 0
+console.log(parseInt('25px'));   // 25
+console.log(parseFloat('2.5'));  // 2.5
+
+// NaN means Not-a-Number.
+// typeof NaN is still "number".
+
+console.log(typeof NaN);
+console.log(Number.isNaN(Number('hello')));
+
+// Template literals.
+
+const price = 1000;
+const quantity = 10;
+
+console.log(`Total: ${price * quantity}`);
+
+// \n is a newline character.
+// <br> is an HTML line-break element.
+
+console.log('First line\nSecond line');
+
+document.getElementById('stringBtn').addEventListener('click', function() {
+
+  const text = document.getElementById('stringInput').value;
+
+  document.getElementById('stringResult').textContent =
+    'Uppercase: ' + text.toUpperCase() +
+    '\nLowercase: ' + text.toLowerCase() +
+    '\nLength: ' + text.length +
+    '\nIncludes @: ' + text.includes('@');
+
+});
+
+
+/* =========================================
+   LESSON 11: DOM SELECTORS AND MANIPULATION
+========================================= */
+
+// Select by ID.
+
+const heading = document.getElementById('heading');
+
+// Select by class.
+// Returns an HTMLCollection, not one element.
+
+const messages = document.getElementsByClassName('message');
+
+// Select by tag name.
+// Also returns a collection.
+
+const paragraphs = document.getElementsByTagName('p');
+
+// querySelector returns the first matching element.
+
+const firstMessage = document.querySelector('.message');
+
+// querySelectorAll returns a NodeList.
+
+const allMessages = document.querySelectorAll('.message');
+
+// Change text.
+
+document.getElementById('domBtn').addEventListener('click', function() {
+
+  heading.textContent = 'JavaScript DOM Works!';
+
+  firstMessage.textContent = 'Message changed successfully!';
+
+  heading.style.color = 'green';
+
+  heading.style.fontSize = '25px';
+
+  heading.classList.add('hidden');
+
+});
+
+// Create and append a new element.
+
+document.getElementById('addBtn').addEventListener('click', function() {
+
+  const newParagraph = document.createElement('p');
+
+  newParagraph.textContent = 'New element created by JavaScript!';
+
+  document.getElementById('newElements').append(newParagraph);
+
+});
+
+// innerHTML parses HTML.
+// textContent displays text safely.
+// Do not put untrusted user input into innerHTML.
+
+const example = '<b>JavaScript</b>';
+
+console.log(example);
+
+
+/* =========================================
+   LESSON 12: EVENTS AND EVENT LISTENERS
+========================================= */
+
+// click event.
+
+document.getElementById('clickBtn').addEventListener('click', function() {
+
+  document.getElementById('eventResult').textContent =
+    'You clicked the button!';
+
+});
+
+// Double-click event.
+
+document.getElementById('doubleBtn').addEventListener('dblclick', function() {
+
+  document.getElementById('eventResult').textContent =
+    'You double-clicked the button!';
+
+});
+
+// Event object example.
+
+document.getElementById('clickBtn').addEventListener('click', function(event) {
+
+  console.log(event.type);
+  console.log(event.target);
+
+});
+
+
+/* =========================================
+   LESSON 13: FORM VALIDATION
+========================================= */
+
+const form = document.getElementById('registerForm');
+
+const passwordInput = document.getElementById('password');
+
+const eyeButton = document.getElementById('eyeBtn');
+
+// Show / hide password.
+
+eyeButton.addEventListener('click', function() {
+
+  if (passwordInput.type === 'password') {
+
+    passwordInput.type = 'text';
+    eyeButton.textContent = 'Hide Password';
+
+  } else {
+
+    passwordInput.type = 'password';
+    eyeButton.textContent = 'Show Password';
+
+  }
+
+});
+
+// Form submission.
+
+form.addEventListener('submit', function(event) {
+
+  // Stop normal form submission.
+  event.preventDefault();
+
+  const name = document.getElementById('fullName').value.trim();
+
+  const email = document.getElementById('email').value.trim();
+
+  const department = document.getElementById('department').value.trim();
+
+  const password = passwordInput.value;
+
+  const result = document.getElementById('registerResult');
+
+  if (name === '' || email === '' || department === '' || password === '') {
+
+    result.textContent = 'All fields are required!';
+    return;
+
+  }
+
+  if (password.length < 8) {
+
+    result.textContent = 'Password must have at least 8 characters!';
+    return;
+
+  }
+
+  result.textContent = 'Registration successful!';
+
+  // Clear form fields.
+
+  form.reset();
+
+  eyeButton.textContent = 'Show Password';
+
+});
+
+
+/* =========================================
+   LESSON 14: TRY, CATCH AND FINALLY
+========================================= */
+
+// try: code that may produce an exception.
+// catch: handles the exception.
+// finally: runs whether there is an error or not.
+
+document.getElementById('errorBtn').addEventListener('click', function() {
+
+  const result = document.getElementById('errorResult');
+
+  try {
+
+    const data = JSON.parse('{JSON error}');
+
+    result.textContent = 'JSON is valid!';
+
+  } catch (error) {
+
+    result.textContent = 'Something went wrong!\n' + error.message;
+
+    console.error(error);
+    console.error(error.message);
+
+  } finally {
+
+    console.log('Finished checking JSON.');
+
+  }
+
+});
+
+
+/* =========================================
+   LESSON 15: TIMERS AND LOADING
+========================================= */
+
+document.getElementById('loadingBtn').addEventListener('click', function() {
+
+  const button = document.getElementById('loadingBtn');
+
+  const text = document.getElementById('loadingText');
+
+  const spinner = document.getElementById('spinner');
+
+  // Disable button during loading.
+
+  button.disabled = true;
+
+  text.textContent = 'Creating Account...';
+
+  spinner.classList.remove('hidden');
+
+  // Wait for 3 seconds.
+
+  setTimeout(function() {
+
+    text.textContent = 'Account Created!';
+
+    spinner.classList.add('hidden');
+
+    // Keep button disabled after successful action.
+
+  }, 3000);
+
+});
+
+
+/* =========================================
+   END OF JAVASCRIPT LESSONS
+========================================= */
+
+console.log('All JavaScript lessons loaded successfully!');
+
+</script>
+
+</body>
+</html>
