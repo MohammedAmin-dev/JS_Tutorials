@@ -1,0 +1,294 @@
+################################################################
+ክፍል 3:  SCOPES (የ variable ክልል) - Global, Function, Block
+################################################################
+
+3.1  Scope ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]
+Scope = አንድ variable "የሚታይበት እና የሚደረስበት ክልል" ነው.
+ምሳሌ: ቤት ውስጥ ያሉ ክፍሎች. ሳሎን (global) ሁሉም ሰው ያያል.
+መኝታ ቤት (function) የቤቱ ሰዎች ብቻ. ሳጥን ውስጥ (block) ሳጥኑን
+የከፈተ ብቻ.
+
+  3 ዓይነት:
+    1) Global scope     - በሁሉም ቦታ ይታያል
+    2) Function scope   - በዚያ function ውስጥ ብቻ
+    3) Block scope      - በዚያ { } ውስጥ ብቻ (let / const)
+
+[ሎጂክ - ለምን ያስፈልጋል?]
+  * ስም ግጭት (name collision) ይከላከላል
+  * ማህደረ ትውስታ ይቆጥባል (ከ block ውጪ ይለቀቃል)
+  * የኮድ ደህንነት: ውስጣዊ ዳታ ከውጪ አይነካም
+
+
+3.2  Global Scope
+----------------------------------------------------------------
+[ትርጉም]  ከ function እና ከ { } ውጪ የተገለጸ variable.
+
+[ምሳሌ 1]  ባንተ test1.html
+    const name = 'Aminu';
+    function sayHello() { console.error(`Hello ${name}`); }
+    sayHello();                  => Hello Aminu  (function global ን ያያል)
+    console.warn(`Hello ${name}`);  => Hello Aminu
+
+[ምሳሌ 2]  global let / const / var ልዩነት (browser)
+    var a = 1;     let b = 2;     const c = 3;
+    window.a  => 1        window.b  => undefined      window.c => undefined
+    (var ብቻ window ንብረት ይሆናል)
+
+[ምሳሌ 3]  Global ን መቀየር የሚያመጣው ችግር
+    let counter = 0;
+    function add() { counter++; }
+    function reset() { counter = 0; }
+    add(); add();
+    console.log(counter);     => 2
+    reset();
+    console.log(counter);     => 0
+  ችግር: ማንኛውም function counter ን ሊነካ ይችላል => bugs ለመፈለግ
+  ከባድ. ህግ: global ን በተቻለ መጠን ቀንስ.
+
+[ሎጂክ]  <script> ውስጥ top-level `const x` ለሁሉም functions
+  በዚያ ገጽ ላይ ይታያል (ያንተ exam ውስጥ nameInput, ageInput
+  ን ከ function ውጪ ማስቀመጥ የሚሰራው ለዚህ ነው).
+
+
+3.3  Function Scope
+----------------------------------------------------------------
+[ትርጉም]  በ function ውስጥ የተገለጸ variable በዚያ function
+  ውስጥ ብቻ ይታያል. function ሲጨርስ ይጠፋል.
+
+[ምሳሌ 1]  ባንተ test1.html
+    function Developer() {
+      const dev = 'aminu';
+      console.log(`Welcome Back, Developer ${dev}`);
+    }
+    Developer();                 => Welcome Back, Developer aminu
+    console.log(dev);            => ReferenceError: dev is not defined
+
+[ምሳሌ 2]  ሁለት functions ተመሳሳይ ስም ሊጠቀሙ ይችላሉ (አይጋጩም)
+    function a() { const x = 'A'; return x; }
+    function b() { const x = 'B'; return x; }
+    console.log(a(), b());       => A B
+
+[ምሳሌ 3]  Parameters ደግሞ local ናቸው
+    function double(n) { return n * 2; }
+    console.log(double(4));      => 8
+    console.log(n);              => ReferenceError
+
+[ስህተት]  ባንተ exam: `const n = document.getElementById('name')`
+  በ signup() ውስጥ ስለነበር ሌላ function (reset) ማግኘት አይችልም ነበር.
+  መፍትሄ: ከ function ውጪ (global) አውጣ, ወይም parameter/return ተጠቀም.
+
+[PHP]  PHP function ውስጥ ከውጪ variable አይታይም:
+    PHP:  $x = 1;  function f() { echo $x; }   => Notice: undefined
+          function f() { global $x; echo $x; }  OK  (ወይም $GLOBALS['x'])
+    JS :  const x = 1; function f() { console.log(x); }   => 1  ራሱ ያያል!
+  ልዩነት: JS ውስጥ function ወደ ውጪ ማየት ይችላል (scope chain),
+  PHP ውስጥ ግን ግድግዳ አለው.
+
+
+3.4  Block Scope
+----------------------------------------------------------------
+[ትርጉም]  { } ውስጥ (if, for, while, ብቻውን) የተገለጸ let/const
+  በዚያ { } ውስጥ ብቻ ይታያል. var ግን block ን ያልፋል.
+
+[ምሳሌ 1]  ባንተ test1.html
+    if (logic === true) {
+      const lang = 'JavaScript';
+    }
+    console.log(lang);     => ReferenceError: lang is not defined
+
+[ምሳሌ 2]  var ያመልጣል, let/const አያመልጡም
+    { var v = 'var'; let l = 'let'; const c = 'const'; }
+    console.log(v);               => var
+    console.log(typeof l);        => "undefined"
+    console.log(typeof c);        => "undefined"
+
+[ምሳሌ 3]  loop ውስጥ
+    for (let i = 0; i < 3; i++) { }
+    console.log(typeof i);        => "undefined"   (i ከ loop ውጪ የለም)
+    for (var k = 0; k < 3; k++) { }
+    console.log(k);               => 3             (var አመለጠ)
+
+[ምሳሌ 4]  switch case ውስጥ block (ተመሳሳይ ስም ለመጠቀም)
+    switch (1) {
+      case 1: { const z = 'scoped'; console.log(z); break; }
+    }
+    => scoped
+
+[PHP]  PHP ውስጥ block scope የለም:
+    if (true) { $x = 5; }   echo $x;   => 5  (ይሰራል!)
+    JS (let): if (true) { let x = 5; } console.log(x);  => ReferenceError
+  ልዩነቱ ለ PHP ፕሮግራመር ወጥመድ ነው.
+
+
+3.5  Scope Chain (Lexical Scope) እና Shadowing
+----------------------------------------------------------------
+[ትርጉም]  JS variable ሲፈልግ ከ "ውስጥ ወደ ውጪ" ሰንሰለት ይከተላል:
+    ውስጣዊ scope -> ወላጅ scope -> ... -> global
+  መጀመሪያ ያገኘውን ይጠቀማል. ከውጪ ወደ ውስጥ ግን አያይም.
+
+[ምሳሌ 1]  nested blocks
+    const a = 'outer';
+    {
+      const b = 'middle';
+      {
+        const c = 'inner';
+        console.log(a, b, c);   => outer middle inner
+      }
+      console.log(c);           => ReferenceError (ልጅን ወላጅ አያይም)
+    }
+
+[ምሳሌ 2]  Shadowing (ውስጣዊው ውጪኛውን "ይሸፍናል")
+    const shadow = 'global';
+    function sh() { const shadow = 'local'; return shadow; }
+    console.log(sh(), shadow);   => local global
+
+[ምሳሌ 3]  Parameter shadowing
+    const x = 'global';
+    function f(x) { return x; }
+    console.log(f('param'), x);  => param global
+
+[ከኮድህ]  test3.html: `let i` global እና `for (let i...)`
+  በ test() ውስጥ => የ loop `i` ውጪኛውን i ይሸፍናል (አይነካውም) OK.
+
+
+3.6  Parameters ስም ስህተት (ያንተ test1.html "Arguments")
+----------------------------------------------------------------
+[ከኮድህ]
+    function tryArgument() {
+      const age = 22;
+      showAge(age);
+    }
+    function showAge(myage) {
+      console.log(age);        // <-- myage ነው መሆን የነበረበት!
+    }
+    ...
+    const age = 20;            // ከታች በ global ተገልጿል (መስመር 122)
+
+[ሎጂክ - ምን ይሆናል?]  (verified)
+  showAge ውስጥ `age` የሚባል local የለም. Scope chain ወደ global
+  ይሄዳል:
+    * `const age = 20` ከመሮጡ በፊት ከጠራኸው:
+        ReferenceError: Cannot access 'age' before initialization
+    * ከሮጠ በኋላ ከጠራኸው:  20 ያትማል (22 ሳይሆን!)   <-- ድምጽ አልባ bug
+  ማለት: ዋጋው 22 ተልኳል ግን ተረስቷል, ሌላ ዋጋ ተነበበ.
+  (ኮድህ ውስጥ tryArgument() በፍጹም አልተጠራም, ስለዚህ error አላየህም.)
+
+[ምሳሌ - ትክክለኛው]
+    function showAge(myage) { console.log(myage); }
+    showAge(22);               => 22
+  (ባንተ test2.html ውስጥ ትክክለኛው ቅጂ አለ ✅:
+     function showAge(myage) { console.error(`My Age is : ${myage}`); }
+     showAge(22);   )
+
+[ደንብ]  ስም ከ parameter ጋር አንድ ይሁን. ከተጠራጠርክ
+  console.log(typeof x, x) አድርግ.
+
+[ማብራሪያ]  Parameter vs Argument (ክፍል 7):
+    function showAge(myage)   <- myage = PARAMETER (መቀበያ)
+    showAge(22)               <- 22     = ARGUMENT  (የሚላክ ዋጋ)
+
+
+3.7  Hoisting እና TDZ
+----------------------------------------------------------------
+[ትርጉም]
+  Hoisting = JS ኮዱን ሳይሮጥ declarations ን ወደ scope ጫፍ
+  "ያነሳል" (በ parse ደረጃ). ኮዱ ራሱ አይንቀሳቀስም, ነገር ግን
+  ስሙ ከመሮጡ በፊት ይታወቃል.
+
+[ሎጂክ - ሠንጠረዥ]
+    function declaration  -> ሙሉ በሙሉ ይነሳል (ስም + አካል) => ከመስመሩ
+                             በፊት መጥራት ይቻላል
+    var                   -> ስሙ ይነሳል, ዋጋው አይደለም => undefined
+    let / const           -> ስሙ ይነሳል ግን "TDZ" ውስጥ ነው =>
+                             ከመስመሩ በፊት ብትነካ ReferenceError
+    function expression   -> እንደ var/let/const (ተለዋዋጩ ህግ)
+
+  TDZ (Temporal Dead Zone) = ከ scope መጀመሪያ እስከ declaration
+  መስመር ድረስ ያለው "የተከለከለ ዞን".
+
+[ምሳሌ 1]  var
+    console.log(name1);        => undefined   (error አይደለም!)
+    var name1 = 'aminu';
+
+[ምሳሌ 2]  let / const
+    console.log(name2);
+    let name2 = 'aminu';
+    => ReferenceError: Cannot access 'name2' before initialization
+
+[ምሳሌ 3]  function declaration vs expression
+    hello();                       => 'hi'   (ይሰራል)
+    function hello() { return 'hi'; }
+
+    bye();                         => ReferenceError:
+    const bye = () => 'bye';          Cannot access 'bye' before initialization
+
+[ምሳሌ 4]  typeof
+    console.log(typeof hoistedFn);   => function
+    console.log(typeof hoistedVar);  => undefined
+    function hoistedFn() {}   var hoistedVar = 1;
+
+[ትምህርት]  let/const ስህተቱን ወዲያው ያሳይሃል (ጥሩ!), var ግን
+  ዝም ብሎ undefined ይሰጣል (bug ይደበቃል). ለዚህ ነው var አይመከርም.
+
+
+3.8  Closure መግቢያ + var በ loop ውስጥ (ታዋቂ ወጥመድ)
+----------------------------------------------------------------
+[ትርጉም]  Closure = function ከተፈጠረበት scope variables ን
+  "ያስታውሳል", ያ scope ካለቀ በኋላም.
+
+[ምሳሌ 1]  counter (private variable)
+    function counter() { let c = 0; return () => ++c; }
+    const c1 = counter();
+    c1(); c1();
+    console.log(c1());          => 3
+    console.log(counter()());   => 1   (አዲስ counter, የራሱ c)
+
+[ምሳሌ 2]  var በ loop + timer = ወጥመድ (verified)
+    for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
+    => 3 3 3     (ሁሉም ተመሳሳይ i ን ይጋራሉ; loop ሲያልቅ i = 3)
+
+[ምሳሌ 3]  let መፍትሄ: ለእያንዳንዱ ዙር አዲስ i
+    for (let j = 0; j < 3; j++) setTimeout(() => console.log(j), 0);
+    => 0 1 2
+
+[ሎጂክ]  ለዚህ ነው `for (const x of arr)` ይሰራል ግን
+  `for (const i = 0; i < 3; i++)` TypeError የሚሰጠው:
+  for...of ለእያንዳንዱ ዙር አዲስ binding ይፈጥራል; classic for ግን
+  አንድ i ን ደጋግሞ ይጨምራል (i++ = reassign).
+
+
+3.9  በስህተት የሚፈጠር Global (leak) እና 'use strict'
+----------------------------------------------------------------
+[ምሳሌ 1]  declare ሳይደረግ ዋጋ መስጠት (sloppy mode)
+    function leak() { leaked = 5; }
+    leak();
+    console.log(typeof leaked, leaked);    => number 5   (global ሆነ!)
+
+[ምሳሌ 2]  'use strict' ሲኖር
+    'use strict';
+    function leak() { strictLeak = 5; }
+    leak();   => ReferenceError: strictLeak is not defined
+
+[ምሳሌ 3]  strict mode ድምጽ አልባ ስህተቶችን ያሳያል
+    'use strict';
+    const s = 'a';
+    s.value = '';
+    => TypeError: Cannot create property 'value' on string 'a'
+    (sloppy mode: ምንም error የለም, ዝም ይላል. ይሄ ነው ባንተ
+     name.value = '' bug ድምጽ አልባ የነበረው.)
+
+  ምክር: script የመጀመሪያ መስመር 'use strict'; አድርግ.
+
+
+3.10  ማጠቃለያ (ክፍል 3)
+----------------------------------------------------------------
+ * var = function scope;  let/const = block scope
+ * Scope chain: ውስጥ -> ውጪ (ከውጪ ወደ ውስጥ አይታይም)
+ * Function declaration ሙሉ hoist ይደረጋል; let/const TDZ አላቸው
+ * ስም (parameter vs ውስጣዊ ስም) ትክክል ይሁን => ድምጽ አልባ bug
+ * 'use strict' ድምጽ አልባ ስህተቶችን ወደ error ይቀይራል
+ * PHP: function ግድግዳ አለው, block scope የለም; JS: በተቃራኒው
+
+

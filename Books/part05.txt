@@ -1,0 +1,280 @@
+################################################################
+ክፍል 5:  ARRAYS (ዝርዝሮች) - ሁሉም ዓይነት
+################################################################
+
+5.1  Array ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]  Array = ብዙ ዋጋዎችን በአንድ ስም ስር በቅደም ተከተል
+  የሚይዝ collection. እያንዳንዱ ዋጋ "element" ይባላል, ቦታው ደግሞ
+  "index" (ቁጥሩ ከ 0 ይጀምራል!).
+
+      const lang = ['html', 'css', 'js'];
+      index:         0       1      2
+
+[ሎጂክ - Variable vs Array]
+  Variable (scalar)  : አንድ ዋጋ ብቻ         let age = 22;
+  Array              : ብዙ ዋጋ, በ index       let ages = [22, 21, 25];
+  Array ራሱ "አንድ variable" ነው (አንድ ስም አለው), ግን ብዙ ዋጋ ይይዛል.
+  Memory ውስጥ: ተከታታይ ቦታዎች (contiguous), እያንዳንዱ element
+  address አለው.
+
+[PHP ጋር]  PHP 3 ዓይነት array ያውቃል; JS ውስጥ እነሱ እንዲህ ይሆናሉ:
+
+    PHP                         | JS
+    ----------------------------+--------------------------------
+    Indexed  [1,2,3]            | Array   [1,2,3]
+    Associative ['a'=>1]        | Object  {a: 1}
+    Multidimensional [[1],[2]]  | Array ውስጥ Array  [[1],[2]]
+    (assoc arrays ዝርዝር)        | Array of objects  [{id:1},{id:2}]
+
+  ማስታወሻ: typeof [] === 'object'. Array ለመለየት Array.isArray().
+
+
+5.2  Array መፍጠር
+----------------------------------------------------------------
+[SYNTAX]
+    const a = [1, 2, 3];            // literal (ይመከራል)
+    const b = new Array(1, 2, 3);   // constructor
+    const c = Array.of(3);          // [3]
+    const d = Array.from(...);      // ከሌላ ነገር
+
+[ምሳሌ 1]  literal
+    const fruits = ['banana', 'apple', 'orange'];
+    const empty = [];
+    const mixed = [1, 'a', true, null];     // ድብልቅ ዓይነት ይቻላል
+[ምሳሌ 2]  new Array (ያንተ test4.html) እና ወጥመዱ
+    new Array('Apple','Banana','Orange')  => ['Apple','Banana','Orange']
+    new Array('3')   => ['3']
+    new Array(3)     => [ <3 empty items> ]   (!! ቁጥር ከሰጠህ ርዝመት ነው)
+    Array.of(3)      => [3]
+  ስለዚህ [] literal ተጠቀም.
+[ምሳሌ 3]  Array.from / fill
+    Array(3).fill(0)                        => [0, 0, 0]
+    Array.from({length: 3}, (_, k) => k*k)  => [0, 1, 4]
+    [...'abc']                              => ['a', 'b', 'c']
+
+
+5.3  Access, length, index
+----------------------------------------------------------------
+[ምሳሌ 1]  ማንበብ
+    const lang = ['amh','afar','eng','arebic'];
+    lang[0]            => 'amh'
+    lang[3]            => 'arebic'
+    lang[10]           => undefined     (error አይደለም)
+[ምሳሌ 2]  length እና የመጨረሻ element
+    lang.length              => 4
+    lang[lang.length - 1]    => 'arebic'
+    lang.at(-1)              => 'arebic'   (ዘመናዊ)
+[ምሳሌ 3]  መጻፍ (mutation)
+    lang[1] = 'oromo';        // ተቀየረ
+    lang[6] = 'x';            // ቀዳዳ (empty slots) ይፈጥራል
+    // length = ትልቁ index + 1
+
+[ሎጂክ - length ሊቀየር ይችላል]
+    const f = [1, 2, 3]; f.length = 1;  console.log(f);  => [1]
+    const s = [1, 2, 3]; s[6] = 7;
+    console.log(s);  => [1, 2, 3, <3 empty items>, 7]   length = 7
+
+[ሎጂክ - Property vs Method]  (ያንተ ጥያቄ: "lang.aaa እንደ .value ነው?")
+    lang.length     = PROPERTY (ጥያቄ ምልክት የለውም, ዋጋ ነው)
+    lang.push('x')  = METHOD   (ቅንፍ () አለው, ስራ ይሰራል)
+  ሁለቱም በ "dot" ይደርሳሉ. .value, .type, .id ንብረቶች ናቸው
+  (ዋጋ); .click(), .focus() methods ናቸው (ድርጊት).
+
+
+5.4  መጨመር / ማስወገድ  (MUTATING methods)
+----------------------------------------------------------------
+[ሠንጠረዥ - ዘዴ | ምን ያደርጋል | ይመልሳል | ዋናውን ይቀይራል?]
+    push(x)       | መጨረሻ ላይ ጨምር      | አዲሱ length  | አዎ
+    pop()         | መጨረሻውን አውጣ       | የወጣው        | አዎ
+    unshift(x)    | መጀመሪያ ላይ ጨምር    | አዲሱ length  | አዎ
+    shift()       | መጀመሪያውን አውጣ      | የወጣው        | አዎ
+    splice(i,n,..)| ቆርጦ ያወጣል/ያስገባል  | የወጡት array  | አዎ
+    slice(a,b)    | ቅጂ ቆርጦ ያወጣል      | አዲስ array   | አይ
+    concat(b)     | ያዋህዳል            | አዲስ array   | አይ
+
+[ምሳሌ 1]  push / pop  (stack: መጨረሻ ላይ)
+    const a = ['banana','apple','orange'];
+    a.push('mango')    => 4          a = [banana, apple, orange, mango]
+    a.pop()            => 'mango'    a = [banana, apple, orange]
+[ምሳሌ 2]  unshift / shift  (መጀመሪያ ላይ)
+    a.unshift('germen')   => 4       a = [germen, banana, apple, orange]
+    a.shift()             => 'germen'
+  [ስህተት] ባንተ test2.html comment: `lang.unshift('germen');//add from last`
+  ትክክል አይደለም! unshift መጀመሪያ (ፊት) ላይ ይጨምራል,
+  push ነው መጨረሻ ላይ የሚጨምረው.
+    (ያንተ lang ውስጥ: ['germen','amh','afar','eng','arebic','spanish'])
+[ምሳሌ 3]  splice (መሃል ላይ)
+    const b = [1,2,3,4,5];
+    b.splice(1, 2)            => [2, 3]      b = [1, 4, 5]    (ከ index 1 ሁለት አውጣ)
+    const c = [1,2,3,4,5];
+    c.splice(1, 0, 'a', 'b')  => []          c = [1,'a','b',2,3,4,5]  (አስገባ)
+[ምሳሌ 4]  slice / concat (ዋናውን አይቀይሩም)
+    const f = ['banana','apple','orange'];
+    f.slice(1, 3)             => ['apple','orange']    f አልተቀየረም
+    f.concat(['x','y'])       => ['banana','apple','orange','x','y']
+    f                         => ['banana','apple','orange']  (ያው)
+
+[ከኮድህ]  test1.html / test2.html
+    fruits.push('mango');      OK    lang.push('spanish');   OK
+    lang.unshift('germen');    OK    (ፊት ላይ)
+    console.warn(lang.length)  => 5  (spanish ከጨመርክ በኋላ) ✅
+
+
+5.5  መፈለግ (Search)
+----------------------------------------------------------------
+[ምሳሌ 1]  indexOf / includes
+    const f = ['banana','apple','orange'];
+    f.indexOf('apple')     => 1
+    f.indexOf('zzz')       => -1          (አልተገኘም)
+    f.includes('apple')    => true
+[ምሳሌ 2]  find / findIndex (ሁኔታ በ function)
+    [5, 8, 12].find(n => n > 6)        => 8       (መጀመሪያው)
+    [5, 8, 12].findIndex(n => n > 6)   => 1
+    [5, 8, 12].find(n => n > 100)      => undefined
+[ምሳሌ 3]  some / every
+    [1, 2, 3].some(n => n > 2)    => true    (ቢያንስ አንዱ)
+    [1, 2, 3].every(n => n > 2)   => false   (ሁሉም አይደሉም)
+[PHP]  in_array(), array_search(), array_filter()
+
+
+5.6  መደርደር (Sort / Reverse)
+----------------------------------------------------------------
+[ሎጂክ - ትልቁ ወጥመድ]  sort() ያለ ተግባር እንደ STRING ይደረድራል!
+[ምሳሌ 1]
+    [10, 9, 1].sort()                   => [1, 10, 9]   (ተሳስቷል)
+    [10, 9, 1].sort((a, b) => a - b)    => [1, 9, 10]   (ከትንሽ ወደ ትልቅ)
+    [10, 9, 1].sort((a, b) => b - a)    => [10, 9, 1]   (ከትልቅ ወደ ትንሽ)
+[ምሳሌ 2]  ፊደል (አቢይ ፊደል መጀመሪያ!)
+    ['b', 'a', 'C'].sort()     => ['C', 'a', 'b']
+    ['b','a','C'].sort((x,y) => x.localeCompare(y))   => ['a','b','C']
+[ምሳሌ 3]  reverse (ዋናውን ይቀይራል)
+    [1, 2, 3].reverse()        => [3, 2, 1]
+[ማስታወሻ]  sort() እና reverse() ዋናውን array ይቀይራሉ (mutate).
+  ዋናውን ለመጠበቅ: [...a].sort() ወይም a.toSorted() (ዘመናዊ).
+[PHP]  sort(), rsort(), usort()
+
+
+5.7  መቀየር (map / filter / reduce / join)
+----------------------------------------------------------------
+[ሎጂክ]  ሦስቱም አዲስ array/ዋጋ ይመልሳሉ, ዋናውን አይቀይሩም.
+  map    : እያንዳንዱን ቀይር          (ተመሳሳይ ብዛት)
+  filter : ሁኔታውን የሚያሟሉትን ብቻ     (ያነሰ/እኩል ብዛት)
+  reduce : ወደ አንድ ዋጋ ሰብስብ
+
+[ምሳሌ 1]  map
+    [1, 2, 3].map(n => n * 2)               => [2, 4, 6]
+[ምሳሌ 2]  filter
+    [1, 2, 3, 4].filter(n => n % 2 === 0)   => [2, 4]
+[ምሳሌ 3]  reduce
+    [1, 2, 3, 4].reduce((sum, n) => sum + n, 0)   => 10
+[ምሳሌ 4]  join / split
+    [1, 2, 3].join('-')      => '1-2-3'
+    [1, 2, 3].join('')       => '123'
+    'a,b,c'.split(',')       => ['a', 'b', 'c']
+[PHP]  array_map, array_filter, array_reduce, implode, explode
+
+
+5.8  መዞር (Iterating)
+----------------------------------------------------------------
+[ምሳሌ 1]  classic for (index ያስፈልግ ከሆነ)
+    for (let i = 0; i < lang.length; i++) console.log(i, lang[i]);
+[ምሳሌ 2]  for...of (ዋጋ ብቻ - ያንተ test3.html ✅)
+    const lang = ['html','css','javascript','php','sql'];
+    for (const languge of lang) { console.log(languge); }
+    => html css javascript php sql
+[ምሳሌ 3]  forEach / entries
+    lang.forEach((item, i) => console.log(i, item));
+    for (const [i, v] of ['a','b'].entries()) console.log(i, v);   => 0 a / 1 b
+[ጥንቃቄ]  for...in ለ array አትጠቀም: index ን እንደ STRING ይሰጣል
+    for (const k in ['x','y']) console.log(k, typeof k);
+    => 0 string / 1 string
+  for...in ለ object ቁልፎች ነው (5.11).
+[PHP]  foreach ($arr as $v) / foreach ($arr as $k => $v)
+
+
+5.9  Multidimensional (2D) Arrays
+----------------------------------------------------------------
+[ትርጉም]  array ውስጥ ያሉ array. ረድፍ (row) እና ዓምድ (column).
+
+[ከኮድህ]  test4.html
+    const num = [
+      ['one',   'two',  'three'],
+      ['four',  'five', 'six'],
+      ['seven', 'eight','nine']
+    ];
+    alert(num[1][0]);   => 'four'    (ረድፍ 1, ዓምድ 0)  ✅
+
+[ምሳሌ 1]  access
+    num[2][2]      => 'nine'      num.length => 3     num[0].length => 3
+[ምሳሌ 2]  nested loop
+    for (let r = 0; r < num.length; r++) {
+      for (let c = 0; c < num[r].length; c++) {
+        console.log(`[${r}][${c}] = ${num[r][c]}`);
+      }
+    }
+[ምሳሌ 3]  የቁጥር matrix ድምር
+    const m = [[1, 2], [3, 4]];
+    let total = 0;
+    for (const row of m) for (const v of row) total += v;
+    console.log(total);     => 10
+[PHP]  $num[1][0]  (ተመሳሳይ ነው)
+
+
+5.10  Array of Obects (እንደ database rows)
+----------------------------------------------------------------
+[ሎጂክ]  PHP ውስጥ mysqli fetch_assoc() ብዙ ጊዜ የሚመልሰው ይሄ
+  ነው: ረድፎች = objects, ሠንጠረዥ = array. JSON ሲላክ (ክፍል 8) ይሄ
+  ነው የሚመጣው.
+    const users = [
+      { id: 1, name: 'Aminu', age: 22 },
+      { id: 2, name: 'Abebe', age: 21 }
+    ];
+[ምሳሌ 1]  users[1].name                    => 'Abebe'
+[ምሳሌ 2]  users.map(u => u.name)           => ['Aminu', 'Abebe']
+[ምሳሌ 3]  users.find(u => u.id === 1)      => { id:1, name:'Aminu', age:22 }
+[ምሳሌ 4]  users.filter(u => u.age > 21)    => [ { id:1, ... } ]
+
+
+5.11  Associative (Object) - ቁልፍ -> ዋጋ
+----------------------------------------------------------------
+[ከኮድህ]  test5.html
+    const age = { aminu: 22, abebe: 21 };
+    console.log(age['abebe']);       => 21
+
+[SYNTAX]   dot:  age.abebe        bracket: age['abebe']
+[ሎጂክ]   bracket የሚያስፈልገው ቁልፉ በ variable ሲሆን ወይም ባዶ
+  ቦታ/ጭረት ሲኖረው:
+    const key = 'aminu';  age[key]  => 22     (age.key አይሰራም)
+[ምሳሌ 1]  keys / values / entries
+    Object.keys(age)      => ['aminu', 'abebe']
+    Object.values(age)    => [22, 21]
+    Object.entries(age)   => [['aminu',22], ['abebe',21]]
+[ምሳሌ 2]  for...in
+    for (const k in age) console.log(k, age[k]);
+    => aminu 22 / abebe 21
+[ምሳሌ 3]  መጨመር / መሰረዝ / መፈተሽ
+    age.kebede = 20;      delete age.aminu;      'abebe' in age => true
+[PHP]  $age['aminu'] = 22;   foreach ($age as $k => $v)   isset($age['x'])
+
+
+5.12  Copy, Reference, const array
+----------------------------------------------------------------
+(ክፍል 2.6 ን ደግመህ እይ.)
+[ምሳሌ 1]  const array ውስጥ መቀየር ይቻላል (mutation)
+[ምሳሌ 2]  b = a  ቅጂ አይደለም (መጠቆሚያ)
+[ምሳሌ 3]  እውነተኛ ቅጂ:  const b = [...a];   ወይም  a.slice();
+[ማስታወሻ]  Array.isArray(a) => true; typeof a => 'object';
+           a instanceof Array => true
+
+
+5.13  ማጠቃለያ (ክፍል 5)
+----------------------------------------------------------------
+ * index ከ 0 ይጀምራል; length = ብዛት (የመጨረሻ index = length-1)
+ * push/pop = መጨረሻ; unshift/shift = መጀመሪያ
+ * sort() ያለ compare function እንደ string ይደረድራል
+ * map/filter/reduce ዋናውን አይቀይሩም; push/sort/splice ይቀይራሉ
+ * Array of objects = የ database rows ቅርጽ (ለ JSON)
+ * for...of ዋጋ; for...in ቁልፍ (array ላይ አትጠቀም)
+
+

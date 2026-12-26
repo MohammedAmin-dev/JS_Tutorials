@@ -1,0 +1,397 @@
+################################################################
+ክፍል 4:  DATATYPES (የዳታ ዓይነቶች) + VALUES + OPERATORS
+################################################################
+
+4.1  Datatype ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]  Datatype = አንድ ዋጋ ምን ዓይነት እንደሆነ እና ምን ማድረግ
+  እንደምንችል የሚወስን ምድብ. (ቁጥር ማባዛት ይቻላል; ጽሁፍ መቁረጥ ይቻላል.)
+
+[ሎጂክ - JS "dynamically typed" ነው]
+  ዓይነት ከ variable ጋር አይታሰርም, ከ ዋጋው ጋር ነው:
+      let x = 5;       // number
+      x = 'hello';     // አሁን string (ይፈቀዳል)
+  ጥቅም: ቀላል. ጉዳት: ስህተት ሲሮጥ ብቻ ይታያል (C/Java compile ጊዜ ይይዛሉ).
+
+[ሠንጠረዥ - 8 ዓይነቶች]
+  PRIMITIVE (7)  ->  ቅጂ ይሆናሉ, አይቀየሩም
+    string      'Aminu'  "hi"  `hello`
+    number      22  3.14  -5  Infinity  NaN
+    bigint      9007199254740993n
+    boolean     true  false
+    undefined   ዋጋ አልተሰጠም
+    null        ሆን ተብሎ "ባዶ"
+    symbol      Symbol('id')      (ለላቀ ደረጃ)
+  OBJECT (1)  ->  መጠቆሚያ ናቸው
+    object / array / function / Date / RegExp ...
+
+[PHP ጋር]
+    PHP: int, float, string, bool, array, object, NULL
+    JS : int እና float አንድ ዓይነት (number) ናቸው!
+         PHP array (indexed + assoc) = JS array + object ሁለት ናቸው.
+         PHP NULL = JS null እና undefined ሁለት!
+
+
+4.2  typeof - ዓይነት መፈተሻ
+----------------------------------------------------------------
+[SYNTAX]   typeof እሴት        ወይም     typeof(እሴት)
+
+[ምሳሌ 1]  verified ውጤቶች
+    typeof 'a'             => "string"
+    typeof 1               => "number"
+    typeof true            => "boolean"
+    typeof undefined       => "undefined"
+    typeof Symbol('s')     => "symbol"
+    typeof 10n             => "bigint"
+    typeof function(){}    => "function"
+
+[ምሳሌ 2]  አስገራሚዎቹ (ለፈተና!)
+    typeof null            => "object"     (ታዋቂ bug!)
+    typeof []              => "object"     (array ራሱ object ነው)
+    typeof {}              => "object"
+    typeof NaN             => "number"     ("Not a Number" ነገር ግን number!)
+    typeof new Date()      => "object"
+
+[ታሪክ - typeof null]  በ 1995 የመጀመሪያው JS ውስጥ እሴቶች በ "type tag"
+  ይወከሉ ነበር: object tag = 0, null = "null pointer" = 0 =>
+  ስለዚህ typeof null "object" ሆነ. ማስተካከል ብዙ ነባር ድረ-ገጾችን
+  ስለሚሰብር ፈጽሞ አልተስተካከለም (2013 የቀረበው ሀሳብ ውድቅ ሆነ).
+
+[ምሳሌ 3]  array ን እንዴት እንለያለን?
+    Array.isArray([])      => true
+    Array.isArray({})      => false
+    [] instanceof Array    => true
+  null ን: value === null.
+
+[ምሳሌ 4]  ያልተገለጸ variable ላይ typeof error አይሰጥም
+    typeof undeclaredThing     => "undefined"   (ReferenceError አይደለም)
+
+
+4.3  Primitive ዓይነቶች - ዝርዝር
+----------------------------------------------------------------
+--- STRING ---
+[SYNTAX]   'ነጠላ'   "ድርብ"   `backtick`
+[ሎጂክ]  ሦስቱም quotes ተመሳሳይ ናቸው, ግን:
+    * string ውስጥ ውጫዊውን quote መጠቀም አይቻልም (escape ያስፈልጋል)
+    * backtick ብቻ `${expression}` እና ብዙ መስመር ይደግፋል
+
+[ምሳሌ 1]  quotes
+    'He said "hi"'      => He said "hi"
+    "It's"              => It's
+    'It\'s'             => It's        (\ = escape)
+[ምሳሌ 2]  template literal (PHP "{$x}" ጋር ተመሳሳይ)
+    const name = 'Aminu', age = 22;
+    `Name: ${name}, Next year: ${age + 1}`
+    => Name: Aminu, Next year: 23
+[ምሳሌ 3]  ብዙ መስመር
+    const t = `line1
+    line2`;
+    t.split('\n').length    => 2
+
+  Escape characters:  \n አዲስ መስመር   \t tab   \\ backslash
+                      \'  \"  quotes
+
+--- NUMBER ---
+[ሎጂክ]  ሁሉም ቁጥሮች 64-bit floating point (IEEE 754) ናቸው.
+[ምሳሌ 1]  ልዩ እሴቶች
+    10 / 0      => Infinity       (error አይደለም!)
+    -10 / 0     => -Infinity
+    0 / 0       => NaN
+[ምሳሌ 2]  Floating point ትክክለኛነት (PHP ላይም ተመሳሳይ)
+    0.1 + 0.2             => 0.30000000000000004
+    0.1 + 0.2 === 0.3     => false
+    (0.1 + 0.2).toFixed(2)  => "0.30"       (string ነው!)
+    Math.abs(0.1+0.2-0.3) < Number.EPSILON   => true  (ትክክለኛ ንጽጽር)
+[ምሳሌ 3]  ትልቅ ቁጥር
+    Number.MAX_SAFE_INTEGER   => 9007199254740991
+    2**53 + 1                 => 9007199254740992  (ተሳስቷል!)
+    10n ** 20n                => 100000000000000000000n  (BigInt ትክክል)
+    1n + 1   => TypeError: Cannot mix BigInt and other types
+[ምሳሌ 4]  ቁጥር ሆሄያት
+    1_000 => 1000    0b101 => 5    0xff => 255    1e3 => 1000   .5 => 0.5
+
+--- BOOLEAN ---
+    true  false      (ከ ንጽጽር ውጤት ይመጣል: 5 > 3 => true)
+
+--- UNDEFINED vs NULL ---
+    undefined = "ዋጋ ገና አልተሰጠም" (engine ራሱ የሚሰጠው)
+    null      = "ሆን ብዬ ባዶ አድርጌዋለሁ" (አንተ የምትሰጠው)
+[ምሳሌ 1]  let a;            a  => undefined
+[ምሳሌ 2]  let b = null;     b  => null
+[ምሳሌ 3]  የሌለ ንብረት ማንበብ
+    const o = {};  o.x  => undefined
+    document.getElementById('nope')  => null   (element አልተገኘም)
+[ልዩነት]  null == undefined => true;   null === undefined => false
+
+
+4.4  Element  !=  String  !=  Number   (ያንተ ትልቁ ትምህርት: W1)
+----------------------------------------------------------------
+[ሎጂክ]  ከ form ጋር ስንሰራ 3 የተለያዩ ነገሮች አሉ:
+
+    const ageInput = document.getElementById('age');  // ELEMENT (object)
+    const ageText  = ageInput.value;                  // STRING "25"
+    const ageNum   = Number(ageText);                 // NUMBER 25
+
+[ምሳሌ 1]  ባንተ exam: Number.isNaN(a)   (a = element)
+    Number.isNaN({})      => false    (ዋጋው NaN ስላልሆነ, ሁልጊዜ false)
+    ትክክል: Number.isNaN(Number(ageInput.value))
+[ምሳሌ 2]  ባንተ exam: name.value = ''   (name = string)
+    const s = 'Aminu';  s.value = '';  console.log(s);
+    => Aminu   (ምንም error የለም - ድምጽ አልባ; strict mode TypeError)
+    ትክክል: nameInput.value = ''
+[ምሳሌ 3]  ባንተ exam: btn.textContent('Registered')   (btn = string)
+    const btn = 'text';  btn.textContent('x');
+    => TypeError: btn.textContent is not a function
+    ትክክል: submitBtn.textContent = 'Registered ✅'   (property, =)
+
+[ደንብ]  ጥርጣሬ ሲኖር:  console.log(typeof x, x)
+
+
+4.5  Type Conversion (ዓይነት መቀየር) - Explicit
+----------------------------------------------------------------
+[ትርጉም]  እኛ ራሳችን ዓይነት የምንቀይርበት ዘዴ.
+
+[SYNTAX]
+    Number(x)      ወደ ቁጥር
+    String(x)      ወደ ጽሁፍ         (ወይም x.toString())
+    Boolean(x)     ወደ true/false
+    parseInt(s)    ከ string ኢንቲጀር ያወጣል ('12abc' => 12)
+    parseFloat(s)  ከ string ዲሲማል ያወጣል
+    +s             unary plus = Number(s) አጭር
+
+[ሎጂክ - ያንተ ጥያቄ] "Number() ምንድን ነው? ሌሎች ዓይነቶችም እንደዚህ
+  ማድረግ እችላለሁ? ካልተጠቀምኩስ?"  መልስ: አዎ - Number, String, Boolean.
+  ካልተጠቀምክ JS ራሱ በ "coercion" ይቀይራል (4.6), ውጤቱ
+  ያልተጠበቀ ሊሆን ይችላል.
+
+[ምሳሌ 1]  Number() ውጤቶች (verified)
+    Number('hello')   => NaN       (ያንተ test2.html)
+    Number('')        => 0         (!)
+    Number('  42  ')  => 42        (space ይቆረጣል)
+    Number(null)      => 0
+    Number(undefined) => NaN
+    Number(true)      => 1
+    Number('12abc')   => NaN
+    Number('1,000')   => NaN       (comma አይቻልም)
+    Number('1e3')     => 1000
+    Number('0x10')    => 16
+    Number([5])       => 5       Number([1,2]) => NaN
+
+[ምሳሌ 2]  parseInt / parseFloat (ከፊል ማንበብ)
+    parseInt('12abc')       => 12     Number('12abc') => NaN
+    parseInt('abc12')       => NaN
+    parseFloat('3.14abc')   => 3.14
+    parseInt('101', 2)      => 5      (binary)
+    parseInt('  42px')      => 42
+    parseInt('')            => NaN    Number('') => 0   (ልዩነት!)
+
+[ምሳሌ 3]  String() እና Boolean()
+    String(123)       => "123"        String(null) => "null"
+    String([1,2])     => "1,2"        String({})   => "[object Object]"
+    (123).toString(2) => "1111011"    (binary)
+    Boolean('false')  => true   (ባዶ ያልሆነ string ሁሉ true!)
+
+[PHP]    (int)"5" / intval("5") / (string)5 / (bool)"x"
+         PHP "5" + 3 => 8 (ቁጥራዊ ድምር, `.` ማጣበቂያ ነው)
+         JS  "5" + 3 => "53" (+ ሁለቱንም ስለሚሰራ!)  <- ትልቁ ወጥመድ
+
+
+4.6  Implicit Coercion (ራስ-ሰር መቀየር)
+----------------------------------------------------------------
+[ሎጂክ - ዋና ህግ]
+   +  : አንዱ string ከሆነ => ማጣበቅ (concatenation)
+   -  *  /  % : ሁልጊዜ ቁጥራዊ ሒሳብ
+
+[ምሳሌ 1]  (ያንተ calculator ወጥመድ)
+    '5' + 3        => "53"
+    '5' - 3        => 2
+    '5' * '2'      => 10
+    '10' / '2'     => 5
+[ምሳሌ 2]  ከግራ ወደ ቀኝ ይሰላል
+    1 + 2 + '3'    => "33"     (መጀመሪያ 1+2=3, ከዚያ '3' ጋር ማጣበቅ)
+    '3' + 1 + 2    => "312"    (መጀመሪያ '3'+1="31", ከዚያ +2)
+    'a' + 1 + 2 + ' ' + (1 + 2)   => "a12 3"
+[ምሳሌ 3]  ሌሎች
+    true + 1       => 2
+    null + 1       => 1
+    undefined + 1  => NaN
+    [] + []        => ""
+    [] + {}        => "[object Object]"
+    '5' + null     => "5null"
+
+[ማስታወሻ]  `.value` ሁልጊዜ string => ሒሳብ ከመስራትህ በፊት Number()!
+    '3' + '2' => "32" (ድምር 5 አይደለም)    Number('3') + Number('2') => 5
+
+
+4.7  Equality, Comparison, Truthy/Falsy, Logical
+----------------------------------------------------------------
+[ሎጂክ - == ከ === ጋር]
+    ==   ዓይነት ቀይሮ ያወዳድራል (loose)
+    ===  ዓይነት + ዋጋ ያወዳድራል (strict)   <- ሁልጊዜ ይህን ተጠቀም
+
+[ምሳሌ 1]  verified
+    5 == '5'          => true       5 === '5'        => false
+    0 == ''           => true       '0' == false     => true
+    null == undefined => true       null === undefined => false
+    NaN == NaN        => false      [1] == 1         => true
+    'abc' == 'ABC'    => false      '' == false      => true
+
+[ሎጂክ - Falsy እና Truthy]
+  Falsy (8 ብቻ):  false, 0, -0, 0n, '', null, undefined, NaN
+  ሌላ ሁሉ Truthy:  ' ' (space), '0', 'false', [], {}  ሁሉም true!
+[ምሳሌ 2]
+    Boolean(' ')    => true     Boolean('0')    => true
+    Boolean([])     => true     Boolean(0)      => false
+    if ('0') {...}  ይሮጣል  (ባዶ ያልሆነ string)
+
+[ሎጂክ - Logical operators]
+    &&   AND - ሁለቱም true ከሆኑ    (አጭር-ዑደት: false ካገኘ ይቆማል)
+    ||   OR  - አንዱ true ከሆነ      (true ካገኘ ይቆማል)
+    !    NOT - ተቃራኒ
+    ??   Nullish - ግራው null/undefined ከሆነ ብቻ ቀኝን ተጠቀም
+[ምሳሌ 3]  እሴት ይመልሳሉ (true/false ብቻ አይደለም)
+    true && 'yes'      => 'yes'        false && 'yes' => false
+    0 || 'default'     => 'default'    '' || 'x'      => 'x'
+    null ?? 'dflt'     => 'dflt'       0 ?? 'dflt'    => 0   (ልዩነት!)
+    !!'a' => true      !'' => true
+
+[ሎጂክ - Comparison ወጥመዶች]
+    '10' < '9'     => true     (string ንጽጽር: ፊደል በፊደል '1' < '9')
+    '10' < 9       => false    (ቁጥር ንጽጽር)
+    1 < 2 < 3      => true
+    3 > 2 > 1      => false    (3>2 = true => true > 1 => 1 > 1 false)
+    null >= 0      => true     undefined == 0 => false
+
+[ምሳሌ 4]  Ternary (አጭር if/else) - PHP ጋር ተመሳሳይ
+    const status = (age >= 18) ? 'Adult' : 'Minor';
+    ባንተ claude.html: console.log(ok === true ? 'Ok' : 'Cancel');
+
+
+4.8  NaN ጥልቅ እና Infinity
+----------------------------------------------------------------
+[ትርጉም]  NaN = "Not a Number" = ሒሳብ ትክክለኛ ቁጥር ማምጣት ሲያቅተው
+  የሚመጣ ልዩ እሴት.  ባህሪዎቹ:
+    typeof NaN     => "number"
+    NaN === NaN    => false     (ከራሱ ጋር እንኳ አይመሳሰልም!)
+    ስለዚህ  x === NaN  ፈጽሞ አይሰራም.
+
+[SYNTAX - መፈተሻ]
+    Number.isNaN(x)   ዘመናዊ, ይመከራል (NaN ብቻ true)
+    isNaN(x)          አሮጌ: መጀመሪያ ወደ ቁጥር ይቀይራል
+[ምሳሌ 1]
+    Number.isNaN('abc')   => false   (string NaN አይደለም)
+    isNaN('abc')          => true    (መጀመሪያ Number('abc') = NaN)
+    Number.isNaN(NaN)     => true
+[ምሳሌ 2]  NaN የሚመጡባቸው
+    Number('hello'), 0/0, parseInt('x'), 'abc' * 2, undefined + 1
+[ምሳሌ 3]  ትክክለኛ የ input ፈተና
+    const n = Number(ageInput.value);
+    if (ageInput.value === '' || Number.isNaN(n)) { /* ልክ አይደለም */ }
+    // ባዶ መጀመሪያ ይፈተሻል, ምክንያቱም Number('') = 0
+
+[ከኮድህ]  test2.html (መስመር 141-147) try/catch ውስጥ:
+    try { const result = 10 / 0; console.log(result); }
+    catch (error) { ... } finally { ... }
+  ትንተና: 10 / 0 => Infinity (error አይፈጥርም) => catch ፈጽሞ
+  አይሮጥም! JS ውስጥ ሒሳብ ስህተት በ NaN/Infinity ነው የሚታየው,
+  በ exception አይደለም (PHP 8: DivisionByZeroError ይጥላል - ልዩነት).
+  ትክክለኛ error ምሳሌዎች ክፍል 9 ላይ.
+
+
+4.9  Strings - ዘዴዎች እና \n ጥያቄህ
+----------------------------------------------------------------
+[ከኮድህ]  test2.html
+    const text = '  JavaScript Student  ';
+  (2 ባዶ ቦታ + JavaScript(10) + 1 ባዶ + Student(7) + 2 ባዶ = 22)
+
+[ምሳሌ - verified ውጤቶች]
+    text.length                        => 22
+    text.trim()                        => "JavaScript Student"
+    text.toUpperCase()                 => "  JAVASCRIPT STUDENT  "
+    text.toLowerCase()                 => "  javascript student  "
+    text.includes('Student')           => true
+    text.startsWith('Java')            => false  (!! መጀመሪያ space አለ)
+    text.endsWith('Student')           => false  (!! መጨረሻ space አለ)
+    text.trim().startsWith('Java')     => true
+    text.replace('Student','Developer')=> "  JavaScript Developer  "
+    text.slice(2, 12)                  => "JavaScript"  (index 2..11)
+    text.split(' ')   => ["","","JavaScript","Student","",""]  (6 ክፍሎች)
+
+[ሠንጠረዥ - ዘዴ | ይመልሳል | PHP]
+    length          | ቁጥር          | strlen()
+    trim()          | አዲስ string   | trim()
+    toUpperCase()   | አዲስ string   | strtoupper()
+    includes(x)     | boolean       | str_contains()
+    startsWith(x)   | boolean       | str_starts_with()
+    indexOf(x)      | ቦታ ወይም -1    | strpos() (ካልተገኘ false!)
+    slice(a,b)      | አዲስ string   | substr()
+    split(s)        | array         | explode()
+    replace(a,b)    | መጀመሪያውን ብቻ | str_replace() (ሁሉንም)
+    replaceAll(a,b) | ሁሉንም         | str_replace()
+    repeat(n)       | ደጋግሞ         | str_repeat()
+    padStart(n,c)   | በግራ ሞላ       | str_pad()
+    at(-1)          | የመጨረሻ ፊደል   | substr($s,-1)
+
+[ሎጂክ - Immutable (አይቀየሩም)]
+  string ዘዴዎች ሁሉ አዲስ string ይመልሳሉ, ዋናውን አይቀይሩም:
+    let s = '  hi  ';
+    s.trim();            // s አሁንም '  hi  '
+    s = s.trim();        // አሁን s = 'hi'   (ውጤቱን ያዝ!)
+  (ባንተ exam: name.trim() ለፍተሻ ብቻ ተጠቀምክ, ግን Welcome ላይ
+   ያልተቆረጠው ስም ታየ.)
+
+[ሎጂክ - \n vs <br>]   (ያንተ ጥያቄ: "\n ለምን አይሰራም?")
+  HTML ውስጥ ብዙ spaces እና newlines ወደ አንድ space ይዋሃዳሉ
+  (whitespace collapsing). ስለዚህ:
+    console.log('a\nb')     => 2 መስመር OK  (console \n ያከብራል)
+    document.write('a\nb')  => "a b"        BAD (አንድ መስመር)
+    document.write('a<br>b')=> 2 መስመር     OK
+[ምሳሌ 1]  <br> tag
+    el.innerHTML = 'ሰላም<br>አሚኑ';
+[ምሳሌ 2]  CSS: white-space: pre-line  (ያንተ exam #info ላይ ✅)
+    #info { white-space: pre-line; }
+    el.textContent = 'ሰላም\nአሚኑ';     => 2 መስመር
+[ምሳሌ 3]  innerText \n ን ወደ <br> ይቀይራል
+    el.innerText = 'ሰላም\nአሚኑ';       => 2 መስመር
+[ማስታወሻ]  textContent + '<br>' => "<br>" እንደ ጽሁፍ ይታያል
+            (tag አይሆንም). user data ሲኖር innerHTML አትጠቀም (XSS).
+
+[ከኮድህ]  test2.html (መስመር 40-48):
+    const info1 = '...'+'<br>'+'...';   document.write(info1) => OK
+    const info2 = '...'+'\n'+'...';     document.write(info2) => 1 መስመር
+  ማስታወሻህ "br works / \n not working" ✅ ትክክል; ምክንያቱ ከላይ ነው.
+
+
+4.10  Math እና ቁጥር ማስተካከያ
+----------------------------------------------------------------
+[ምሳሌ 1]  ክብ ማድረግ
+    Math.round(2.5) => 3     Math.round(-2.5) => -2
+    Math.floor(7/2) => 3     Math.ceil(2.1)   => 3     Math.trunc(-2.7) => -2
+[ምሳሌ 2]  ቀሪ እና ኃይል
+    5 % 3 => 2     -5 % 3 => -2     2 ** 10 => 1024     7 / 2 => 3.5
+    እኩል/ኦዴ:  n % 2 === 0  (እኩል)
+[ምሳሌ 3]  Random (0 እስከ 1 ያልደረሰ)
+    Math.floor(Math.random() * 10)      // 0..9
+    Math.floor(Math.random() * 10) + 1  // 1..10
+    Math.max(3, 9, 2) => 9    Math.min(3, 9, 2) => 2
+[ምሳሌ 4]  Number ዘዴዎች
+    Number.isInteger(5.0) => true    Number.isInteger(5.5) => false
+    (3.14159).toFixed(2)  => "3.14"  (string!)
+
+[ከኮድህ]  test2.html: `console.log(`Total : ${price * quantity}`)`
+  => Total : 10000  ✅ (price = 1000, quantity = 10; template literal
+  ውስጥ ሒሳብ መስራት ይቻላል).
+
+
+4.11  ማጠቃለያ እና የፈተና ወጥመዶች (ክፍል 4)
+----------------------------------------------------------------
+ * typeof null = "object" (bug), typeof [] = "object", typeof NaN = "number"
+ * .value ሁልጊዜ string => Number() ከሒሳብ በፊት
+ * + ማጣበቅ (string ካለ); - * / ሁልጊዜ ቁጥር
+ * === ተጠቀም; Falsy 8 ብቻ (0, '', null, undefined, NaN, false, -0, 0n)
+ * NaN !== NaN => Number.isNaN()
+ * 10 / 0 = Infinity (exception የለም)
+ * string ዘዴዎች አዲስ ዋጋ ይመልሳሉ (ዋናው አይቀየርም)
+ * \n በ HTML አይሰራም => <br>, pre-line, innerText
+
+

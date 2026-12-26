@@ -1,0 +1,259 @@
+################################################################
+ክፍል 2:  REASSIGNMENT / REDECLARATION + OPERATORS
+################################################################
+
+2.1  ሁለቱ ልዩነት
+----------------------------------------------------------------
+[ትርጉም]
+  Reassignment (እንደገና ዋጋ መስጠት)  : ያለውን ስም ዋጋ መቀየር
+        age = 23;                 (let age = 22; ከነበረ በኋላ)
+  Redeclaration (እንደገና መግለጽ)     : ተመሳሳይ ስም በ let/const/var
+        let age = 23;             (ስሙን ዳግም "መፍጠር")
+
+[ሎጂክ - የሁሉም ሠንጠረዥ]
+
+              | Reassign | Redeclare (ተመሳሳይ scope)
+  ------------+----------+---------------------------
+  var         |   OK     |  OK  (ጸጥ ብሎ ያልፋል - አደገኛ)
+  let         |   OK     |  SyntaxError
+  const       |   BAD    |  SyntaxError
+              (TypeError)
+
+  ጥንቃቄ: ሁለቱ ስህተቶች የተለያዩ ዓይነት ናቸው:
+    Reassign const   -> TypeError   (ኮዱ ሲሮጥ, ከዚያ መስመር በኋላ)
+    Redeclare let    -> SyntaxError (ኮዱ ሳይሮጥ በፊት, ሙሉ script ሞተ)
+
+[ምሳሌ 1]  let: reassign OK
+    let name = 'abebe';
+    name = 'aminu';
+    console.log(name);       => aminu
+
+[ምሳሌ 2]  const: reassign BAD
+    const b = 'abebe';
+    b = 'kebede';
+    => TypeError: Assignment to constant variable.
+
+[ምሳሌ 3]  let/const: redeclare BAD
+    let c = 'abebe';
+    let c = 'amunu';
+    => SyntaxError: Identifier 'c' has already been declared
+    const b = 1; const b = 2;   => ተመሳሳይ SyntaxError
+
+[ምሳሌ 4]  var: ሁለቱም OK
+    var z = 'abcd';
+    z = 'x';             // reassign
+    var z = 'ABCD';      // redeclare
+    console.log(z);      => ABCD
+
+[ከኮድህ]  test1.html (ሁሉም ትክክል ተመዝግቧል: let a / const b /
+  let c / var z; error መልእክቶችህ በ comment ትክክል ናቸው ✅)
+
+
+2.2  Assignment Operators (ዋጋ መስጫ ምልክቶች)
+----------------------------------------------------------------
+[SYNTAX]
+    =      ዋጋ ስጥ                  x = 5
+    +=     ጨምር እና ስጥ              x += 3   ==  x = x + 3
+    -=     ቀንስ እና ስጥ              x -= 3   ==  x = x - 3
+    *=     አባዛ እና ስጥ              x *= 3
+    /=     አካፍል እና ስጥ             x /= 3
+    %=     ቀሪ እና ስጥ               x %= 3
+    **=    ኃይል እና ስጥ              x **= 3
+
+[ምሳሌ 1]  ሰንሰለት (verified)
+    let x = 10;
+    x += 5;     // 15
+    x -= 3;     // 12
+    x *= 2;     // 24
+    x /= 4;     // 6
+    x %= 4;     // 2
+    x **= 3;    // 8
+    console.log(x);          => 8
+
+[ምሳሌ 2]  String ላይ += (ማጣበቅ)
+    let s = 'a';
+    s += 'b';
+    s += 'c';
+    console.log(s);          => abc
+
+[ምሳሌ 3]  ድምር (accumulator pattern)
+    let total = 0;
+    total += 10;
+    total += 20;
+    console.log(total);      => 30
+
+
+2.3  Increment / Decrement  ( ++  -- )
+----------------------------------------------------------------
+[ትርጉም]  ++ = በ 1 ጨምር,  -- = በ 1 ቀንስ.
+          ሁለት ቅርጽ: postfix (i++) እና prefix (++i).
+
+[ሎጂክ - ልዩነታቸው ዋጋ ሲመልሱ ነው]
+    i++   ->  የድሮውን ዋጋ መልስ, ከዚያ ጨምር
+    ++i   ->  መጀመሪያ ጨምር, ከዚያ አዲሱን መልስ
+  እንደ ራሱን የቻለ statement (i++;) ሲሆን ልዩነት የለውም.
+  ማስታወሻህ `i++ = i+=1` ✅ ትክክል: i++ == i += 1 == i = i + 1
+
+[ምሳሌ 1]  verified
+    let i = 5;
+    console.log(i++);   => 5    (ከዚያ i = 6)
+    console.log(i);     => 6
+    console.log(++i);   => 7    (i = 7)
+    console.log(i--);   => 7    (ከዚያ i = 6)
+    console.log(--i);   => 5
+
+[ምሳሌ 2]  በተለያየ እርምጃ (step) - ያንተ ጥያቄ "i+1, i+2..."
+    ባለ 2 ደረጃ:   for (let i = 0;  i <= 10;  i += 2)  => 0 2 4 6 8 10
+    ወደ ኋላ:       for (let i = 10; i >= 0;   i -= 5)  => 10 5 0
+    በማባዛት:      for (let i = 1;  i <= 1000; i *= 10) => 1 10 100 1000
+
+[ምሳሌ 3]  ዋጋ በ expression ውስጥ
+    let n = 1;
+    let r = n++ + 10;   // n++ => 1, ከዚያ n = 2
+    console.log(r, n);  => 11 2
+
+[ስህተት]  ባንተ test3.html:
+    for (let i = 1; i <= 10; i)       // ማሳደጊያ የለም!
+  `i` ብቻ ምንም አያደርግም => i ሁልጊዜ 1 => ማለቂያ የሌለው loop =>
+  ገጹ ይቆማል. መፍትሄ: i++   (ክፍል 6.8)
+
+
+2.4  የ 1 እስከ 100 ድምር (ያንተ test1.html)
+----------------------------------------------------------------
+[ከኮድህ]
+    var sum = 0;
+    for (let i = 0; i <= 100; i++) { sum = sum + i; }
+    document.write(`The Sum of The Numbers is ${sum}`);
+    => 5050
+
+[ታሪክ]  ይህ ታዋቂ ችግር ነው: የ 10 ዓመት ልጅ ሳለ Carl Friedrich Gauss
+  (1777-1855) መምህሩ 1 እስከ 100 ሲያስደምሩት በፍጥነት መለሰ:
+  ጥንዶች (1+100, 2+99, ...) = 50 ጥንድ x 101 = 5050.
+
+[ምሳሌ 1]  ቀመር (loop ሳይኖር)
+    const n = 100;
+    console.log(n * (n + 1) / 2);     => 5050
+[ምሳሌ 2]  += ተጠቅሞ (አጭር)
+    let sum = 0;
+    for (let i = 1; i <= 100; i++) sum += i;
+    console.log(sum);                 => 5050
+[ምሳሌ 3]  እኩል ቁጥሮች ብቻ (የ 1-100 እኩል ድምር)
+    let ev = 0;
+    for (let i = 2; i <= 100; i += 2) ev += i;
+    console.log(ev);                  => 2550
+
+[ማስታወሻ]  `var sum` ፋንታ `let sum` ተጠቀም (ክፍል 1).
+            `i = 0` ወይም `i = 1`: ድምሩ ተመሳሳይ (0 አይለውጥም).
+
+
+2.5  Mutation (ውስጥን መቀየር) vs Reassignment (ስምን ማስተካከል)
+----------------------------------------------------------------
+[ሎጂክ]  const array/object ውስጥ ያሉ ዋጋዎች ሊቀየሩ ይችላሉ
+  (mutation), ነገር ግን ስሙን ለሌላ array/object መስጠት አይቻልም
+  (reassignment).
+
+[ምሳሌ 1]  array mutation
+    const fruits = ['banana', 'apple', 'orange'];
+    fruits[1] = 'Carrot';        // OK (mutation)
+    fruits.push('mango');        // OK
+    console.log(fruits);   => [ 'banana', 'Carrot', 'orange', 'mango' ]
+    fruits = [];                 // BAD: TypeError
+
+[ምሳሌ 2]  object mutation
+    const info = { name: 'aminu', age: 22 };
+    info.age = 23;
+    info.city = 'Dessie';
+    console.log(info);     => { name:'aminu', age:23, city:'Dessie' }
+
+[ምሳሌ 3]  Object.freeze (ውስጡንም መቆለፍ)
+    const o = Object.freeze({ a: 1 });
+    o.a = 2;
+    console.log(o.a);      => 1       (sloppy mode: ዝም ብሎ አይቀበልም)
+    'use strict' ውስጥ: TypeError: Cannot assign to read only
+                        property 'a' of object '#<Object>'
+    (freeze "ጥልቀት የሌለው" (shallow) ነው: ውስጠኛ objects አይቆለፉም)
+
+[ከኮድህ]  test2.html ውስጥ ያለ ጥያቄህ:
+    // const lang[0] = 'france';  // "already declared error?"
+  መልስ: ትክክል ነህ, error "Identifier 'lang' has already been
+  declared" ይላል. ምክንያት: `const lang` ብሎ መጻፍ አዲስ variable
+  መፍጠር ነው (declaration). ንጥረ ነገር ለመቀየር `const` አያስፈልግም:
+      lang[0] = 'france';     OK   (mutation)
+  ህግ: declaration (let/const/var) ሁልጊዜ ስም ብቻ ይቀበላል,
+  `lang[0]` የመሰለ expression አይቀበልም.
+
+
+2.6  Copy vs Reference (ቅጂ እና መጠቆሚያ) - W1 መድኃኒት
+----------------------------------------------------------------
+[ሎጂክ]
+  Primitive (number, string, boolean) -> ቅጂ ይሆናሉ (by value)
+  Object / Array / Function / DOM element -> መጠቆሚያ (reference)
+
+[ምሳሌ 1]  primitive: ቅጂ
+    let x = 5;
+    let y = x;
+    y = 10;
+    console.log(x);          => 5      (x አልተነካም)
+
+[ምሳሌ 2]  array: ሁለቱም አንድ array ላይ
+    const r = [1, 2];
+    const r2 = r;
+    r2.push(3);
+    console.log(r);          => [1, 2, 3]
+    console.log(r === r2);   => true
+
+[ምሳሌ 3]  እውነተኛ ቅጂ (shallow)
+    const r3 = [...r];       // spread
+    r3.push(99);
+    console.log(r, r3);      => [1,2,3]  [1,2,3,99]
+    console.log(r === r3);   => false
+
+[ከኮድህ]  ይሄ ነው የ exam ችግርህ ምንጭ:
+    const a = document.getElementById('age'); // ELEMENT (reference)
+    const age = a.value;                        // STRING (ቅጂ)
+    age.value = '';     BAD  (ቅጂ ላይ ነው - ምንም አያደርግም)
+    a.value = '';       OK   (እውነተኛው input ላይ)
+
+
+2.7  ዋጋ መለዋወጥ (Swap)
+----------------------------------------------------------------
+[ምሳሌ 1]  ጊዜያዊ variable
+    let a = 1, b = 2;
+    let temp = a; a = b; b = temp;
+    console.log(a, b);       => 2 1
+[ምሳሌ 2]  Destructuring (ዘመናዊ)
+    let a = 1, b = 2;
+    [a, b] = [b, a];
+    console.log(a, b);       => 2 1
+[ምሳሌ 3]  ቁጥር ብቻ: ድምር
+    let a = 1, b = 2;
+    a = a + b; b = a - b; a = a - b;
+    console.log(a, b);       => 2 1
+
+
+2.8  `=` ፣ `==` ፣ `===` ወጥመድ
+----------------------------------------------------------------
+[ሎጂክ]   =    ዋጋ ይሰጣል (assignment)
+         ==   ዋጋ ብቻ ያወዳድራል (type ይቀይራል)
+         ===  ዋጋ + ዓይነት ያወዳድራል  (ይመከራል)
+
+[ስህተት]  በ if ውስጥ `=` ቢጻፍ error አይሰጥም!
+    let x = 1;
+    if (x = 5) { console.log('ሁልጊዜ ይሮጣል'); }
+    // x = 5 ዋጋ ይሰጣል, ውጤቱ 5 (truthy) => ሁልጊዜ true
+    let y = 7;
+    if (y = 0) { console.log('አይሮጥም'); }
+    // y = 0 ውጤቱ 0 (falsy) => ሁልጊዜ false, y ደግሞ ተቀይሯል!
+  ይሄ "ድምጽ አልባ bug" ነው (ምንም error አይታይም).
+  ልማድ: ሁልጊዜ ===  (ክፍል 4.7 ዝርዝር)
+
+
+2.9  ማጠቃለያ (ክፍል 2)
+----------------------------------------------------------------
+ * Reassign const = TypeError (runtime);  Redeclare let = SyntaxError
+ * += -= *= /= %= **=  እና  ++ --  ዋጋ ይቀይራሉ
+ * i++ (ድሮ ይመልሳል) vs ++i (አዲስ ይመልሳል)
+ * Mutation (ውስጥ) vs Reassignment (ስም); const ሁለተኛውን ብቻ ይከለክላል
+ * Primitive = ቅጂ; Array/Object/Element = መጠቆሚያ
+
+

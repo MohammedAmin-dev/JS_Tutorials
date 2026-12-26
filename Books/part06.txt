@@ -1,0 +1,388 @@
+################################################################
+ክፍል 6:  DECISION (if / switch) + LOOPS + break / continue
+################################################################
+
+ክፍል 6.A:  ውሳኔ መስጠት (Decision Making)
+================================================================
+
+6.1  if / else if / else
+----------------------------------------------------------------
+[ትርጉም]  ኮድ በሁኔታ (condition) እንዲሮጥ የሚያደርግ መዋቅር.
+  condition ወደ boolean (true/false) ይቀየራል (Truthy/Falsy; ክፍል 4.7).
+
+[SYNTAX]
+    if (ሁኔታ1) {
+      // ሁኔታ1 true ከሆነ
+    } else if (ሁኔታ2) {
+      // ሁኔታ1 false, ሁኔታ2 true
+    } else {
+      // ሁሉም false
+    }
+
+[ሎጂክ - ቅደም ተከተል]  JS ከላይ ወደ ታች ይፈትሻል. የመጀመሪያው true
+  ያገኘበት ላይ ይቆማል; ቀሪዎቹ አይፈተሹም. ስለዚህ ከከፍተኛው ወደ
+  ዝቅተኛው አደራጅ.
+
+[ምሳሌ 1]  ያንተ test1.html (ውጤት መመዘኛ)
+    const score = 75;
+    if (score >= 90)      console.log('Excellent');
+    else if (score >= 70) console.log('Very Good');
+    else if (score >= 50) console.log('Pass');
+    else                  console.log('Fail');
+    => Very Good
+[ምሳሌ 2]  ድንበር (boundary): >= ከ > ጋር
+    ትክክል (>=):  grade(100)=A+, grade(95)=A+, grade(90)=A-,
+                  grade(80)=B,   grade(75)=C,  grade(74)=F
+    የድሮው (>):   95 => A- (A+ ማግኘት ነበረበት!), 90 => B,
+                  80 => C.   ድንበር ላይ ያሉ ተማሪዎች ይበደላሉ!
+  ህግ: "ቢያንስ" ማለት >= ; "ከዚያ በላይ ብቻ" ማለት >.
+[ምሳሌ 3]  chain vs የተለያዩ if (ወሳኝ ልዩነት)
+    let s = 85;
+    if (s >= 50) console.log('Pass');   // ይታተማል
+    if (s >= 80) console.log('Good');   // ይታተማል (ሁለቱም!)
+    ----------------------------------------------
+    if (s >= 80) console.log('Good');   // ብቻ ይታተማል
+    else if (s >= 50) console.log('Pass');
+  የተለያዩ ifs = እርስ በርስ ነጻ; else if = አንዱ ብቻ (mutually exclusive).
+
+[ስህተት - ያንተ test5.html]  ከ if ኋላ ; (semicolon)
+    if (point > 95);          // ; = ባዶ statement => if ተዘጋ!
+    { console.log('GRADE A+'); }   // ራሱን የቻለ block => ሁልጊዜ ይሮጣል
+    else if (point > 90);     // else ያለ if => SyntaxError:
+                              // Unexpected token 'else'
+  - ; ባይኖር እንኳ አንዱ ድምጽ አልባ bug ነበር (A+ ሁልጊዜ ይታተም ነበር).
+  - SyntaxError ሙሉ script ይገድላል: ከላይ ያሉ መስመሮች እንኳ አይሮጡም.
+  - ተመሳሳይ ወጥመድ: for(...); while(...); if(...);   (PHP ላይም)
+  የተስተካከለው ባንተ ኮድ ውስጥ ✅ (point = 100 => GRADE A+).
+
+
+6.2  Nested if (ተዛማጅ ሁኔታዎች)
+----------------------------------------------------------------
+[ትርጉም]  if ውስጥ ሌላ if. ውስጠኛው የሚፈተሸው ውጪኛው true ሲሆን
+  ብቻ ነው.  (ያንተ ጥያቄ: "nested ማለት ከላይ ያለው true ሲሆን ብቻ
+  ይሰራል ማለት ነው?" => አዎ ትክክል.)
+
+[ምሳሌ 1]  ያንተ test1.html
+    function enter(age, hasID) {
+      if (age >= 18) {
+        if (hasID === true) return 'You can enter';
+        else                return 'ID is required';
+      } else {
+        return 'Age requirement not met';
+      }
+    }
+    enter(20, true)   => You can enter
+    enter(20, false)  => ID is required
+    enter(15, true)   => Age requirement not met
+[ምሳሌ 2]  && ተጠቅሞ ማጠር (ሁለቱም ተዛማጅ ካልሆኑ)
+    if (age >= 18 && hasID) { ... }
+[ምሳሌ 3]  Guard clauses (ዘመናዊ, ንጹህ)
+    function enter2(age, hasID) {
+      if (age < 18)  return 'Age requirement not met';
+      if (!hasID)    return 'ID is required';
+      return 'You can enter';
+    }
+  ጥልቅ መክተት (3+ ደረጃ) ከሆነ guard clauses ይሻላል.
+
+[PHP ጋር]  ተመሳሳይ ነው:  if ()  elseif ()  else
+           JS: else if (ሁለት ቃል)    PHP: elseif ወይም else if
+
+
+6.3  switch
+----------------------------------------------------------------
+[ትርጉም]  አንድ እሴትን ከብዙ "case" ጋር ማወዳደር. ብዙ else if
+  ሲኖር ንጹህ አማራጭ.
+
+[SYNTAX]
+    switch (እሴት) {
+      case እሴት1:
+        // ...
+        break;
+      case እሴት2:
+        // ...
+        break;
+      default:
+        // ምንም ካልተዛመደ
+    }
+
+[ሎጂክ]
+  * ንጽጽሩ === (strict) ነው: 1 እና '1' የተለያዩ ናቸው
+  * break ከሌለ ወደ ቀጣዩ case ይወድቃል (fall-through) - ባንተ test1
+    ኮድ ውስጥ ሁሉም case break አላቸው ✅
+  * default አማራጭ ነው; የትም ሊቀመጥ ይችላል (መጨረሻ ላይ ይመከራል)
+
+[ምሳሌ 1]  ያንተ test1.html (day)
+    const day = 0;
+    switch (day) {
+      case 1: document.write('Monday');  break;
+      case 2: document.write('Tuesday'); break;
+      case 3: document.write('Wednesday'); break;
+      default: document.write('Unknown Day');
+    }
+    => Unknown Day      (0 ከ ሁሉም ጋር አልተዛመደም)
+[ምሳሌ 2]  fall-through (ሆን ተብሎ ሲጠቀሙት ጠቃሚ ነው)
+    function days(d) {
+      switch (d) {
+        case 6: case 7: return 'weekend';
+        case 1: case 2: case 3: case 4: case 5: return 'weekday';
+        default: return 'invalid';
+      }
+    }
+    days(6) => weekend    days(3) => weekday    days(9) => invalid
+  ማስጠንቀቂያ: በስህተት break ከረሳህ (case 1 ላይ break ባይኖር)
+    case 1 -> 'Mon' ከዚያ case 2 ->'Tue' ሁለቱም ይሮጣሉ ('Mon,Tue')
+[ምሳሌ 3]  strict ንጽጽር
+    function f(x) {
+      switch (x) { case 1: return 'number one';
+                   case '1': return 'string one';
+                   default: return 'none'; }
+    }
+    f(1) => number one    f('1') => string one    f(true) => none
+[ምሳሌ 4]  switch(true) = ክልል (range) ለመፈተሽ
+    function sw2(n) {
+      switch (true) {
+        case n < 0:  return 'neg';
+        case n === 0: return 'zero';
+        case n < 10: return 'small';
+        default:     return 'big';
+      }
+    }
+    sw2(-1)=neg  sw2(0)=zero  sw2(5)=small  sw2(50)=big
+[PHP]  switch ከ == (loose) ጋር ያወዳድራል; JS ከ === ጋር!  ልዩነት.
+
+
+6.4  return ህጎች (ያንተ ጥያቄ: "return ሁሉ ጊዜ መጠቀም እችላለሁ?")
+----------------------------------------------------------------
+[ከኮድህ]  test1.html / test2.html comment:
+    //return;  // error why? illegal return statement
+[ሎጂክ]  return የሚሰራው በ function ውስጥ ብቻ ነው. function
+  ውጪ (top-level) ብትጠቀም:
+    => SyntaxError: Illegal return statement   (script ሙሉ ይሞታል)
+  return = "ይህን function አቋርጥ (እና እሴት መልስ)". function ከሌለ
+  ማቋረጥ የሚቻለው ነገር የለም.
+[ምሳሌ 1]  ትክክል: በ function ውስጥ
+    function check(n) { if (n < 0) return 'neg'; return 'ok'; }
+[ምሳሌ 2]  top-level ማቋረጥ ከፈለክ: if/else ወይም throw
+    if (!ok) { throw new Error('stop'); }
+[ምሳሌ 3]  ወይም IIFE (ወዲያው የሚጠራ function)
+    (function () { if (x) return; console.log('continue'); })();
+  (return vs break: return function ን; break ደግሞ loop/switch ን
+   ብቻ ያቋርጣል; ክፍል 7).
+
+
+ክፍል 6.B:  LOOPS (ዑደቶች)
+================================================================
+
+6.5  Loop ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]  ተመሳሳይ ኮድ ደጋግሞ የሚያሮጥ መዋቅር, ሁኔታው true እስከሆነ.
+
+[ሎጂክ - የ loop 3 ጥያቄዎች]  (ማለቂያ የሌለውን ለማስቀረት)
+   1) ሁኔታው (condition) የሚፈትሸው የትኛውን variable ነው?
+   2) ያንን variable ማን ይቀይረዋል?
+   3) በመጨረሻ ሁኔታው false ይሆናል?
+
+[ሠንጠረዥ - መቼ ምን?]
+    while        ብዛቱ ሳይታወቅ (ሁኔታ እስኪቀየር)
+    do...while   ቢያንስ አንድ ጊዜ ግዴታ ሲሆን
+    for          ብዛቱ ሲታወቅ (counter)
+    for...of     የ array/string ዋጋዎች
+    for...in     የ object ቁልፎች (array ላይ አይደለም)
+    forEach      array ዘዴ (break አይደግፍም)
+
+
+6.6  while
+----------------------------------------------------------------
+[SYNTAX]   while (ሁኔታ) { ... }    (ሁኔታው መጀመሪያ ይፈተሻል)
+
+[ምሳሌ 1]  ያንተ test3.html
+    let i = 1;
+    while (i <= 5) { console.log(i); i++; }
+    => 1 2 3 4 5
+[ምሳሌ 2]  ድምር እስከ ገደብ
+    let total = 0, n = 0;
+    while (total < 20) { n++; total += n; }
+    console.log(n, total);    => 6 21
+[ምሳሌ 3]  ዲጂት መቁጠር
+    let num = 12345, digits = 0;
+    while (num > 0) { num = Math.floor(num / 10); digits++; }
+    console.log(digits);      => 5
+[PHP]  while ($i <= 5) { ... $i++; }
+
+
+6.7  do ... while
+----------------------------------------------------------------
+[SYNTAX]   do { ... } while (ሁኔታ);   (ሁኔታው በኋላ ይፈተሻል;
+           ስለዚህ ቢያንስ አንድ ጊዜ ይሮጣል)
+
+[ምሳሌ 1]  ያንተ test3.html
+    let n = 1;
+    do { console.log(n); n++; } while (n <= 10);
+    => 1 ... 10
+[ምሳሌ 2]  while vs do...while: ሁኔታው መጀመሪያ false ሲሆን (verified)
+    let c1 = 0; while (false)  { c1++; }       => c1 = 0  (አልሮጠም)
+    let c2 = 0; do { c2++; } while (false);    => c2 = 1  (አንድ ጊዜ ሮጧል)
+[ምሳሌ 3]  ተጠቃሚን እስኪመልስ መጠየቅ
+    let answer;
+    do { answer = prompt('አዎ ጻፍ'); } while (answer !== 'አዎ');
+    (ተጠቃሚ Cancel ቢጫን null ይሆናል => ማለቂያ የሌለው loop ሊሆን
+     ይችላል! `&& answer !== null` ጨምር.)
+
+
+6.8  for
+----------------------------------------------------------------
+[SYNTAX]
+    for (initialization; condition; update) { ... }
+    for (let i = 0;       i < 5;     i++)     { ... }
+       ^ አንድ ጊዜ     ^ ዙር በፊት   ^ ዙር በኋላ
+
+[ምሳሌ 1]  መቁጠር
+    for (let i = 1; i <= 5; i++) console.log(i);        => 1 2 3 4 5
+[ምሳሌ 2]  ደረጃ (step) እና ወደ ኋላ
+    for (let i = 0; i <= 10; i += 2) ...        => 0 2 4 6 8 10
+    for (let i = 5; i >= 1; i--) ...            => 5 4 3 2 1
+[ምሳሌ 3]  ብዙ variables
+    for (let x = 0, y = 10; x < y; x += 3, y -= 3) ...
+    => (0,10) (3,7)
+
+[ከኮድህ]  test1.html: 1000 ጊዜ error ማተም
+    for (let i = 1; i <= 1000; i++) console.error(`${i}. Iam Sorry`);
+  ትክክል: i=1 ጀምሮ <= 1000 => ትክክል 1000 ጊዜ.
+  Off-by-one ልዩነት (verified):
+    for (let k = 0; k <= 1000; k++)  => 1001 ጊዜ  (ስህተት)
+    for (let k = 1; k <= 1000; k++)  => 1000 ጊዜ
+    for (let k = 0; k <  1000; k++)  => 1000 ጊዜ
+
+[ስህተት - ማለቂያ የሌለው loop #1]  ያንተ test3.html
+    for (let i = 1; i <= 10; i)     // ማሳደጊያ የለም!
+  `i` ብቻ ምንም አያደርግም => i ሁልጊዜ 1 => ሁኔታው ሁልጊዜ true =>
+  ገጹ ይቆማል (tab ምላሽ ያቆማል; መዝጋት ያስፈልጋል).
+  ጥያቄ 2 መልስ: ማን ይቀይረዋል? ማንም => ስህተት. መፍትሄ: i++
+
+[ስህተት - ማለቂያ የሌለው loop #2]  ያንተ test3.html
+    let b = 1;
+    while (i <= 100) { console.log(b); b++; }
+  ሁኔታው `i` ን ይፈትሻል, loop ውስጥ የሚጨምረው ግን `b` ነው!
+  `i` (ከመጀመሪያው while በኋላ 11) አይቀየርም => 11 <= 100 ሁልጊዜ true.
+  መፍትሄ: ተመሳሳዩን variable ተጠቀም:  while (b <= 100)
+  (ይሄ የ variable ስም ግራ መጋባት ነው: ክፍል 1.2)
+
+[ምክር]  ሲሞክር ደህንነት guard:
+    let guard = 0;
+    while (true) { if (++guard > 1000) break; ... }
+
+
+6.9  for...of እና for...in እና forEach
+----------------------------------------------------------------
+[ምሳሌ 1]  for...of: array (ያንተ test3.html ✅)
+    const lang = ['html','css','javascript','php','sql'];
+    for (const languge of lang) { console.log(languge); }
+    ማስታወሻ: `const` እዚህ ይሰራል (ለእያንዳንዱ ዙር አዲስ binding).
+    ስም ስህተት: languge => language.
+[ምሳሌ 2]  for...of: string
+    for (const ch of 'abc') process.stdout.write(ch + '-');   => a-b-c-
+[ምሳሌ 3]  for...in: object ቁልፎች
+    const age = { aminu: 22, abebe: 21 };
+    for (const k in age) console.log(k, age[k]);   => aminu 22 / abebe 21
+[ምሳሌ 4]  forEach (break አይቻልም; return ማቋረጥ ዙር ብቻ ነው)
+    [10, 20].forEach((v, idx) => console.log(idx + ':' + v));
+    => 0:10 / 1:20
+
+
+6.10  break እና continue
+----------------------------------------------------------------
+[ትርጉም]
+   break     = loop ን ሙሉ በሙሉ አቋርጥ (ውጣ)
+   continue  = የዚህን ዙር ቀሪ ዝለል, ወደ ቀጣዩ ዙር ሂድ
+
+[ምሳሌ 1]  break (ያንተ test3.html: i == 6)
+    for (let i = 1; i <= 10; i++) {
+      if (i === 6) break;
+      console.log(i);
+    }
+    console.log('hello');
+    => 1 2 3 4 5 hello       (ከ break በኋላ ከ loop ውጪ ይቀጥላል)
+[ምሳሌ 2]  continue
+    for (let k = 1; k <= 5; k++) {
+      if (k === 3) continue;
+      console.log(k);
+    }
+    => 1 2 4 5     (3 ተዘለለ)
+[ምሳሌ 3]  Labeled break/continue (nested loops)
+    outer: for (let i = 1; i <= 3; i++) {
+      for (let j = 1; j <= 3; j++) {
+        if (j === 2) continue outer;   // ወደ outer ቀጣይ ዙር
+        if (i === 3) break outer;      // outer ን ሙሉ አቋርጥ
+        console.log(`${i}${j}`);
+      }
+    }
+    => 11 21
+[PHP]  break 2; / continue 2;  (ቁጥር ደረጃ) vs JS label.
+
+[ስህተት]  break ወይም continue ከ loop/switch ውጪ => SyntaxError:
+          Illegal break statement.  forEach ውስጥ break አይሰራም.
+
+
+6.11  ታዋቂ ስልተ ቀመሮች (Loop patterns) - ሎጂክ ለመገንባት
+----------------------------------------------------------------
+[ምሳሌ 1]  ድምር (accumulator) - ክፍል 2.4: 5050
+[ምሳሌ 2]  ከፍተኛ ዋጋ ማግኘት (max)
+    const nums = [3, 9, 2, 7];
+    let max = nums[0];
+    for (const n of nums) if (n > max) max = n;
+    console.log(max);        => 9       (አቋራጭ: Math.max(...nums))
+[ምሳሌ 3]  መቁጠር (count): ድምጽ ፊደላት
+    let v = 0;
+    for (const ch of 'JavaScript Student')
+      if ('aeiouAEIOU'.includes(ch)) v++;
+    console.log(v);          => 5
+[ምሳሌ 4]  string መገልበጥ
+    let rev = '';
+    for (const ch of 'aminu') rev = ch + rev;
+    console.log(rev);        => unima
+[ምሳሌ 5]  የማባዛት ሠንጠረዥ (nested)
+    for (let r = 1; r <= 3; r++) {
+      let line = '';
+      for (let c = 1; c <= 3; c++) line += String(r * c).padStart(3);
+      console.log(line);
+    }
+    =>   1  2  3
+         2  4  6
+         3  6  9
+[ምሳሌ 6]  ኮከብ ሶስት ማዕዘን
+    for (let r = 1; r <= 4; r++) console.log('*'.repeat(r));
+    => *  **  ***  ****
+[ምሳሌ 7]  FizzBuzz (የቃለ-መጠይቅ ታዋቂ ጥያቄ)
+    for (let n = 1; n <= 15; n++) {
+      if (n % 15 === 0)      console.log('FizzBuzz');
+      else if (n % 3 === 0)  console.log('Fizz');
+      else if (n % 5 === 0)  console.log('Buzz');
+      else                   console.log(n);
+    }
+    => 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz
+    (ሎጂክ: 15 መጀመሪያ ይፈተሻል, ምክንያቱም 3 እና 5 ሁለቱም ይወስዱት ነበር.)
+[ምሳሌ 8]  ልዩ ቁጥሮች (prime) እስከ 20
+    for (let n = 2; n <= 20; n++) {
+      let isPrime = true;
+      for (let d = 2; d * d <= n; d++) {
+        if (n % d === 0) { isPrime = false; break; }
+      }
+      if (isPrime) console.log(n);
+    }
+    => 2 3 5 7 11 13 17 19
+[ምሳሌ 9]  Factorial (loop)
+    let f = 1; for (let n = 5; n >= 1; n--) f *= n;
+    console.log(f);          => 120   (5! = 5x4x3x2x1)
+
+
+6.12  ማጠቃለያ (ክፍል 6)
+----------------------------------------------------------------
+ * else if chain: የመጀመሪያው true ብቻ; ከ if/for/while በኋላ ; አታድርግ
+ * switch: === ንጽጽር, break አትርሳ, default መጨረሻ
+ * return በ function ውስጥ ብቻ (top-level => Illegal return)
+ * Loop 3 ጥያቄ: ምን ይፈተሻል? ማን ይቀይራል? መቼ false ይሆናል?
+ * while (መጀመሪያ ፈትሽ) vs do...while (መጨረሻ ፈትሽ)
+ * break = ውጣ; continue = ዝለል; label = nested ላይ
+ * Off-by-one: i <= n (n+1 ጊዜ ከ 0) vs i < n
+
+

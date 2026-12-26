@@ -1,0 +1,355 @@
+################################################################
+#                                                              #
+#   JAVASCRIPT  -  የአሚኑ ሙሉ የትምህርት ማስታወሻ                    #
+#   (Classified - Progressive - Deep Note)                     #
+#                                                              #
+#   ተማሪ: Aminu (Mohammedamin Ahmed Seid)                      #
+#   መሠረት: 15 የ practice ፋይሎችህ (java.zip) + የክፍል ትምህርቶች     #
+#   ቋንቋ: አማርኛ + ጥቂት English (technical terms)                #
+#                                                              #
+################################################################
+
+
+----------------------------------------------------------------
+እንዴት ትጠቀመዋለህ (HOW TO USE THIS NOTE)
+----------------------------------------------------------------
+1. በቅደም ተከተል አንብብ: ክፍል 0 -> 12 (እያንዳንዱ ክፍል
+   ከቀዳሚው ላይ ይገነባል - progressive).
+2. በየክፍሉ ውስጥ ያለው ቅደም ተከተል:
+      ትርጉም -> ታሪክ -> Syntax -> ሎጂክ -> ምሳሌዎች (ቢያንስ 3)
+      -> ከኮድህ (ያንተ ፋይል) -> ስህተቶች -> PHP ጋር -> ማጠቃለያ
+3. ኮዱን አንብበህ አትለፍ: በ Eruda console ላይ ሞክረው።
+   ትንበያ ጻፍ (predict) -> run አድርግ -> አወዳድር።
+4. ሁሉም "ውጤት" (output) በ node ላይ ተፈትሿል። Browser-ብቻ
+   ክፍሎች (DOM, alert, document.write) በ browser ላይ ይሰራሉ።
+5. ማንበቢያ ፕሮግራም: ማክሰኞ / ሐሙስ / ቅዳሜ = JS ,
+   ሰኞ / ረቡዕ / አርብ = PHP.
+
+የምልክቶች መመሪያ (LEGEND):
+   [ትርጉም]   Definition - ፍቺ
+   [ታሪክ]    History - ከየት መጣ
+   [SYNTAX]   አጻጻፍ ህግ
+   [ሎጂክ]    ለምን እንደዚህ እንደሚሰራ (logic / theory)
+   [ምሳሌ N]  Example (ቢያንስ 3 በእያንዳንዱ ሎጂክ)
+   [ከኮድህ]   ከራስህ practice ፋይል የተወሰደ
+   [ስህተት]   Bug / Error (ምክንያት + መፍትሄ)
+   [PHP]      ከ PHP ጋር ንጽጽር
+   [ማጠቃለያ]  Summary
+   =>         "ውጤት" (output / result)
+   OK / BAD   ትክክል / ስህተት
+
+
+----------------------------------------------------------------
+ማውጫ (TABLE OF CONTENTS)
+----------------------------------------------------------------
+ ክፍል 0   መሠረት: JS ታሪክ, እንዴት ይሮጣል, console, alert, write
+ ክፍል 1   Variables: declaration (var / let / const)
+ ክፍል 2   Reassignment / Redeclaration + ++ -- += operators
+ ክፍል 3   Scopes: global, function, block, scope chain, hoisting
+ ክፍል 4   Datatypes + values + conversion + strings + operators
+ ክፍል 5   Arrays (ሁሉም ዓይነት) + methods
+ ክፍል 6   Decision (if / switch) + Loops + break / continue
+ ክፍል 7   Functions: define, call, argument, return
+ ክፍል 8   JSON
+ ክፍል 9   try / catch / finally + Error types
+ ክፍል 10  DOM selectors (ሁሉም) + content + XSS
+ ክፍል 11  Events + Timers (click, dblclick, lag)
+ ክፍል 12  የ Lag Register ኮድ - መስመር በመስመር
+ አባሪ A   የስህተቶችህ ማውጫ (Bug Catalog) ከ15ቱ ፋይሎች
+ አባሪ B   PHP <-> JS መዝገበ ቃላት
+ አባሪ C   Cheat Sheet
+ አባሪ D   የራስ-መፈተኛ ጥያቄዎች
+ አባሪ E   ፋይሎችህ <-> ክፍሎች ካርታ + ቀጣይ ደረጃ
+
+
+################################################################
+ክፍል 0:  መሠረት (FOUNDATION)
+################################################################
+
+0.1  JavaScript ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]
+JavaScript (JS) ድረ-ገጾችን "ህያው" የሚያደርግ programming
+ቋንቋ ነው። HTML = መዋቅር (አጽም), CSS = ቅርጽ (ልብስ),
+JS = ባህሪ (አእምሮና እንቅስቃሴ).
+
+  HTML  -> "እዚህ button አለ"
+  CSS   -> "button ሰማያዊ ይሁን"
+  JS    -> "button ሲጫን ይህን አድርግ"
+
+JS ዛሬ በ 2 ቦታ ይሮጣል:
+  1) Browser ውስጥ (Chrome, Firefox...) -> DOM, events
+  2) Server ላይ (Node.js)               -> PHP የሚሰራውን ስራ
+
+[ታሪክ]
+ - 1995 (May): Brendan Eich በ Netscape ድርጅት ውስጥ
+   በ ~10 ቀን ውስጥ ፈጠረው። የመጀመሪያ ስሙ "Mocha" ነበር, ከዚያ
+   "LiveScript", በ Dec 1995 "JavaScript" ተባለ.
+ - JavaScript ከ Java ጋር ዝምድና የለውም! ስሙ የማርኬቲንግ
+   ውሳኔ ብቻ ነበር (Java በዚያ ጊዜ ተወዳጅ ስለነበር).
+   "Java : JavaScript = Car : Carpet"  (ቀልድ ነገር ግን እውነት)
+ - 1997: ECMAScript (ECMA-262) standard ተፈጠረ. ማለት
+   "JS ህጎች የሚጻፉበት ሰነድ". ECMAScript = ዝርዝር ህግ,
+   JavaScript = የዚያ ህግ አፈጻጸም.
+ - 2008: Google V8 engine (Chrome) -> JS በጣም ፈጠነ.
+ - 2009: Node.js (Ryan Dahl) -> JS ከ browser ውጪም.
+ - 2009: ES5.  2015: ES6 / ES2015 = ትልቁ ለውጥ:
+   let, const, arrow functions (=>), template literals (`${}`),
+   class, Promise, modules. (አንተ የምትጠቀምባቸው አብዛኞቹ
+   ከ ES6 በኋላ የመጡ ናቸው.)
+ - ከ 2015 በኋላ በየዓመቱ ትንሽ ትንሽ ይጨምራል (ES2016...).
+ - ለማነጻጸር: PHP በ 1994-95 (Rasmus Lerdorf) ተፈጠረ,
+   ከ JS ጋር በግምት አንድ ዘመን.
+
+[PHP ጋር]
+  PHP = server ላይ ብቻ ይሮጣል, ተጠቃሚ ኮዱን አያይም.
+  JS  = (በ browser) ተጠቃሚው ኮዱን ማየትና መቀየር ይችላል!
+  ስለዚህ ደህንነት (password check, price) ሁልጊዜ በ PHP/server
+  ላይ ድጋሚ መረጋገጥ አለበት. JS validation ለ UX (ምቾት) ብቻ ነው.
+
+
+0.2  JS እንዴት ይሮጣል (How JS runs)
+----------------------------------------------------------------
+[ሎጂክ]  ሁለት ደረጃዎች:
+
+  ደረጃ 1 - PARSE (ማንበብ/መተንተን) - ኮዱ ሳይሮጥ በፊት
+     * ሙሉውን script ያነባል
+     * Syntax ስህተት ካለ => SyntaxError => ሙሉ script ይሞታል
+       (አንድም መስመር አይሮጥም!)
+     * var እና function declarations "hoisting" ይደረጋሉ
+
+  ደረጃ 2 - EXECUTE (መሮጥ) - መስመር በመስመር (ከላይ ወደ ታች)
+     * Runtime ስህተት (TypeError, ReferenceError) ከተፈጠረ
+       ከዚያ መስመር በኋላ ያለው አይሮጥም (ከዚያ በፊት ያለው ግን ሮጧል)
+
+[ምሳሌ 1]  Syntax ስህተት = ምንም አይሮጥም
+    console.log('እኔ ልታተም ነበር');
+    const a = ;           // SyntaxError
+    => "እኔ ልታተም ነበር" እንኳ አይታተምም!
+
+[ምሳሌ 2]  Runtime ስህተት = ከስህተቱ በፊት ያለው ሮጧል
+    console.log('አንድ');          => አንድ
+    const x = null;
+    console.log(x.value);          => TypeError (እዚህ ይቆማል)
+    console.log('ሶስት');          => አይታተምም
+
+[ምሳሌ 3]  ባንተ exam ኮድ: `const n = ...;.` ላይ የባዘነ "."
+    => SyntaxError => ሙሉ script ሞተ => ቁልፉን ስትጫን
+    "signup is not defined" (ሁለተኛው error የመጀመሪያው ጥላ ነው).
+
+[ሎጂክ - Single Thread]
+JS በአንድ ጊዜ አንድ ስራ ብቻ ይሰራል (single-threaded). ረጅም
+ስራ (ማለቂያ የሌለው loop) ገጹን ያቆማል. ለዚህ ነው
+setTimeout / events የሚያስፈልጉት (ክፍል 11 ላይ).
+
+    console.log('A');
+    setTimeout(() => console.log('B'), 0);
+    console.log('C');
+    => A, C, B      (B ከሁሉም በኋላ! ምክንያቱም timer ወረፋ ውስጥ ይጠብቃል)
+
+[ማጠቃለያ]  Parse (syntax error ይያዛል) -> Execute (runtime error).
+            ስህተት ሲያይ ሁልጊዜ የመጀመሪያውን error አንብብ.
+
+
+0.3  JS ን HTML ውስጥ ማስገባት (3 መንገዶች)
+----------------------------------------------------------------
+[SYNTAX]
+  1) Inline (በ HTML ውስጥ):    <script> ...ኮድ... </script>
+  2) External (የተለየ ፋይል):  <script src="app.js"></script>
+  3) Event attribute:           <button onclick="hello()">
+
+[ሎጂክ - የ script ቦታ]
+Browser HTML ን ከላይ ወደ ታች ያነባል. <script> ሲደርስ መጀመሪያ
+ያሮጠዋል. አንድ element ከ script በኋላ ከሆነ, script ሲሮጥ
+ያ element ገና የለም (null)!
+
+[ምሳሌ 1]  Script በ </body> በፊት (ይመከራል; ያንተ ፋይሎች ሁሉ)
+    <button id="b">Hi</button>
+    <script> console.log(document.getElementById('b')); </script>
+    => <button id="b">Hi</button>      OK
+
+[ምሳሌ 2]  Script በ <head> ውስጥ (element ገና የለም)
+    <head><script>
+      console.log(document.getElementById('b'));
+    </script></head>
+    <body><button id="b">Hi</button></body>
+    => null      BAD
+
+[ምሳሌ 3]  defer: ፋይሉ ይወርዳል, HTML ከተጫነ በኋላ ይሮጣል
+    <head><script src="app.js" defer></script></head>
+    => app.js ውስጥ getElementById ይሰራል   OK
+
+  async: ወርዶ እንዳለቀ ወዲያው ይሮጣል (ቅደም ተከተል አይጠበቅም).
+  ለገለልተኛ script (analytics) ብቻ.
+
+[ማጠቃለያ]  ሁልጊዜ: <script src="..." defer> ወይም script ን
+            </body> ፊት አስቀምጥ.
+
+
+0.4  console: ለ developer መልእክት
+----------------------------------------------------------------
+[ትርጉም]  console ማለት developer ብቻ የሚያየው የመልእክት መስኮት
+          ነው (F12 / Eruda). ተጠቃሚው በገጹ ላይ አያየውም (ግን
+          F12 ከከፈተ ያያል! => password በፍጹም አትጻፍበት).
+
+[SYNTAX]
+    console.log(እሴት1, እሴት2, ...);
+
+[ሎጂክ - methods]
+    log      መደበኛ መልእክት
+    info     መረጃ (ሰማያዊ ምልክት)
+    warn     ማስጠንቀቂያ (ቢጫ)
+    error    ስህተት (ቀይ) - ሲያስፈልግ ብቻ!
+    table    array/object ን በሠንጠረዥ
+    group / groupEnd   መልእክቶችን መቧደን
+    time / timeEnd     የሩጫ ጊዜ መለካት
+    assert(cond, msg)  cond false ሲሆን ብቻ ያትማል
+    clear    console ን ያጸዳል
+
+[ከኮድህ]  console.html
+    console.log('Hello!');
+    console.warn('Warning');
+    console.info('Information');
+    console.error('Error!');
+    function error() {
+      console.error('You Clicked Bitton!!\n'+'Error Ocuured!!');
+    }
+  ማስታወሻ: 2 የፊደል ስህተት: Bitton => Button, Ocuured => Occurred.
+  `\n` በ console ውስጥ ይሰራል (2 መስመር ይሆናል) OK.
+  `function error()` ስም ከ console.error ጋር ግራ ያጋባል; እንደ
+  clickError() ያለ ድርጊት-ተኮር ስም ይሻላል.
+  `<h1 id="h">` ጥቅም ላይ አልዋለም (unused).
+
+[ምሳሌ 1]  ብዙ እሴቶች በአንድ ጊዜ
+    const name = 'Aminu', age = 22;
+    console.log('Name:', name, 'Age:', age);
+    => Name: Aminu Age: 22
+    console.log(`Name: ${name}, Age: ${age}`);
+    => Name: Aminu, Age: 22
+
+[ምሳሌ 2]  table (array of objects)
+    console.table([{id:1,name:'Aminu'},{id:2,name:'Abebe'}]);
+    => ሠንጠረዥ (index | id | name)
+
+[ምሳሌ 3]  group + time
+    console.group('Loop test');
+    console.time('t');
+    for (let i = 0; i < 1000; i++) {}
+    console.timeEnd('t');            => t: 0.0x ms
+    console.groupEnd();
+
+[ምሳሌ 4]  assert
+    console.assert(1 === 2, 'ሒሳብ ተሳስቷል');
+    => Assertion failed: ሒሳብ ተሳስቷል   (ሁኔታው false ስለሆነ)
+    console.assert(1 === 1, 'አይታይም'); => ምንም
+
+[ስህተት]  ባንተ test3.html ውስጥ console.warn(myAge()) እና
+          console.error(showMyName()) ተጠቅመሃል. እነዚህ ችግር
+          ላልሆኑ ዋጋዎች መጠቀም ስህተት ነው (error counter ያበላሻል).
+          log ተጠቀም. error/warn ለእውነተኛ ችግር ብቻ.
+[ደህንነት]  ማንም F12 ሲከፍት ያያል => password/token አትጻፍ.
+
+
+0.5  alert / prompt / confirm (Browser dialogs)
+----------------------------------------------------------------
+[ትርጉም]  ከ ተጠቃሚ ጋር የሚነጋገሩ pop-up መስኮቶች. ሦስቱም
+          ገጹን ያግዳሉ (blocking): ተጠቃሚ እስኪመልስ JS ይጠብቃል.
+
+[ሎጂክ - ምን ይመልሳሉ?]   (በጣም አስፈላጊ ሠንጠረዥ)
+
+    function   | OK ሲጫን              | Cancel ሲጫን
+    -----------+----------------------+------------
+    alert(m)   | undefined            | (Cancel የለም)
+    confirm(m) | true                 | false
+    prompt(m,d)| የተጻፈው string        | null
+                 (ባዶ ከሆነ "")
+
+  ዋና ህግ:  confirm -> boolean,   prompt -> string ወይም null
+  prompt boolean አይመልስም! (ያንተ ጥርጣሬ ትክክል ነበር)
+
+[ምሳሌ 1]  confirm
+    const ok = confirm('ልትሰርዝ ትፈልጋለህ?');
+    if (ok === true) console.log('ተሰርዟል');
+    else console.log('ተሰርዞ አልቀረም');
+
+[ምሳሌ 2]  prompt: 3ቱን ሁኔታዎች መለየት
+    const n = prompt('ስምህ?');
+    if (n === null)        console.log('Cancel ተጫነ');
+    else if (n.trim() === '') console.log('ባዶ OK');
+    else                   console.log('ሰላም ' + n);
+
+[ምሳሌ 3]  prompt + Number (ወጥመድ)
+    const age = Number(prompt('ዕድሜ?'));
+    // Cancel => Number(null) = 0   (NaN አይደለም!)
+    // ባዶ OK => Number('')   = 0
+    // 'abc'  => NaN
+    => ስለዚህ መጀመሪያ null እና '' ፈትሽ, ከዚያ Number.isNaN
+
+[ከኮድህ]  test.html (registration flow)
+    let c = confirm('Do You Want to Register!');
+    if (c === true) {
+      let n = prompt('Enter Your Full Name :-');
+      let e = prompt('Choose Your E-mail Adress');
+      let d = prompt('Choose Your Department');
+      if (n === null || e === null || d === null) { ... Cancel }
+      else if (n.trim() === '' || e.trim() === '' || d.trim() === '') {...}
+      else { document.write(...); }
+    }
+  ትንተና: በኮድህ comment ውስጥ እራስህ ትክክል ጽፈሃል:
+  null = Cancel, '' = ባዶ OK. ቅደም ተከተሉ ትክክል ነው ✅:
+  መጀመሪያ `=== null`, ከዚያ `.trim()`. ምክንያቱም null.trim()
+  => TypeError!
+
+[ስህተት]  `let r = typeof n;` ጥቅም ላይ አልዋለም (unused variable).
+          ጥቅም የሌለውን መሰረዝ ጥሩ ልማድ ነው.
+[ማስታወሻ]  claude.html = ከ code review ያስቀመጥከው የተስተካከለ
+          ቅጂ ነው: askContinue() (confirm) እና askName() (prompt)
+          ሁለቱንም ሁኔታዎች በትክክል ይለያሉ.
+
+
+0.6  document.write() - ጥልቅ
+----------------------------------------------------------------
+[ትርጉም]  ጽሁፍ/HTML ወደ ገጹ በቀጥታ ይጽፋል.
+
+[ሎጂክ - 2 ሁኔታዎች]
+  (ሀ) ገጹ እየተጫነ ሳለ (script ሲሮጥ) -> ጽሁፍ ወደ ገጹ ይጨመራል OK
+  (ለ) ገጹ ከተጫነ በኋላ (button click, console) -> document.open()
+      በራስ-ሰር ይጠራል => ገጹ በሙሉ ይጠፋል እና ከባዶ ይጻፋል! BAD
+
+[ምሳሌ 1]  ሲጫን (ደህና) - ያንተ test.html, test1.html
+    <body><script> document.write('ሰላም'); </script></body>
+    => ገጹ ላይ "ሰላም"
+
+[ምሳሌ 2]  ከ click በኋላ (አደገኛ)
+    <button onclick="document.write('Test')">Click</button>
+    => ሲጫን ሙሉ ገጹ ጠፍቶ "Test" ብቻ ይቀራል
+
+[ምሳሌ 3]  HTML tags በ write ውስጥ
+    document.write('ሰላም<br>አሚኑ');   => ሁለት መስመር
+    document.write('ሰላም\nአሚኑ');     => ሁለት መስመር አይሆንም!
+    (HTML newline ን እንደ space ስለሚቆጥር -> ክፍል 4.9)
+
+[ስህተት - ያንተ test2.html hello()]
+    document.write(`${i}. Iam Sorry Babe`+'<br');   // `>` ጠፍቷል!
+  ምክንያት: '<br' (መዝጊያ > የለውም) => ቀጣዩ ጽሁፍ በሙሉ እንደ
+  "tag ውስጥ attribute" ይተረጎማል => የመጀመሪያው መስመር ብቻ ይታያል.
+  ይሄ ነው "አንድ መልእክት ብቻ ለምን ይታያል?" ለሚለው ጥያቄህ መልሱ.
+  መፍትሄ:  '<br>'   (ሙሉ tag)
+  ተጨማሪ: console ውስጥ ከ load በኋላ ከጠራኸው ገጹን ያጠፋዋል (ለ).
+
+[ማጠቃለያ]  document.write ለመማር ብቻ. በእውነተኛ ፕሮጀክት:
+            textContent / innerHTML / createElement (ክፍል 10).
+
+
+0.7  በ Android ላይ error ማየት (Eruda)
+----------------------------------------------------------------
+Android Chrome DevTools የለውም. Eruda ን በ 2 መስመር:
+    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+    <script>eruda.init();</script>
+(በ development ጊዜ ብቻ, በ production ላይ አስወግድ.)
+Console tab ላይ error + የመስመር ቁጥር ታያለህ.
+
+ደንብ: አንድ ስህተት አስተካክል -> ሞክር -> ቀጣዩ.
+ምክንያቱም ስህተቶች እርስ በርስ ይደብቃሉ (stacked bugs).
+
+

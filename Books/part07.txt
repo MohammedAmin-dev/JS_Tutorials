@@ -1,0 +1,336 @@
+################################################################
+ክፍል 7:  FUNCTIONS - Define, Call, Argument, Return
+################################################################
+
+7.1  Function ምንድን ነው?
+----------------------------------------------------------------
+[ትርጉም]  Function = ስም የተሰጠው, ደጋግሞ ሊጠራ የሚችል ኮድ ስብስብ.
+  አንድ ጊዜ ጻፍ, ብዙ ጊዜ ተጠቀም (DRY = Don't Repeat Yourself).
+  እንደ የምግብ አዘገጃጀት (recipe): አንድ ጊዜ ይጻፋል, በፈለግህ ጊዜ
+  ትጠቀምበታለህ; ግብዓት (parameters) ትሰጠዋለህ, ውጤት (return) ያመጣል.
+
+      ግብዓት (arguments) --> [ function ] --> ውጤት (return value)
+
+[ታሪክ]  JS "first-class functions" አለው: function ልክ እንደ
+  ቁጥር/ጽሁፍ ዋጋ ነው (ወደ variable ማስገባት, ወደ ሌላ function
+  መላክ ይቻላል). Brendan Eich በ 1995 JS ሲፈጥር "Scheme" ቋንቋ
+  (functions ን በጥልቀት የሚያከብር) ወደ browser ለማምጣት ተቀጥሮ
+  ነበር; ከዚያ የ Java-መሰል syntax ተጨመረ. ለዚህ ነው JS ውስጥ
+  callbacks እና events (ክፍል 11) የተለመዱ የሆኑት.
+
+[PHP ጋር]
+    PHP:  function add($a, $b = 10) { return $a + $b; }
+    JS :  function add(a, b = 10)   { return a + b; }
+  ልዩነት: JS ውስጥ $ የለም; functions እንደ ዋጋ ይሰራሉ
+  (PHP ውስጥ closures ልዩ syntax ይፈልጋሉ).
+
+
+7.2  Define (መግለጽ) እና Call (መጥራት)
+----------------------------------------------------------------
+[ትርጉም]
+  Define = function ን መፍጠር (ምን እንደሚያደርግ መጻፍ). ብቻውን
+           ምንም አያደርግም!
+  Call   = ስሙን + () በመጻፍ እንዲሮጥ ማድረግ.
+
+[ከኮድህ]  defin_and_call.html
+    function hello() {
+      const name = 'aminu';
+      for (let i = 1; i <= 100; i++) {
+        console.log(i + '\n' + 'Hello ' + name)
+      }
+    }
+    // ... (hello() የሚል ጥሪ የለም!)
+  ውጤት: ገጹ ሲከፈት ምንም አይታተምም. ምክንያቱም function ተገልጿል
+  ግን አልተጠራም. ለማሰራት: hello();  (ወይም button onclick="hello()").
+  (ኮድህ በ comment እንዳልከው "it works only when I call it" ✅
+   ትክክል; ይሄ ነው define vs call ልዩነት.)
+
+[ምሳሌ 1]  ትክክለኛ define + call
+    function hello() { console.log('Hello'); }
+    hello();                  => Hello
+    hello();                  => Hello     (ደጋግሞ)
+[ምሳሌ 2]  Reference vs Call (ቅንፍ ልዩነት)
+    const ref = hello;        // function ራሱ (አልተጠራም)
+    ref();                    // አሁን ተጠራ
+    typeof hello              => "function"
+    typeof hello()            => ውጤቱ (return ዋጋው ዓይነት)
+[ምሳሌ 3]  በ HTML event: () ግዴታ ነው
+    <button onclick="hello()">      OK
+    <button onclick="hello">        BAD (ምንም አይሆንም - ስሙን ብቻ ጠቅሷል)
+    btn.addEventListener('click', hello);    OK (ስም ብቻ, () የለም!)
+    btn.addEventListener('click', hello());  BAD (አሁኑኑ ይጠራል)
+
+  ህግ:  HTML attribute ውስጥ = ኮድ (አሁን ተጠራ) => () ይፈልጋል
+        addEventListener ውስጥ = function ራሱን ስጥ => () አይኖርም
+
+
+7.3  ሦስቱ የአጻጻፍ ዘዴዎች
+----------------------------------------------------------------
+[SYNTAX]
+    1) Declaration:   function add(a, b) { return a + b; }
+    2) Expression:    const add = function (a, b) { return a + b; };
+    3) Arrow:         const add = (a, b) => a + b;
+
+[ሎጂክ - ልዩነቶች]
+    Declaration  -> ሙሉ hoist (ከመስመሩ በፊት መጥራት ይቻላል)
+    Expression   -> const/let ህግ (TDZ); ከመግለጫው በኋላ ብቻ
+    Arrow        -> አጭር; የራሱ `this` የለውም; በ method ምትክ ጥንቃቄ
+
+[ምሳሌ 1]  ባንተ test3.html (ሦስቱም አሉ ✅)
+    function hello(name) { return `Hello ${name}`; }    // declaration
+    const myAge = () => { let age = 21; return age; }   // arrow + block
+    const showMyName = () => 'aminu';                   // arrow + implicit return
+[ምሳሌ 2]  ጥሪ ቅደም ተከተል (hoisting)
+    sayHi();                                // OK: declaration
+    function sayHi() { console.log('hi'); }
+
+    bye();                                  // ReferenceError (TDZ)
+    const bye = () => console.log('bye');
+[ምሳሌ 3]  Arrow የተለያዩ ቅርጾች
+    const sq = x => x * x;            // አንድ parameter: () አያስፈልግም
+    const add = (a, b) => a + b;      // ሁለት: () ግዴታ
+    const now = () => Date.now();     // ዜሮ: () ግዴታ
+    const mk = a => ({ a });          // object መመለስ: ( ) ግዴታ
+
+[ስም መስጠት - ህግ]
+  * ድርጊት-ተኮር ስም (verb): showInfo, calculateTotal, isValidAge
+  * boolean የሚመልስ: is..., has..., can...  (isEven, hasID)
+  * Generic/native ስሞችን አትጠቀም: click, open, submit, error, alert
+    (ባንተ ኮዶች: click(), open() ችግር ፈጥረዋል; console.html ውስጥ
+     error() ከ console.error ጋር ያጋባል => clickError() ይሻላል)
+  * ከ element id ጋር ተመሳሳይ ስም አይሁን (id="signup" + function signup()
+    window.signup ን ያጋባል) => handleSignup()
+
+
+7.4  Parameters vs Arguments
+----------------------------------------------------------------
+[ትርጉም]
+    function showAge(myage) { ... }     <- myage = PARAMETER (መቀበያ ስም)
+    showAge(22);                         <- 22     = ARGUMENT  (የሚላክ ዋጋ)
+
+[ሎጂክ - ብዛት አይጠበቅም]
+  JS ብዛቱን አያረጋግጥም:
+    * ያነሰ argument ከላክህ => የቀረው parameter = undefined
+    * የበለጠ ከላክህ => ትርፉ ችላ ይባላል (arguments / ...rest ውስጥ አለ)
+
+[ምሳሌ 1]  ያንተ test2.html (ትክክል ✅)
+    function showAge(myage) { console.error(`My Age is : ${myage}`); }
+    showAge(22);        => My Age is : 22
+[ምሳሌ 2]  ያነሰ/የበለጠ
+    function two(a, b) { return [a, b]; }
+    two(1)          => [1, undefined]
+    two(1, 2, 3)    => [1, 2]            (3 ችላ ተባለ)
+[ምሳሌ 3]  Default parameter
+    function greet(name = 'Guest') { return `Hello ${name}`; }
+    greet()           => Hello Guest
+    greet(undefined)  => Hello Guest
+    greet(null)       => Hello null      (null default አያነሳሳም!)
+    greet('Aminu')    => Hello Aminu
+[ምሳሌ 4]  Rest parameter (...) = ብዙ arguments ወደ array
+    function sumAll(...nums) { return nums.reduce((s, x) => s + x, 0); }
+    sumAll(1, 2, 3, 4)  => 10      sumAll()  => 0
+
+[ስህተት]  ባንተ test1.html: parameter `myage` ግን ውስጡ `age` ተነበበ
+  (ክፍል 3.6): 22 ተላከ ግን 20 (global) ታተመ => ድምጽ አልባ bug.
+  ደንብ: ከ parameter ስም ውጪ ሌላ ስም አትጠቀም.
+
+
+7.5  return - ዋጋ መመለስ
+----------------------------------------------------------------
+[ትርጉም]  return = function ን አቁም (exit) እና ዋጋ ለጠሪው መልስ.
+
+[ሎጂክ]
+  * return ከሌለ => undefined ይመለሳል
+  * return ከተፈጸመ በኋላ ያለው ኮድ አይሮጥም
+  * አንድ ዋጋ ብቻ ይመልሳል (ብዙ ከፈለክ array ወይም object አድርግ)
+
+[ምሳሌ 1]  ያንተ test3.html
+    function hello(name) { return `Hello ${name}`; }
+    let f = hello('aminu');
+    console.log(f);               => Hello aminu
+    // alert(f) ወዘተ - ውጤቱን በ variable "ያዝ" (ይሄ ነው "access")
+[ምሳሌ 2]  return የሌለው function
+    function noReturn() { 5 + 5; }
+    noReturn()          => undefined
+[ምሳሌ 3]  Early return (guard clause)
+    function check(n) {
+      if (n < 0) return 'negative';    // እዚህ ይቆማል
+      if (n === 0) return 'zero';
+      return 'positive';
+    }
+    check(-5) => negative    check(0) => zero    check(9) => positive
+[ምሳሌ 4]  ብዙ ዋጋ መመለስ
+    function minmax(arr) { return { min: Math.min(...arr), max: Math.max(...arr) }; }
+    const { min, max } = minmax([3, 9, 2]);     => min 2, max 9
+    function swap(a, b) { return [b, a]; }
+    const [x, y] = swap(1, 2);                  => x 2, y 1
+
+[ሎጂክ - Arrow ወጥመድ]  { } ካለ return ግዴታ ነው:
+    const sq1 = x => { x * x };          sq1(4) => undefined  (BAD)
+    const sq2 = x => x * x;              sq2(4) => 16         OK
+    const sq3 = x => { return x * x };   sq3(4) => 16         OK
+  ይሄ ባለፈው P5 ጥያቄ ነበር ✅ (መልስህ ትክክል ነበር).
+
+[ከኮድህ]  test2.html መስመር 31: "includes true or false ... more functions
+  like this with returned value and how we can access"
+  መልስ: አብዛኞቹ built-in ዘዴዎች ዋጋ ይመልሳሉ; እንዴት "እንደርስበት":
+    1) ወደ variable ማስገባት:   const eml = email.includes('@');
+    2) በ ሁኔታ ውስጥ መጠቀም:    if (email.includes('@')) {...}
+    3) ሰንሰለት (chaining):     email.trim().toLowerCase().includes('@')
+       (እያንዳንዱ ዘዴ ዋጋ ይመልሳል => ቀጣዩ በዚያ ላይ ይሰራል)
+    4) ሳንይዝ መተው ይቻላል (ዋጋው ይጠፋል)
+  የዋጋ ዓይነት ከ function ወደ function ይለያያል:
+    includes => boolean   trim => string   split => array   push => number
+
+[ምሳሌ 5]  return vs break (የተለያዩ ናቸው!)
+    function findFirstEven(arr) {
+      for (const v of arr) { if (v % 2 === 0) return v; }   // function ን ያቆማል
+      return null;
+    }
+    findFirstEven([1, 3, 4, 6])   => 4        findFirstEven([1, 3]) => null
+    function viaBreak(arr) {
+      let found = null;
+      for (const v of arr) { if (v % 2 === 0) { found = v; break; } }  // loop ን ብቻ
+      return found;
+    }
+  return = ሙሉ function ን; break = loop/switch ን ብቻ.
+  top-level return => SyntaxError: Illegal return statement (ክፍል 6.4).
+
+
+7.6  ዋጋ በማስተላለፍ: Primitive vs Object
+----------------------------------------------------------------
+[ሎጂክ]  Primitive ቅጂ ይላካል (ዋናው አይነካም); Object/Array
+  መጠቆሚያ ይላካል (ውስጡን ከቀየርክ ዋናው ይቀየራል; ስሙን ብትቀይር ግን
+  አይቀየርም). "call by sharing".
+
+[ምሳሌ 1]  primitive
+    function changePrim(n) { n = 100; }
+    let num = 5; changePrim(num);  console.log(num);   => 5
+[ምሳሌ 2]  object mutation (ዋናው ይቀየራል)
+    function modify(o) { o.x = 1; }
+    const oo = {}; modify(oo);     console.log(oo);    => { x: 1 }
+[ምሳሌ 3]  object reassign (ዋናው አይቀየርም)
+    function reassign(o) { o = { y: 2 }; }
+    reassign(oo);                  console.log(oo);    => { x: 1 }
+[ምሳሌ 4]  DOM element ደግሞ መጠቆሚያ ነው
+    function clear(input) { input.value = ''; }    // እውነተኛውን input ያጸዳል
+    clear(document.getElementById('name'));
+
+
+7.7  Callbacks እና Higher-order Functions
+----------------------------------------------------------------
+[ትርጉም]  Callback = ወደ ሌላ function የምንልከው function.
+  Higher-order function = function የሚቀበል ወይም የሚመልስ function.
+
+[ምሳሌ 1]  array ዘዴዎች
+    [1, 2, 3].map(x => x * 3)             => [3, 6, 9]
+[ምሳሌ 2]  ያንተ events / timer (ክፍል 11)
+    setTimeout(function () { form.submit(); }, lag);
+    btn.addEventListener('click', function () { ... });
+[ምሳሌ 3]  የራስህ higher-order function
+    function apply(fn, v) { return fn(v); }
+    apply(x => x * 3, 5)      => 15
+    apply(Math.sqrt, 16)      => 4
+    apply(String, 7)          => "7"
+[ምሳሌ 4]  function የሚመልስ (closure)
+    function counter() {
+      let c = 0;
+      return { inc() { return ++c; }, get() { return c; } };
+    }
+    const k = counter(); k.inc(); k.inc();
+    k.get()     => 2
+
+
+7.8  Recursion (ራሱን የሚጠራ function)
+----------------------------------------------------------------
+[ትርጉም]  function ራሱን ይጠራል. ሁለት ክፍሎች ያስፈልጉታል:
+    1) Base case (ማቆሚያ) - ካልሆነ ማለቂያ የለውም
+    2) Recursive case - ወደ base case የሚያቀርብ
+
+[ምሳሌ 1]  Factorial
+    function fact(n) { return n <= 1 ? 1 : n * fact(n - 1); }
+    fact(5) => 120     fact(10) => 3628800
+[ምሳሌ 2]  የ ዲጂት ድምር
+    function digits(n) { return n < 10 ? n : (n % 10) + digits(Math.floor(n / 10)); }
+    digits(12345) => 15
+[ምሳሌ 3]  Fibonacci
+    function fib(n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); }
+    [0,1,2,3,4,5,6,7].map(fib)   => [0, 1, 1, 2, 3, 5, 8, 13]
+[ስህተት]  base case ከረሳህ:
+    function f() { return f(); }
+    f()   => RangeError: Maximum call stack size exceeded
+
+
+7.9  IIFE እና this መግቢያ
+----------------------------------------------------------------
+[ምሳሌ 1]  IIFE (ወዲያው የሚጠራ function) - ተለዋዋጮችን ለመደበቅ
+    (function () { const secret = 1; console.log('IIFE runs'); })();
+[ምሳሌ 2]  object method ውስጥ this = ያ object
+    const obj = { name: 'Aminu', greet() { return `Hi ${this.name}`; } };
+    obj.greet()    => Hi Aminu
+[ምሳሌ 3]  function ስም ንብረቶች
+    const hi = function () { return 'hi'; };
+    typeof hi => "function"    hi.name => "hi"    hello.length => 1
+    (.length = የ parameters ብዛት)
+
+
+7.10  ጥሩ function ዲዛይን (Logic ከ UI ይለይ)
+----------------------------------------------------------------
+[ሎጂክ]  አንድ function አንድ ስራ ብቻ ይሰራ. ባንተ signup ኮድ
+  ብዙ ሲሰራ ነበር: ማንበብ + ማረጋገጥ + ማሳየት. መለየት ይሻላል:
+
+    function getFormData() {            // ማንበብ -> object
+      return { name: nameInput.value.trim(), age: Number(ageInput.value) };
+    }
+    function validate(data) {           // ማረጋገጥ -> error string ወይም null
+      if (data.name === '') return 'Name required';
+      if (!(data.age >= 15 && data.age <= 60)) return 'Age must be 15-60';
+      return null;
+    }
+    function showResult(error) {        // ማሳየት
+      if (error) showError(error); else showSuccess();
+    }
+
+  validate({name:'', age:20})   => 'Name required'
+  validate({name:'A', age:5})   => 'Age must be 15-60'
+  validate({name:'A', age:21})  => null     (ምንም ስህተት የለም)
+  ጥቅም: validate ን ያለ browser መፈተሽ ይቻላል (እንዲሁም PHP ውስጥ
+  ተመሳሳይ አመክንዮ እንደገና ትጽፋለህ).
+  Pure function = ተመሳሳይ ግብዓት => ተመሳሳይ ውጤት, ውጫዊ ነገር አይነካም.
+
+
+7.11  ከ PHP ጋር ሠንጠረዥ
+----------------------------------------------------------------
+    PHP                              | JS
+    ---------------------------------+----------------------------
+    function f($a, $b = 1) {}        | function f(a, b = 1) {}
+    return $x;                       | return x;
+    global $x;  /  $GLOBALS          | (ራሱ ያያል - scope chain)
+    static $n = 0;                   | closure (let ውጪ + ውስጥ function)
+    fn($x) => $x * 2 (PHP 7.4+)      | x => x * 2
+    function() use ($x) {}           | () => {...} (ራሱ ያያል)
+    f(...$args)                      | f(...args)
+    echo f();                        | console.log(f());
+
+
+7.12  የስህተቶችህ ማጠቃለያ (ክፍል 7)
+----------------------------------------------------------------
+  defin_and_call.html : function ተገለጸ, አልተጠራም => ምንም አይታተምም
+  test1.html          : parameter myage, ውስጡ age => ድምጽ አልባ bug
+  test2.html          : '<br' (> ጠፍቷል) => አንድ መስመር ብቻ ይታያል
+  console.html        : error() generic ስም => clickError()
+  test3.html          : console.warn/error ለተራ ዋጋ => console.log
+
+
+7.13  ማጠቃለያ (ክፍል 7)
+----------------------------------------------------------------
+ * define (መግለጽ) != call (መጥራት): ስም + () ያስፈልጋል
+ * Declaration hoist ይደረጋል; expression/arrow አይደረጉም
+ * parameter (መቀበያ) vs argument (የሚላክ)
+ * return ከሌለ undefined; arrow + { } => return ግዴታ
+ * return function ን ያቆማል; break loop ን ብቻ
+ * Primitive ቅጂ ይላካል; Object/Element መጠቆሚያ
+ * callback: function ን ስም ብቻ ስጥ (ያለ ())
+ * ጥሩ ስም: verb + አንድ ስራ + ከ native ስም ራቅ
+
+
